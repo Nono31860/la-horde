@@ -431,29 +431,29 @@
   .toast.achv { top: auto; bottom: 24%; font-size: 16px; border-color: #7dffb0; background: linear-gradient(135deg, #123a24ee, #0a1f14ee); z-index: 46; }
   .plink { display: block; text-align: center; font-size: 12px; color: #fffa; text-decoration: underline; margin: 12px auto 4px; }
   /* Grandes révélations pixel art : nouveau règne, familier épique+, objet légendaire */
-  .rev { position: absolute; inset: 0; z-index: 48; display: flex; flex-direction: column; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 42%, #1c1430ee, #000f 70%); overflow: hidden; animation: rollin .25s; cursor: pointer; text-align: center; padding: 0 18px; }
+  .bigrev { position: absolute; inset: 0; z-index: 48; display: flex; flex-direction: column; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 42%, #1c1430ee, #000f 70%); overflow: hidden; animation: rollin .25s; cursor: pointer; text-align: center; padding: 0 18px; }
   .rays { position: absolute; left: 50%; top: 42%; width: 1000px; height: 1000px; margin: -500px 0 0 -500px; pointer-events: none;
     background: repeating-conic-gradient(var(--rc) 0deg 9deg, transparent 9deg 30deg); opacity: .22; animation: rspin 14s steps(84) infinite;
     -webkit-mask: radial-gradient(circle, #000 0, #0000 46%); mask: radial-gradient(circle, #000 0, #0000 46%); }
-  .rev.on .rays, .pack .rays { opacity: .38; }
+  .bigrev.on .rays, .pack .rays { opacity: .38; }
   @keyframes rspin { to { transform: rotate(360deg); } }
-  .rev .rsp { position: relative; height: 150px; display: flex; align-items: flex-end; justify-content: center; margin-bottom: 14px; }
-  .rev .rsp img { height: 150px; image-rendering: pixelated; filter: drop-shadow(0 0 3px #000) drop-shadow(0 0 22px var(--rc)); }
-  .rev .egg { animation: eggsh .14s steps(2) infinite; }
-  .rev .egg.hard { animation-duration: .07s; filter: brightness(1.6) drop-shadow(0 0 30px var(--rc)); }
+  .bigrev .rsp { position: relative; height: 150px; display: flex; align-items: flex-end; justify-content: center; margin-bottom: 14px; }
+  .bigrev .rsp img { height: 150px; image-rendering: pixelated; filter: drop-shadow(0 0 3px #000) drop-shadow(0 0 22px var(--rc)); }
+  .bigrev .egg { animation: eggsh .14s steps(2) infinite; }
+  .bigrev .egg.hard { animation-duration: .07s; filter: brightness(1.6) drop-shadow(0 0 30px var(--rc)); }
   @keyframes eggsh { 0% { transform: rotate(-7deg) translateX(-3px); } 100% { transform: rotate(7deg) translateX(3px); } }
-  .rev .pop { animation: revin .55s steps(8) both, rfloat 1.6s .6s steps(4) infinite alternate; }
+  .bigrev .pop { animation: revin .55s steps(8) both, rfloat 1.6s .6s steps(4) infinite alternate; }
   @keyframes revin { from { transform: scale(0) rotate(-20deg); } 60% { transform: scale(1.3) rotate(4deg); } to { transform: scale(1); } }
   @keyframes rfloat { to { transform: translateY(-8px); } }
-  .rev .drop { animation: cdrop .9s steps(9) both, rfloat 1.6s 1s steps(4) infinite alternate; }
+  .bigrev .drop { animation: cdrop .9s steps(9) both, rfloat 1.6s 1s steps(4) infinite alternate; }
   @keyframes cdrop { from { transform: translateY(-420px); } 70% { transform: translateY(10px) scaleY(.85); } to { transform: none; } }
-  .rev .rk1 { font: 900 12px system-ui, sans-serif; letter-spacing: .3em; color: var(--rc); text-shadow: 2px 2px 0 #000; position: relative; opacity: 0; }
-  .rev .rt { font: 400 40px Fell, serif; line-height: 1.05; color: #fff; text-shadow: 3px 3px 0 #000, 0 0 22px var(--rc); position: relative; opacity: 0; margin-top: 4px; }
-  .rev .rs { font-size: 14px; font-weight: 700; opacity: 0; margin-top: 10px; line-height: 1.45; position: relative; max-width: 300px; }
-  .rev.on .rk1, .rev.on .rt, .rev.on .rs { animation: rtin .45s steps(5) forwards; }
-  .rev.on .rt { animation-delay: .12s; } .rev.on .rs { animation-delay: .3s; }
+  .bigrev .rk1 { font: 900 12px system-ui, sans-serif; letter-spacing: .3em; color: var(--rc); text-shadow: 2px 2px 0 #000; position: relative; opacity: 0; }
+  .bigrev .rt { font: 400 40px Fell, serif; line-height: 1.05; color: #fff; text-shadow: 3px 3px 0 #000, 0 0 22px var(--rc); position: relative; opacity: 0; margin-top: 4px; }
+  .bigrev .rs { font-size: 14px; font-weight: 700; opacity: 0; margin-top: 10px; line-height: 1.45; position: relative; max-width: 300px; }
+  .bigrev.on .rk1, .bigrev.on .rt, .bigrev.on .rs { animation: rtin .45s steps(5) forwards; }
+  .bigrev.on .rt { animation-delay: .12s; } .bigrev.on .rs { animation-delay: .3s; }
   @keyframes rtin { from { opacity: 0; transform: translateY(14px) scale(.7); } to { opacity: 1; transform: none; } }
-  .rev .rtap { position: absolute; bottom: 9%; font-size: 12px; opacity: 0; animation: rtin .4s 1.4s steps(4) forwards, blink 1s 1.8s steps(2) infinite; }
+  .bigrev .rtap { position: absolute; bottom: 9%; font-size: 12px; opacity: 0; animation: rtin .4s 1.4s steps(4) forwards, blink 1s 1.8s steps(2) infinite; }
   @keyframes blink { 50% { opacity: .3; } }
   .px { position: absolute; width: var(--z); height: var(--z); background: var(--rc); box-shadow: 0 0 6px var(--rc); pointer-events: none; opacity: 0; animation: pxup var(--t) var(--d) steps(10) infinite; }
   .px.w { background: #fff; }
@@ -463,6 +463,60 @@
   /* ---------- Écran titre ---------- */
   .screen { position: absolute; inset: 0; z-index: 50; display: flex; flex-direction: column; align-items: center; justify-content: safe center; overflow-y: auto; text-align: center; padding: 22px 24px; background: linear-gradient(#0005, #000c 75%), url(bg/titre.png) center / cover, #08060c; }
   .screen.hidden { display: none; }
+  /* Écran titre vivant : ciel, emblème, Horde à l'horizon (tout en pas « pixel ») */
+  #start { padding: 0; overflow: hidden; display: block; }
+  #start.hidden { display: none; }
+  #start .scin { position: relative; z-index: 2; height: 100%; overflow-y: auto; display: flex; flex-direction: column; align-items: center; justify-content: safe center; padding: 22px 24px; }
+  #start .scin > * { flex-shrink: 0; }
+  .tdeco { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; }
+  .tmoon { position: absolute; left: 42%; top: 15%; width: 260px; height: 260px; margin: -130px 0 0 -130px; border-radius: 50%; background: radial-gradient(circle, #e8f6d055 0%, #b8d8ff22 35%, transparent 65%); animation: tmoon 5s steps(6) infinite alternate; }
+  @keyframes tmoon { to { transform: scale(1.18); opacity: .7; } }
+  .tsky i { position: absolute; width: 2px; height: 2px; background: #fff; animation: tstar var(--t) var(--d) steps(2) infinite; }
+  @keyframes tstar { 50% { opacity: .15; } }
+  .tsky b { position: absolute; height: 8px; width: var(--w); background: #2a3560; opacity: .55; border-radius: 4px; animation: cloud linear infinite; }
+  .tsky b::before, .tsky b::after { content: ''; position: absolute; bottom: 4px; background: #2a3560; border-radius: 4px 4px 0 0; }
+  .tsky b::before { left: 18%; width: 36%; height: 10px; } .tsky b::after { left: 46%; width: 30%; height: 6px; }
+  .tembers i { position: absolute; bottom: -6px; width: var(--z); height: var(--z); background: #ff9a3a; box-shadow: 0 0 6px #ff6a1a; opacity: 0; animation: tember var(--t) var(--d) steps(14) infinite; }
+  @keyframes tember { 0% { opacity: 0; transform: translate(0, 0); } 10% { opacity: 1; } 50% { transform: translate(12px, -45vh); } 80% { opacity: .8; } 100% { opacity: 0; transform: translate(-6px, -80vh); } }
+  .thorde { position: absolute; left: 0; right: 0; bottom: 2.5%; height: 46px; }
+  .throw { position: absolute; bottom: 0; left: 0; white-space: nowrap; animation: thorde 46s linear infinite; }
+  @keyframes thorde { from { transform: translateX(-100%); } to { transform: translateX(110vw); } }
+  .throw span { display: inline-block; position: relative; margin-right: 6px; vertical-align: bottom; animation: tbob .5s steps(2) infinite; animation-delay: var(--d); }
+  .throw span img { height: var(--h); image-rendering: pixelated; filter: brightness(0) drop-shadow(0 0 3px #ff5a1a66); }
+  .throw span i { position: absolute; top: -6px; right: -2px; width: 5px; height: 8px; background: #ffb43a; box-shadow: 0 0 8px 3px #ff6a1aaa, 0 -3px 0 -1px #ffe27a; animation: ttorch .18s steps(2) infinite alternate; }
+  @keyframes tbob { 50% { transform: translateY(-2px); } }
+  @keyframes ttorch { to { height: 6px; top: -4px; box-shadow: 0 0 12px 4px #ff6a1a99, 0 -2px 0 -1px #ffe27a; } }
+  .embw { position: relative; display: inline-block; line-height: 0; }
+  .embw .glint { position: absolute; inset: 0; -webkit-mask: url(img/logo.png) center / 100% 100% no-repeat; mask: url(img/logo.png) center / 100% 100% no-repeat;
+    background: linear-gradient(105deg, transparent 42%, #fff8 49%, #fff 50%, #fff8 51%, transparent 58%) 160% 0 / 300% 100% no-repeat; animation: tglint 4.5s 1.2s steps(16) infinite, emb 3s ease-in-out infinite alternate; }
+  @keyframes tglint { 0% { background-position: 160% 0; } 35%, 100% { background-position: -60% 0; } }
+  #start .emblem { animation: emb 3s ease-in-out infinite alternate, tflick 2.2s steps(3) infinite; }
+  @keyframes tflick { 40% { filter: drop-shadow(0 0 24px #ff6a2aaa) drop-shadow(0 6px 6px #000c) brightness(1.08); } 70% { filter: drop-shadow(0 0 14px #ff6a2a77) drop-shadow(0 6px 6px #000c); } }
+  .embf i { position: absolute; bottom: 8%; width: 3px; height: 3px; background: #ffcf4a; box-shadow: 0 0 5px #ff7a1a; opacity: 0; animation: tspark var(--t) var(--d) steps(8) infinite; }
+  @keyframes tspark { 0% { opacity: 0; transform: none; } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--x), -46px); } }
+  .logo .tl { display: inline-block; animation: tdrop .5s steps(6) both; }
+  @keyframes tdrop { from { opacity: 0; transform: translateY(-46px) scale(1.6); } 70% { opacity: 1; transform: translateY(4px) scale(.95); } to { transform: none; } }
+  .logo i.shine { animation: tshine 3.2s steps(8) infinite; }
+  @keyframes tshine { 0%, 70% { filter: none; } 80% { filter: brightness(1.5) drop-shadow(0 0 10px #ffcf5a); } 90% { filter: brightness(1.15); } }
+  .bd.anim figure { transition: none; }
+  .bd.anim figure:not(.in) { opacity: 0; transform: scale(.8) rotate(-2deg); }
+  .bd.anim figure.in { animation: tpanel .45s steps(5) both; }
+  @keyframes tpanel { from { opacity: 0; transform: scale(.8) rotate(-2deg); } to { opacity: 1; transform: none; } }
+  .bdg figcaption .tg { color: transparent; }
+  .bd .bskip { font: 700 10px system-ui, sans-serif; color: #6b1d10aa; margin-top: 7px; }
+  .btn.play { position: relative; overflow: hidden; font-size: 22px; padding: 16px 52px; border-radius: 14px; border: 2px solid #ffd76a; box-shadow: 0 0 0 3px #3b0f0a, 0 6px 0 #4a0c10, 0 0 30px #ff5a2a66; animation: tbreath 1.6s steps(4) infinite alternate; text-shadow: 2px 2px 0 #4a0c10; }
+  .btn.play::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, #fff6 50%, transparent 60%) 160% 0 / 300% 100% no-repeat; animation: tglint 3s steps(12) infinite; }
+  @keyframes tbreath { to { transform: scale(1.06); box-shadow: 0 0 0 3px #3b0f0a, 0 6px 0 #4a0c10, 0 0 46px #ff7a2aaa; } }
+  .btn.play:active { transform: translateY(4px) scale(1); box-shadow: 0 0 0 3px #3b0f0a, 0 2px 0 #4a0c10; }
+  .tkg { width: 100%; max-width: 340px; margin: 16px 0 0; padding: 10px; border-radius: 10px; background: #1a120cdd; border: 2px solid #c9a24a; box-shadow: 0 0 0 3px #000a, 0 8px 26px #000c; animation: rtin .5s .5s steps(5) both; }
+  .tkg.hidden { display: none; }
+  .tkg .village { height: 112px; margin-bottom: 8px; }
+  .tkg .tk1 { font-family: Fell, serif; font-size: 19px; color: #ffd76a; }
+  .tkg .tk2 { font-size: 12px; opacity: .85; margin-top: 3px; line-height: 1.5; }
+  .tkg .tgift { margin-top: 8px; padding: 7px 8px; border-radius: 8px; font-size: 13px; font-weight: 800; background: #ffd76a22; border: 1px dashed #ffd76a; color: #ffe9a8; }
+  .tkg .tgift.now { animation: tgift 1s steps(2) infinite; }
+  @keyframes tgift { 50% { background: #ffd76a44; box-shadow: 0 0 14px #ffd76a77; } }
+  .tkg .tgift.ok { border-style: solid; border-color: #7dffb055; background: #7dffb014; color: #b8ffd4; font-weight: 700; }
   .logo { font-family: Fell, serif; font-size: 40px; line-height: 1.05; margin-top: 4px; font-weight: 400; color: #f3dca4; text-shadow: 0 4px 20px #000; }
   .logo i { display: block; font-style: normal; font-size: 1.15em; line-height: .9; color: #ffcf5a; text-shadow: 0 0 24px #c8401a, 0 3px 0 #5a1a08; }
   .emblem { width: 120px; image-rendering: pixelated; filter: drop-shadow(0 0 18px #ff6a2a88) drop-shadow(0 6px 6px #000c); animation: emb 3s ease-in-out infinite alternate; }
@@ -674,8 +728,11 @@
   <div id="kingdom" class="hidden"></div>
   <nav id="tabs"><span id="tabF" class="cur"><b>⚔️</b>Aventure</span><span id="tabK"><b>🏰</b>Royaume<i class="badge"></i></span><span id="tabX"><b>🧭</b>Expé<i class="badge"></i></span><span id="tabA"><b>🛡️</b>Armée<i class="badge"></i></span><span id="tabM"><b>⛏️<img class="pad" src="img/i_padlock.png" alt=""></b>Mine<i class="badge"></i></span></nav>
   <div id="start" class="screen">
-    <img class="emblem" src="img/logo.png" alt="" draggable="false">
+    <div class="tdeco" aria-hidden="true"><i class="tmoon"></i><div class="tsky"></div><div class="thorde"><div class="throw"></div></div><div class="tembers"></div></div>
+    <div class="scin">
+    <div class="embw"><img class="emblem" src="img/logo.png" alt="" draggable="false"><i class="glint"></i><div class="embf"></div></div>
     <div class="logo">Le Dernier <i>Rempart</i></div>
+    <div class="tkg hidden" id="tkg"></div>
     <div class="bd">
       <div class="bdt">Chronique de la Horde</div>
       <div class="bdg">
@@ -685,11 +742,13 @@
       <figure><img src="bg/bd4.png" alt="" draggable="false"><figcaption>Toi, simple aventurier, tu prends l'épée. Chaque bataille, chaque pari peut sauver le royaume… ou le ruiner.</figcaption></figure>
       </div>
     </div>
-    <button class="btn" id="go">Jouer</button>
+    <button class="btn play" id="go">⚔️ Jouer</button>
+    <button class="btn ghost hidden" id="chron">📜 Relire la chronique</button>
     <button class="btn ghost hidden" id="install">📲 Installer sur l'écran d'accueil</button>
     <button class="btn ghost hidden" id="reset">Nouvelle partie</button>
     <div class="meta" id="records"></div>
     <a class="plink" href="confidentialite.html" target="_blank" rel="noopener">Politique de confidentialité</a>
+    </div>
   </div>
 </div>
 
@@ -2997,7 +3056,7 @@ function pixels(host, n) {
 function bigReveal(o) {
   if (revOn) { revQ.push(o); return; }
   revOn = true;
-  const d = document.createElement('div'); d.className = 'rev'; d.style.setProperty('--rc', o.rc || '#ffcf4a');
+  const d = document.createElement('div'); d.className = 'bigrev'; d.style.setProperty('--rc', o.rc || '#ffcf4a');
   d.innerHTML = `<div class="rays"></div><div class="rsp">${o.egg ? `<img class="egg" src="img/a_oeuf.png" alt="" draggable="false">` : ''}</div>
     <div class="rk1">${o.kicker || ''}</div><div class="rt">${o.title}</div><div class="rs">${o.sub || ''}</div><div class="rtap">touche pour continuer</div>`;
   pixels(d, 26); phone.appendChild(d);
@@ -4265,12 +4324,79 @@ function begin(newGame) {
 }
 G = load();
 if (G) {
-  $('go').textContent = '▶ Continuer';
+  $('go').textContent = '⚔️ Continuer';
   $('reset').classList.remove('hidden');
   $('records').textContent = `Niveau ${G.lvl} · Chapitre ${roman(G.chap + 1)}${G.cycle > 1 ? ' · Cycle ' + roman(G.cycle) : ''} · meilleure série 🔥${G.bestStreak} · plus gros gain ${fmt(G.bigWin)} 🪙${G.crowns || G.prestige ? ` · 👑 ${G.crowns} · règne ${roman(G.prestige + 1)}` : ''}`;
 }
 $('go').onclick = () => begin(false);
 showVisit();
+/* ---------- Écran titre vivant ---------- */
+(function titleScreen() {
+  const st = $('start'), dk = st.querySelector('.tdeco');
+  let h = '';
+  for (let i = 0; i < 22; i++) h += `<i style="left:${rnd(2, 98)}%;top:${rnd(1, 38)}%;--t:${rnd(1.4, 3.5).toFixed(2)}s;--d:-${rnd(0, 3).toFixed(2)}s${i % 5 ? '' : ';width:3px;height:3px'}"></i>`;
+  for (let i = 0; i < 4; i++) h += `<b style="top:${6 + i * 9}%;--w:${46 + i * 14}px;animation-duration:${80 + i * 30}s;animation-delay:-${i * 37}s"></b>`;
+  dk.querySelector('.tsky').innerHTML = h; h = '';
+  for (let i = 0; i < 18; i++) h += `<i style="left:${rnd(0, 100)}%;--z:${pick([2, 3, 3, 4])}px;--t:${rnd(5, 9).toFixed(1)}s;--d:-${rnd(0, 9).toFixed(1)}s"></i>`;
+  dk.querySelector('.tembers').innerHTML = h; h = '';
+  // La Horde marche à l'horizon : gobelins, loups et un troll, quelques torches
+  ['gobelin', 'gobelin', 'loup', 'gobelin', 'gobelin', 'troll', 'gobelin', 'loup', 'gobelin', 'gobelin', 'gobelin', 'troll', 'gobelin', 'gobelin'].forEach((k, i) =>
+    h += `<span style="--d:-${(i * .17).toFixed(2)}s;--h:${k === 'troll' ? 44 : k === 'loup' ? 24 : 30}px"><img src="img/a_${k}.png" alt="" draggable="false">${k === 'gobelin' && i % 3 !== 1 ? '<i></i>' : ''}</span>`);
+  dk.querySelector('.throw').innerHTML = h; h = '';
+  for (let i = 0; i < 8; i++) h += `<i style="left:${rnd(20, 80)}%;--x:${rnd(-14, 14).toFixed(0)}px;--t:${rnd(1.4, 2.4).toFixed(2)}s;--d:-${rnd(0, 2).toFixed(2)}s"></i>`;
+  st.querySelector('.embf').innerHTML = h;
+  // Le titre tombe lettre par lettre, puis « Rempart » s'illumine
+  const lg = st.querySelector('.logo'); let n = 0;
+  const split = el => [...el.childNodes].forEach(nd => {
+    if (nd.nodeType === 3) { const f = document.createDocumentFragment();
+      for (const ch of nd.textContent) { if (ch === ' ') { f.append(' '); continue; } const sp = document.createElement('span'); sp.className = 'tl'; sp.textContent = ch; sp.style.animationDelay = `${.25 + n++ * .07}s`; f.append(sp); }
+      nd.replaceWith(f); }
+    else if (nd.tagName === 'I') split(nd);
+  });
+  split(lg); later(() => lg.querySelector('i').classList.add('shine'), 250 + n * 70 + 500);
+  // Chronique : les cases arrivent une à une et le texte s'écrit ; toucher pour tout afficher
+  const bd = st.querySelector('.bd'), figs = [...bd.querySelectorAll('figure')];
+  figs.forEach(f => { const c = f.querySelector('figcaption'); c.dataset.t = c.textContent; });
+  bd.insertAdjacentHTML('beforeend', '<div class="bskip">touche la chronique pour tout afficher</div>');
+  let chT = [];
+  const typeCap = c => { const t = c.dataset.t; let i = 0; const tick = () => { i = Math.min(t.length, i + 2); c.innerHTML = `<span>${esc(t.slice(0, i))}</span><span class="tg">${esc(t.slice(i))}</span>`; if (i < t.length) chT.push(later(tick, 28)); }; tick(); };
+  const finish = () => { chT.forEach(clearTimeout); chT = []; figs.forEach(f => { f.classList.add('in'); const c = f.querySelector('figcaption'); c.textContent = c.dataset.t; }); bd.querySelector('.bskip')?.remove(); };
+  const playChron = d0 => { bd.classList.add('anim'); figs.forEach((f, i) => chT.push(later(() => { f.classList.add('in'); typeCap(f.querySelector('figcaption')); if (OPT.snd && AU.c) tone(220 + i * 55, .12, { type: 'square', vol: .04 }); }, d0 + i * 1500))); chT.push(later(finish, d0 + figs.length * 1500 + 1200)); };
+  bd.addEventListener('pointerdown', finish);
+  // Joueur qui revient : la carte de son royaume et le cadeau du jour, la chronique repliée
+  if (G) {
+    const tk = $('tkg'); let vil = '';
+    try { vil = village(); } catch (e) {}
+    const L = G.login || {}, y = new Date(); y.setDate(y.getDate() - 1);
+    const yd = y.getFullYear() + '-' + (y.getMonth() + 1) + '-' + y.getDate();
+    const gift = L.day === today() ? `<div class="tgift ok">✅ Cadeau du jour récupéré (jour ${L.n}/7) · demain : ${DAILY_GIFTS[L.n % 7][1]}</div>`
+      : (() => { const d = L.day === yd ? L.n % 7 + 1 : 1; return `<div class="tgift now">🎁 Jour ${d}/7 : ${DAILY_GIFTS[d - 1][1]} t'attend !</div>`; })();
+    tk.innerHTML = `${vil}<div class="tk1">Règne ${roman(G.prestige + 1)} · Niveau ${G.lvl}</div>
+      <div class="tk2">⚔️ Chapitre ${roman(G.chap + 1)}${G.cycle > 1 ? ' · Cycle ' + roman(G.cycle) : ''}${G.crowns ? ` · 👑 ${G.crowns}` : ''}<br>🔥 série record ${G.bestStreak || 0} · 💰 plus gros gain ${fmt(G.bigWin || 0)}</div>${gift}`;
+    tk.classList.remove('hidden'); $('records').classList.add('hidden');
+    bd.classList.add('hidden'); $('chron').classList.remove('hidden'); $('chron').after(bd);
+    $('chron').onclick = () => { $('chron').classList.add('hidden'); bd.classList.remove('hidden'); playChron(100); later(() => bd.scrollIntoView({ behavior: 'smooth', block: 'center' }), 50); };
+  } else playChron(250 + n * 70 + 300);
+  // Ambiance sonore de l'écran titre : vent et tambours lointains, dès le premier toucher
+  st.addEventListener('pointerdown', () => actx(), { capture: true });
+  let tT = 0, tS = 0;
+  const tiv = setInterval(() => {
+    if (started) { clearInterval(tiv); if (AU.tg) AU.tg.gain.setTargetAtTime(.0001, AU.c.currentTime, .25); return; }
+    if (!OPT.snd || !OPT.mus || document.hidden || !AU.c || AU.c.state !== 'running') { tT = 0; return; }
+    const c = AU.c; if (!AU.tg) { AU.tg = c.createGain(); AU.tg.gain.value = .8; AU.tg.connect(AU.m); }
+    const bus = AU.tg, e8 = 60 / 76 / 2;
+    if (tT < c.currentTime) tT = c.currentTime + .05;
+    while (tT < c.currentTime + .3) {
+      const at = tT - c.currentTime, s8 = tS % 8, bar = Math.floor(tS / 8);
+      if ([0, 3, 4, 6].includes(s8)) tone(s8 === 0 ? 92 : 110, .55, { type: 'sine', to: 48, vol: s8 === 0 ? .2 : .1, at, bus });
+      if (s8 === 7 && bar % 2) tone(140, .2, { type: 'triangle', to: 70, vol: .05, at, bus });
+      if (s8 === 0 && bar % 2 === 0) noise(e8 * 16, { f: 300, to: 1100, vol: .035, att: e8 * 7, at, bus });
+      if (s8 === 0 && bar % 4 === 0) [110, 130.8, 164.8].forEach(f => tone(f * (bar % 8 ? .8909 : 1), e8 * 31, { type: 'sawtooth', vol: .012, att: e8 * 10, lp: 520, at, bus }));
+      if (s8 === 0 && bar % 8 === 4) tone(220, e8 * 6, { type: 'triangle', vol: .03, att: e8 * 2, lp: 900, at, bus });
+      tS++; tT += e8;
+    }
+  }, 80);
+})();
 $('reset').onclick = () => ask('<b>Nouvelle partie ?</b>Ta partie actuelle sera effacée.', 'Effacer', () => begin(true));
 
 // Son
