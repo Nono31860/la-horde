@@ -1,5 +1,5 @@
 // Réseau d'abord, cache en secours : le jeu marche hors ligne après la première visite.
-const CACHE = 'rempart-v35';
+const CACHE = 'rempart-v36';
 const FILES = ['./', 'index.html', 'eras.js', 'manifest.json', 'icon-192.png', 'icon-512.png', 'img/logo.png', 'fonts/IMFellDWPica-Regular.ttf',
   'img/map_pi.jpg', ...['v_pi_forge', 'v_pi_remparts', 'v_pi_ecuries', 'v_pi_chapelle', 'v_pi_marche', 'v_pi_tresor', 'v_pi_caserne', 'v_pi_taverne', 'v_pi_tour', 'v_pi_banque', 'v_pi_atelier', 'v_pi_arsenal', 'v_pi_fonderie', 'v_pi_academie', 'v_pi_menagerie', 'v_pi_forge2', 'v_pi_remparts2', 'v_pi_ecuries2', 'v_pi_chapelle2', 'v_pi_marche2', 'v_pi_tresor2', 'v_pi_caserne2', 'v_pi_taverne2', 'v_pi_tour2', 'v_pi_banque2', 'v_pi_atelier2', 'v_pi_arsenal2', 'v_pi_fonderie2', 'v_pi_academie2', 'v_pi_menagerie2', 'v_pi_chateau1', 'v_pi_chateau2', 'v_pi_chateau3', 'v_pi_chateau4', 'v_pi_maison1', 'v_pi_maison2', 'v_pi_drapeau', 'a_pi_pet_bernard', 'a_pi_pet_perroquet', 'a_pi_pet_tortue', 'a_pi_pet_kraken', 'a_pi_pet_hippocampe'].map(n => `img/${n}.png`),
   ...['foret', 'champs', 'brume', 'montagne', 'ruines', 'orage', 'feu', 'nuit', 'chemin', 'cloitre', 'cave', 'royaume', 'village', 'titre', 'mine', 'bd1', 'bd2', 'bd3', 'bd4', 'mine1', 'mine2', 'mine3'].map(n => `bg/${n}.png`),

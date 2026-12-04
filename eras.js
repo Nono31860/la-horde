@@ -14,10 +14,10 @@ window.ERA_DATA = [
     lieux: ['le phare', 'la crique', 'le quai', 'la plantation', 'le marché aux épices', 'la capitainerie', 'le chantier naval', 'la taverne du Rhum', "l'îlot aux mouettes", 'la batterie de canons'],
     // illustrations propres à l'époque (img/a_<nom>.png), prioritaires sur celles du Moyen Âge
     art: { '🏴‍☠️': 'pi_mousse', '🦀': 'pi_crabe', '🏮': 'pi_lanterne', '🦜': 'pi_perroquet', '🧭': 'pi_corsaire', '🛶': 'pi_chaloupe', '💣': 'pi_canon',
-      '🛢️': 'pi_tonneau', '💀': 'pi_squelette', '🔥': 'pi_feufollet', '⛵': 'pi_fantome', '🌫️': 'brume', '🧜‍♀️': 'pi_sirene', '⚡': 'anguille', '🐟': 'pi_poissonhomme',
-      '🪼': 'pi_meduse', '🪝': 'pi_elite', '🚢': 'pi_galion', '🧨': 'pi_canon', '🦈': 'requin', '🐒': 'pi_singe', '🌺': 'pi_plante', '🗿': 'pi_tiki', '🐍': 'serpent',
-      '💨': 'pi_esprit', '🌪️': 'pi_trombe', '🕊️': 'pi_albatros', '🥴': 'pi_mousse', '🧟': 'noye', '⚰️': 'cercueil', '🐚': 'pi_bernard', '⚓': 'pi_ancre',
-      '🦑': 'tentacule', '🐡': 'pi_baudroie', '🐙': 'pi_pieuvre', '🌀': 'portail', '🎭': 'masque', '👁️': 'oeil', '🐉': 'pi_leviathan',
+      '🛢️': 'pi_tonneau', '💀': 'pi_squelette', '🔥': 'pi_feufollet', '⛵': 'pi_fantome', '🌫️': 'pi_brume', '🧜‍♀️': 'pi_sirene', '⚡': 'pi_anguille', '🐟': 'pi_poissonhomme',
+      '🪼': 'pi_meduse', '🪝': 'pi_elite', '🚢': 'pi_galion', '🧨': 'pi_canon', '🦈': 'pi_requin', '🐒': 'pi_singe', '🌺': 'pi_plante', '🗿': 'pi_tiki', '🐍': 'pi_serpent',
+      '💨': 'pi_esprit', '🌪️': 'pi_trombe', '🕊️': 'pi_albatros', '🥴': 'pi_mousse', '🧟': 'pi_noye', '⚰️': 'pi_cercueil', '🐚': 'pi_bernard', '⚓': 'pi_ancre',
+      '🦑': 'pi_tentacule', '🐡': 'pi_baudroie', '🐙': 'pi_pieuvre', '🌀': 'pi_portail', '🎭': 'pi_masque', '👁️': 'pi_oeil', '🐉': 'pi_leviathan', '🫧': 'pi_kraken', '🔫': 'pi_chasseur', '🧰': 'pi_tresor', '🗺️': 'pi_carte',
       // boss
       '🦷': 'pi_b_gruel', '👒': 'pi_b_morvenne', '☠️': 'pi_b_osblanc', '🔱': 'pi_b_ondine', '👑': 'pi_b_grizzlak', '🪸': 'pi_b_colosse', '🌩️': 'pi_b_zephyra',
       '🏚️': 'pi_b_vliche', '🦞': 'pi_b_kraknor', '🌑': 'pi_b_nyxthar' },

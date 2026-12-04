@@ -794,6 +794,53 @@
   body.lite .embf i, body.lite .logo i.shine, body.lite .tvort i, body.lite .emblem, body.lite #start .emblem, body.lite .btn.play::after { animation: none !important; }
   body.lite .art span { filter: drop-shadow(0 10px 6px #0008); }
   body.lite .card.golden::before { display: none; }
+  /* ---------- Monde 2 (pirates) : navire, perroquet, carte au trésor, Kraken, avis de recherche ---------- */
+  .village .vc.ship img { animation: bob 3.2s ease-in-out infinite; transform-origin: 50% 90%; }
+  /* Le navire mouille au large (sur la mer du décor), pas sur la plage */
+  .village .vc.ship, .village.vk .vc.ship { left: 67%; bottom: 47%; width: 96px; z-index: 2; }
+  .village.vk .vc.ship::before { display: none; }
+  @keyframes bob { 0%, 100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(-3px) rotate(1.5deg); } }
+  body.lite .village .vc.ship img, body.lite .nship img { animation: none; }
+  body[data-era="1"] .village.mine { background-image: url(bg/pi_fond.png); }
+  body[data-era="1"] .run { background-image: linear-gradient(#0008, #000c), url(bg/pi_grotte.png); }
+  #parrot { position: absolute; left: 6px; top: calc(var(--at, 110px) + 4px); z-index: 45; display: flex; align-items: center; gap: 4px; pointer-events: none; opacity: 0; transform: translateX(-110%); transition: opacity .3s, transform .35s cubic-bezier(.3, 1.4, .6, 1); }
+  #parrot.on { opacity: 1; transform: none; }
+  #parrot img { width: 58px; height: 58px; image-rendering: pixelated; filter: drop-shadow(0 3px 2px #0008); }
+  #parrot span { position: relative; background: #fff8e6; color: #3a210c; font-weight: 800; font-size: 13px; padding: 6px 10px; border-radius: 12px; box-shadow: 0 3px 0 #b8954f; white-space: nowrap; }
+  #parrot span::before { content: ''; position: absolute; left: -6px; top: 50%; margin-top: -6px; border: 6px solid transparent; border-left: 0; border-right-color: #fff8e6; }
+  .nship { text-align: center; margin: 2px 0 4px; }
+  .nship img { width: 64%; max-width: 230px; image-rendering: pixelated; filter: drop-shadow(0 8px 6px #0008); animation: bob 3.2s ease-in-out infinite; }
+  .nship b { display: block; font-family: Fell, serif; font-weight: 400; font-size: 18px; color: #f3dca4; }
+  .nship small { display: block; font-size: 12px; opacity: .75; }
+  .wanted { position: relative; width: 200px; margin: 6px auto; }
+  .wanted img { width: 100%; display: block; image-rendering: pixelated; }
+  .wanted .wtx { position: absolute; inset: var(--wi, 25% 20% 9%); display: flex; flex-direction: column; align-items: center; justify-content: space-between; color: #3a210c; text-align: center; font-family: Fell, serif; line-height: 1.05; }
+  .wanted .wtx b { font-weight: 400; font-size: 17px; letter-spacing: 0; white-space: nowrap; }
+  .wanted .wtx .wf { width: 54px; height: 54px; border: 2px solid #3a210c88; border-radius: 4px; background: #00000010; }
+  .wanted .wtx .wf img { width: 100%; height: 100%; }
+  .wanted .wtx span { font-size: 12px; }
+  .wanted .wtx i { font-style: normal; font-weight: 800; font-size: 15px; font-family: system-ui, sans-serif; }
+  .pmeter { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin: 6px 0; }
+  .pmeter span { background: #ffffff12; border-radius: 10px; padding: 6px 9px; font-size: 12px; font-weight: 700; }
+  .pmeter span.good { background: #22c06a33; } .pmeter span.bad { background: #f0244a33; }
+  .frags { display: flex; gap: 6px; justify-content: center; margin: 6px 0; }
+  .frags i { width: 46px; height: 46px; border-radius: 8px; background: #ffffff12; overflow: hidden; }
+  .frags i.on { background: url(img/a_pi_carte.png) var(--fp) / 200% 200%; image-rendering: pixelated; box-shadow: 0 0 0 2px #ffd76a88; }
+  .roll.digg .dgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; width: 232px; margin: 8px auto 0; padding: 8px; border-radius: 12px; background: #2a6a8a url(img/a_pi_carte.png) center / cover; image-rendering: pixelated; }
+  .roll.digg .dgrid button { aspect-ratio: 1; border: 0; border-radius: 7px; background: #e9cf8fdd; box-shadow: inset 0 -4px 0 #b8954f; font-size: 10px; font-weight: 800; color: #3a210c; padding: 0; }
+  .roll.digg .dgrid button.h1 { background: #ff5a3add; color: #fff; box-shadow: none; }
+  .roll.digg .dgrid button.h2 { background: #ffb13add; box-shadow: none; }
+  .roll.digg .dgrid button.h3 { background: #6fb7ffaa; color: #fff; box-shadow: none; }
+  .roll.digg .dgrid button.x { background: #fff3c4; box-shadow: 0 0 14px #ffd76a; }
+  .roll.digg .dgrid button img { width: 100%; height: 100%; image-rendering: pixelated; }
+  .roll.krak .kk { height: 150px; display: flex; justify-content: center; }
+  .roll.krak .kk img { height: 100%; image-rendering: pixelated; }
+  .roll.krak .kk.hit img { animation: khit .12s; }
+  @keyframes khit { 50% { transform: translateX(-5px) scale(.95); filter: brightness(1.7); } }
+  .roll.krak .kbar, .roll.krak .ktime { height: 12px; border-radius: 6px; background: #fff2; overflow: hidden; margin: 8px 10px 0; }
+  .roll.krak .kbar i { display: block; height: 100%; background: linear-gradient(90deg, #c0244a, #ff6a3a); transform-origin: left; }
+  .roll.krak .ktime { height: 5px; } .roll.krak .ktime i { display: block; height: 100%; background: #fff9; transform-origin: left; }
+  .roll.board .rlabel b { color: #ffd76a; }
 </style>
 </head>
 <body>
@@ -1375,11 +1422,13 @@ function fresh() {
     // par règne : journal, combos de tribus, route du chapitre, défi
     log: [], tribe: {}, path: '', route: {}, chal: null, chalOff: null, peekK: '',
     // époques : actuelle, règnes vécus dans chacune, époques visitées (conservés au prestige)
-    era: 0, eras: { 0: 1 }, worlds: {}, eraUnl: 0 };
+    era: 0, eras: { 0: 1 }, worlds: {}, eraUnl: 0,
+    // monde 2 (pirates) : navire, cartes au trésor, moral, prime, vent, tempête
+    ship: { coque: 0, voiles: 0, canons: 0, proue: 0 }, frag: 0, maps: 0, moral: 60, prime: 0, wind: null, storm: 0, abCd: 0, krakCd: 0, mutCd: 0, huntCd: 0 };
 }
 // Partagé entre les mondes : familiers, succès, apparence, quêtes du jour et connexion. Tout le reste appartient au monde (époque).
 const WSHARED = ['ach', 'pets', 'pet', 'eggs', 'petXp', 'petEvo', 'petFood', 'skin', 'daily', 'dq', 'dqN', 'seen', 'login', 'dd', 'evDone', 'evNote', 'era', 'eras', 'worlds', 'eraUnl'];
-const WSUB = ['up', 'eq', 'perm', 'mine', 'army', 'tal', 'rs', 'pets', 'wx', 'armyXp', 'wounded', 'walls', 'ban', 'gens', 'pw', 'petEvo', 'petFood', 'rep', 'skin', 'dd', 'login'];
+const WSUB = ['up', 'eq', 'perm', 'mine', 'army', 'tal', 'rs', 'pets', 'wx', 'armyXp', 'wounded', 'walls', 'ban', 'gens', 'pw', 'petEvo', 'petFood', 'rep', 'skin', 'dd', 'login', 'ship'];
 const save = () => { try { localStorage.setItem(SAVE, JSON.stringify(G)); } catch (e) {} };
 function load() {
   try {
@@ -1416,7 +1465,7 @@ const lvlBonus = () => Math.min(15, 1.5 * (G.lvl - 1));
 function chanceParts(base) {
   const p = [['🎯 ennemi', base + CHAPS[G.chap].diff], ['⭐ niveau', lvlBonus()], ['⚔️ forge', 3 * G.up.forge], ['🎒 objets', eq('ch')],
     ['👑 lignée', 3 * G.perm.sang + (TL('guerrier', 1) ? 3 : 0) + (TL('guerrier', 3) ? 5 : 0)], ['🛡️ armée', armyBonus()],
-    ['✨ renforts', G.next + (G.merc > 0 ? 10 : 0)], ['🐾 familier', petB('ch')], [advT && counterOf(advT) ? `${UICO[counterOf(advT)]} avantage` : '🎯 avantage', advBonus(advT)], ['🎖️ général', genB('ch')], ['📚 bestiaire', G.bestR[G.chap] ? 5 : 0], ['🌧️ pluie', G.wx.k === 'pluie' ? -5 : 0], ['🌩️ malédiction', G.curse > 0 ? -12 : 0], ['🔁 cycle', -10 * (G.cycle - 1)], ['⏳ époque', -ERA_HARD * (G.era || 0)]];
+    ['✨ renforts', G.next + (G.merc > 0 ? 10 : 0)], ['🐾 familier', petB('ch')], [advT && counterOf(advT) ? `${UICO[counterOf(advT)]} avantage` : '🎯 avantage', advBonus(advT)], ['🎖️ général', genB('ch')], ['📚 bestiaire', G.bestR[G.chap] ? 5 : 0], ['🌧️ pluie', G.wx.k === 'pluie' ? -5 : 0], ['🌩️ malédiction', G.curse > 0 ? -12 : 0], ['🔁 cycle', -10 * (G.cycle - 1)], ['⏳ époque', -ERA_HARD * (G.era || 0)], ...piParts()];
   const raw = p.reduce((t, x) => t + x[1], 0);
   // Plafond doux : au-delà de 85 %, chaque point ne compte que pour moitié (et jamais plus de 92 %)
   const v = Math.round(clamp(raw > 85 ? 85 + (raw - 85) / 2 : raw, 5, 92));
@@ -2336,11 +2385,278 @@ function bossBeaten(amt) {
   if (!G.merch && !queued('colpo')) { G.colpoK = ck; schedule('colpo', 3); }
 }
 
+/* =====================================================================
+   MONDE 2 : L'ÈRE DES PIRATES
+   Navire à améliorer, vent du chapitre et tempêtes, moral de l'équipage (et mutineries), prime et chasseurs,
+   fragments de carte au trésor (mini-jeu de fouille), abordage en 3 manches, Kraken, perroquet bavard.
+   ===================================================================== */
+const SHIP = {
+  coque: ['⚓', 'Coque renforcée', '−6 % de pièces perdues en combat'],
+  voiles: ['⛵', 'Voiles', 'vent favorable +1 %, vent contraire adouci de 2 %, grappins plus faciles'],
+  canons: ['💣', 'Canons', '+2 % de chance à chaque combat, canonnade et Kraken plus faciles'],
+  proue: ['✨', 'Figure de proue', '+5 % de pièces gagnées en combat, duel au sabre plus facile'],
+};
+const SHIP_N = ['', 'Sloop', 'Brigantin', 'Frégate', 'Galion'];
+const shp = () => G.ship || (G.ship = { coque: 0, voiles: 0, canons: 0, proue: 0 });
+const shipCost = k => Math.round(B() * 6 * Math.pow(2, shp()[k]));
+const shipLvl = () => Object.values(shp()).reduce((a, b) => a + b, 0);
+const shipTier = () => { const t = shipLvl(); return t < 4 ? 1 : t < 9 ? 2 : t < 15 ? 3 : 4; };
+const WIND = { fav: ['💨', 'Vent favorable', 'good'], con: ['💨', 'Vent contraire', 'bad'], calme: ['☁️', 'Mer calme', ''] };
+const windB = () => { const w = G.wind && G.wind.k, v = shp().voiles; return w === 'fav' ? 5 + v : w === 'con' ? Math.min(0, -7 + 2 * v) : 0; };
+const moralB = () => G.moral >= 80 ? 4 : G.moral < 30 ? -5 : 0;
+const rhumCost = () => Math.round(B() * 1.5);
+function piParts() {
+  if (G.era !== 1) return [];
+  return [['💣 canons', 2 * shp().canons], [G.wind && G.wind.k === 'con' ? '💨 vent contraire' : '💨 vent', windB()], ['🍺 moral', moralB()], ['🌩️ tempête', G.storm > 0 ? -8 : 0]];
+}
+function piBuffs(b) {
+  const w = windB(); if (w) b.push(`💨${w > 0 ? '+' : ''}${w}`);
+  if (G.storm > 0) b.push(`🌩️×2 (${G.storm})`);
+  if (G.moral < 30) b.push('🍺⚠️');
+}
+// Le perroquet commente l'aventure (une phrase toutes les 6 s au plus)
+let parT = 0;
+function parrot(msg, force) {
+  if (G.era !== 1 || !started || view !== 'feed') return;
+  const now = Date.now(); if (now < parT && !force) return; parT = now + 6000;
+  let p = $('parrot'); if (!p) { p = document.createElement('div'); p.id = 'parrot'; phone.append(p); }
+  p.innerHTML = `${pic('img/a_pi_perroquet.png')}<span>${esc(msg)}</span>`;
+  p.classList.remove('on'); void p.offsetWidth; p.classList.add('on');
+  tone(1700, .07, { type: 'square', vol: .04, to: 2500 }); tone(2300, .09, { type: 'square', vol: .04, at: .1, to: 1500 });
+  clearTimeout(p._t); p._t = setTimeout(() => p.classList.remove('on'), 2700);
+}
+const PARLE = ['Hissez les voiles !', 'Coco veut du rhum !', 'Terre ! Terre !', 'Pièces de huit !', 'À l\'abordage !', 'Moussaillon ! Moussaillon !'];
+function piTick() {
+  const S = shp();
+  // Un vent par chapitre : favorable, contraire ou calme
+  const key = G.cycle * 10 + G.chap;
+  if (!G.wind || G.wind.c !== key) {
+    G.wind = { c: key, k: wpick([['fav', 40], ['con', 35], ['calme', 25]]) };
+    const [, n] = WIND[G.wind.k], v = windB();
+    if (G.n > 2) later(() => toast(`💨 ${n.toUpperCase()}<small>pour tout ce chapitre : ${v ? (v > 0 ? '+' : '') + v + ' % de chance aux combats' : 'aucun effet'}${G.wind.k === 'con' && S.voiles < 4 ? ' · de meilleures voiles l\'adoucissent' : ''}</small>`), 700);
+  }
+  // Tempête : plus risquée (−8 %), mais tous les gains de combat ×2 pendant 8 cartes
+  if (G.storm > 0) { if (--G.storm === 0) later(() => toast('☀️ LA TEMPÊTE SE CALME<small>les gains redeviennent normaux</small>'), 600); }
+  else if (G.n > 20 && Math.random() < .03) {
+    G.storm = 8;
+    later(() => { toast('🌩️ TEMPÊTE !<small>8 cartes : −8 % de chance, mais gains de combat ×2</small>', 'achv'); parrot('Tempête en vue !', 1); flashIt('#9ad', .35); }, 500);
+  }
+  // Le moral remonte doucement vers 50 % quand rien ne se passe
+  if (G.moral < 50) G.moral = Math.min(50, G.moral + .15);
+}
+function piCard(c) {
+  if (c.kind === 'boss') parrot('Gros poisson ! Gros poisson !');
+  else if (c.art === '🧰') parrot('Coffre ! Coffre !');
+  else if (c.golden) parrot('De l\'or ! De l\'or !');
+  else if (c.kind === 'fight' && c.art === '🔫') parrot('Chasseur ! Chasseur !');
+  else if (Math.random() < .04) parrot(pick(PARLE));
+}
+// Après chaque combat : moral, prime, fragments de carte, mutinerie, chasseurs de primes
+function piFight(c, win, amt, crit) {
+  const boss = c.kind === 'boss';
+  G.moral = clamp(G.moral + (win ? (boss ? 8 : 2) : -4), 0, 100);
+  if (win) {
+    G.prime += Math.round(B() * (boss ? 10 : c.elite ? 2 : 1));
+    if (G.storm > 0) later(() => floatTxt('🌩️ Tempête : gains ×2'), 700);
+    if (crit) parrot('Pièces de huit !');
+    if (boss ? !c.phaseMid : Math.random() < .14) {
+      G.frag++;
+      if (G.frag >= 4) {
+        G.frag = 0; G.maps++; if (!queued('tresor')) schedule('tresor', 1);
+        later(() => { toast('🗺️ CARTE AU TRÉSOR COMPLÈTE !<small>4 fragments réunis : il est temps de creuser</small>', 'achv'); parrot('Trésor ! Trésor !', 1); sfx.reveal(2); }, 1300);
+      } else later(() => toast(`🗺️ FRAGMENT DE CARTE ${G.frag}/4<small>réunis-en 4 pour trouver un grand trésor</small>`), 1300);
+    }
+    if (G.prime > B() * 20 && G.n >= (G.huntCd || 0) && Math.random() < .08 && !queued('chasseur')) { G.huntCd = G.n + 15; schedule('chasseur', ri(2, 5)); }
+  } else if (G.lossStreak >= 2) parrot('Coulé ! Coulé !');
+  if (G.moral < 25 && G.n >= (G.mutCd || 0) && !queued('mutin')) { G.mutCd = G.n + 25; schedule('mutin', 1); }
+}
+function shipUp(k) {
+  const S = shp(), c = shipCost(k);
+  if (!SHIP[k] || S[k] >= 5 || G.gold < c) return;
+  const t0 = shipTier();
+  G.gold -= c; S[k]++; sfx.level(); buzz(30);
+  if (shipTier() > t0) later(() => { toast(`⛵ TON NAVIRE DEVIENT UN${shipTier() === 3 ? 'E' : ''} ${SHIP_N[shipTier()].toUpperCase()} !<small>l'équipage est fier : moral +10 %</small>`, 'achv'); G.moral = clamp(G.moral + 10, 0, 100); parrot('Beau navire ! Beau navire !', 1); }, 300);
+  refresh();
+}
+function rhum() {
+  const c = rhumCost(); if (G.gold < c || G.moral >= 100) return;
+  G.gold -= c; G.moral = clamp(G.moral + 15, 0, 100); sfx.coin && sfx.coin(); tone(500, .12, { type: 'triangle', vol: .08 }); floatTxt('🍺 Santé ! Moral +15 %');
+  refresh();
+}
+function navTab() {
+  const S = shp(), t = shipTier(), w = G.wind ? WIND[G.wind.k] : WIND.calme, wb = windB();
+  const ups = Object.entries(SHIP).map(([k, [e, n, d]]) => { const lv = S[k], mx = lv >= 5, c = shipCost(k);
+    return `<div class="bld"><div class="be">${e}</div><div class="bt"><b>${n}</b><span class="lv">niv ${lv}/5</span><br>${esc(d)}</div>
+      <button data-a="ship:${k}" ${mx || G.gold < c ? 'disabled' : ''}>${mx ? 'MAX' : `Améliorer<br>${fmt(c)} 🪙`}</button></div>`; }).join('');
+  const fp = ['0 0', '100% 0', '0 100%', '100% 100%'];
+  return `<div class="nship">${pic(`img/v_pi_navire${t}.png`)}<b>${SHIP_N[t]}</b><small>${t < 4 ? `encore ${[0, 4, 9, 15][t] - shipLvl()} amélioration${[0, 4, 9, 15][t] - shipLvl() > 1 ? 's' : ''} pour un plus grand navire` : 'le plus grand navire des sept mers'}</small></div>
+    <div class="pmeter"><span class="${w[2]}">${w[0]} ${w[1]}${wb ? ` ${wb > 0 ? '+' : ''}${wb} %` : ''}</span>${G.storm > 0 ? `<span class="bad">🌩️ Tempête · ${G.storm} cartes · gains ×2</span>` : ''}<span class="${G.moral >= 80 ? 'good' : G.moral < 30 ? 'bad' : ''}">🍺 Moral ${Math.round(G.moral)} %</span></div>
+    <div class="ksec">⛵ Améliorer le navire</div>${ups}
+    <div class="ksec">🍺 Moral de l'équipage</div>
+    <div class="mstock"><div class="mb"><i style="width:${G.moral}%"></i></div><span>${Math.round(G.moral)} %</span></div>
+    <button class="btn pres" data-a="rhum" ${G.gold < rhumCost() || G.moral >= 100 ? 'disabled' : ''}>🍺 Tournée de rhum · ${fmt(rhumCost())} 🪙 (+15 %)</button>
+    <div class="khint">Victoire : +2 %, défaite : −4 %. À 80 % et plus : +4 % de chance. Sous 30 % : −5 %, et sous 25 % l'équipage se mutine.</div>
+    <div class="ksec">🔫 Avis de recherche</div>
+    <div class="wanted">${pic('img/a_pi_avis.png')}<div class="wtx"><b>RECHERCHÉ</b><span class="wf">${pic('img/a_pi_corsaire.png')}</span><span>mort ou vif</span><i>${fmt(G.prime)} 🪙</i></div></div>
+    <div class="khint">Ta prime monte à chaque victoire (beaucoup contre un boss). Plus elle est haute, plus les chasseurs de primes te traquent : les battre rapporte 5 % de ta prime.</div>
+    <div class="ksec">🗺️ Carte au trésor</div>
+    <div class="frags">${fp.map((f, i) => `<i class="${i < G.frag ? 'on' : ''}" style="--fp:${f}"></i>`).join('')}</div>
+    <div class="khint">Fragments : <b>${G.frag}/4</b>${G.maps ? ` · <b>${G.maps}</b> carte${G.maps > 1 ? 's' : ''} à creuser (elle arrive dans l'Aventure)` : ''}. Les combats gagnés donnent parfois un fragment (toujours contre un boss).</div>`;
+}
+// Fouille : 16 cases de sable, 5 coups de pelle, chaque trou dit si tu chauffes
+const digGain = () => Math.round(B() * 12 * gainK());
+function digGame(cb) {
+  const box = document.createElement('div'); box.className = 'roll digg';
+  const X = ri(0, 15); let shots = 5, over = false;
+  box.innerHTML = `<div class="rlabel">⛏️ Trouve le coffre · <b class="dleft">5</b> coups de pelle</div><div class="dgrid">${Array.from({ length: 16 }, (_, i) => `<button data-d="${i}"></button>`).join('')}</div><div class="rres"><span class="thint">🔥 brûlant · ☀️ chaud · 🫧 froid</span></div>`;
+  cur.el.appendChild(box);
+  const left = box.querySelector('.dleft');
+  const end = ok => {
+    over = true;
+    const t = box.querySelector(`[data-d="${X}"]`); t.className = 'x'; t.innerHTML = pic('img/a_pi_tresor.png');
+    if (ok) {
+      const g = digGain(); G.gold += g; G.rs.gold += g; G.f.tresor = 1;
+      box.querySelector('.rres').innerHTML = `<b class="win">🧰 TRÉSOR ! +${fmt(g)} 🪙</b>`;
+      coins(18); sfx.jackpot(); flashIt('#ffcf4a', .5); spawn('jackpot', '🧰 TRÉSOR 🧰'); buzz([80, 40, 80, 40, 200]); parrot('Trésor ! Trésor !', 1);
+      const it = makeItem(rollRarity(2));
+      later(() => { box.remove(); showPack(it, gainItem(it), cb); }, 1500);
+    } else {
+      const g = Math.round(digGain() * .12); G.gold += g;
+      box.querySelector('.rres').innerHTML = `<b class="lose">Raté !</b><span>quelques pièces dans le sable : +${fmt(g)} 🪙</span>`;
+      sfx.lose(); later(() => { box.remove(); cb(); }, 1700);
+    }
+  };
+  box.addEventListener('click', e => {
+    const b = e.target.closest('[data-d]'); e.stopPropagation();
+    if (!b || over || b.classList.length) return;
+    const i = +b.dataset.d, d = Math.abs(i % 4 - X % 4) + Math.abs((i >> 2) - (X >> 2));
+    tone(180 + rnd(0, 40), .1, { type: 'triangle', vol: .1 }); noise(.08, { f: 900, vol: .06 }); buzz(15);
+    if (d === 0) return end(true);
+    b.className = d === 1 ? 'h1' : d === 2 ? 'h2' : 'h3'; b.textContent = d === 1 ? 'brûlant' : d === 2 ? 'chaud' : 'froid';
+    left.textContent = --shots;
+    if (shots <= 0) later(() => end(false), 300);
+  });
+  if (autoOn) later(() => end(Math.random() < .35), 900);
+}
+// Abordage : 3 manches avec l'aiguille (canonnade, grappins, duel au sabre)
+function boardGame(g, lose, cb) {
+  const S = shp(), R = [
+    { n: '💣 Canonnade', d: 'fais feu quand l\'aiguille passe dans le vert', w: 20 + 3 * S.canons, P: 560 },
+    { n: '🪝 Grappins', d: 'la cible bouge avec la houle', w: 18 + 2 * S.voiles, P: 600, drift: 1 },
+    { n: '⚔️ Duel au sabre', d: 'deux coups dans le vert', w: 15 + 2 * S.proue + (G.moral >= 80 ? 4 : 0), P: 520, hits: 2 },
+  ];
+  let i = 0, won = 0;
+  const next = () => {
+    if (i >= 3) return end();
+    const r = R[i];
+    runNeedle(cur.el, { w: r.w, P: r.P, drift: r.drift, hits: r.hits, perfW: 4, label: `<b>Manche ${i + 1}/3 · ${r.n}</b><br>${r.d}`, cls: 'board' }, res => {
+      if (res.inZ) { won++; spawn('combo', `✔️ ${r.n.split(' ')[1]} !`); sfx.win(); } else { floatTxt('❌ Manche perdue'); tone(200, .2, { type: 'sawtooth', vol: .08 }); }
+      i++; later(() => { res.box.remove(); next(); }, 650);
+    });
+  };
+  const end = () => {
+    G.moral = clamp(G.moral + [-8, 0, 4, 10][won], 0, 100);
+    if (won) {
+      const gain = Math.round([0, .5, 1.2, 2][won] * g); G.gold += gain; G.rs.gold += gain; G.prime += Math.round(B() * won);
+      coins(6 + won * 4); floatTxt(`🏴‍☠️ ${won}/3 manches · +${fmt(gain)} 🪙`);
+      if (won === 3) { G.f.abord = 1; spawn('jackpot', '🏴‍☠️ NAVIRE PRIS 🏴‍☠️'); sfx.jackpot(); parrot('Victoire ! Victoire !', 1); const it = makeItem(rollRarity(1)); later(() => showPack(it, gainItem(it), cb), 900); return; }
+    } else { const l = Math.min(G.gold, lose); G.gold -= l; floatTxt(`💥 Repoussés ! −${fmt(l)} 🪙`); sfx.lose(); flashIt('#f0244a', .35); parrot('Coulé ! Coulé !', 1); }
+    later(cb, 900);
+  };
+  next();
+}
+// Kraken : tape vite pour vider sa jauge avant la fin du temps (elle remonte toute seule)
+function krakGame(g, l, cb) {
+  const box = document.createElement('div'); box.className = 'roll krak';
+  box.innerHTML = `<div class="rlabel">🐙 TAPE ! TAPE ! TAPE !</div><div class="kk">${pic('img/a_pi_kraken.png')}</div><div class="kbar"><i></i></div><div class="ktime"><i></i></div><div class="rres"><span class="thint">👆 tape partout, le plus vite possible</span></div>`;
+  cur.el.appendChild(box);
+  const bar = box.querySelector('.kbar i'), tb = box.querySelector('.ktime i'), kk = box.querySelector('.kk');
+  const T = 7000, MAX = 28 - Math.min(10, 2 * shp().canons);
+  let hp = MAX, t0 = performance.now(), last = t0, stopped = false, raf;
+  const step = now => {
+    if (stopped) return;
+    hp = Math.min(MAX, hp + (now - last) / 1000 * 1.8); last = now;
+    bar.style.transform = `scaleX(${hp / MAX})`; tb.style.transform = `scaleX(${Math.max(0, 1 - (now - t0) / T)})`;
+    if (now - t0 >= T) return end(false);
+    raf = requestAnimationFrame(step);
+  };
+  raf = requestAnimationFrame(step);
+  const end = ok => {
+    if (stopped) return; stopped = true; cancelAnimationFrame(raf);
+    phone.removeEventListener('pointerdown', tap, true); document.removeEventListener('keydown', tap, true);
+    box.querySelector('.thint')?.remove();
+    if (ok) { G.gold += g; G.rs.gold += g; G.moral = clamp(G.moral + 10, 0, 100); G.f.kraken = 1; box.querySelector('.rres').innerHTML = `<b class="win">🐙 REPOUSSÉ ! +${fmt(g)} 🪙</b>`; coins(14); sfx.jackpot(); spawn('jackpot', '🐙 KRAKEN REPOUSSÉ 🐙'); buzz([80, 40, 200]); }
+    else { const x = Math.min(G.gold, l); G.gold -= x; G.moral = clamp(G.moral - 6, 0, 100); box.querySelector('.rres').innerHTML = `<b class="lose">🐙 LE KRAKEN T'A SECOUÉ</b><span>−${fmt(x)} 🪙</span>`; sfx.lose(); shakeIt(2); }
+    later(() => { box.remove(); cb(); }, 1300);
+  };
+  function tap(e) {
+    if (stopped) return;
+    if (e.type === 'keydown' && ![' ', 'Enter', 'ArrowUp'].includes(e.key)) return;
+    e.preventDefault(); e.stopPropagation();
+    hp -= 1; tone(140 + rnd(0, 80), .06, { type: 'square', vol: .06 }); buzz(8);
+    kk.classList.remove('hit'); void kk.offsetWidth; kk.classList.add('hit');
+    if (hp <= 0) end(true);
+  }
+  if (autoOn) later(() => end(Math.random() < .5), 1200);
+  else later(() => { if (stopped) return; phone.addEventListener('pointerdown', tap, true); document.addEventListener('keydown', tap, true); }, 250);
+}
+const PIW = {
+  crew: { e: '🏴‍☠️', h: '', n: "L'équipage" },
+  par: { e: '🦜', h: '', n: 'Coco le perroquet' },
+  hunt: { e: '🔫', h: '', n: 'Chasseur de primes' },
+};
+Object.assign(MK, {
+  abordage() {
+    G.abCd = G.n + 10;
+    const g = Math.round(B() * 4 * gainK()), lose = Math.round(B() * 1.5 * lossBase() * lossK());
+    return { kind: 'choice', who: PIW.crew, art: '🚢', src: 'un navire marchand à l\'horizon', risk: '🏴‍☠️ Abordage',
+      text: 'Un galion chargé d\'or croise ta route ! Trois manches : la canonnade, les grappins, puis le duel au sabre. Chaque manche gagnée rapporte, et les trois ensemble : un objet en prime.',
+      opts: [{ l: '🏴‍☠️ À l\'abordage !', sub: `3 manches · jusqu'à +${fmt(g * 2)} 🪙 · 0/3 : −${fmt(lose)} 🪙`, game(cb) { boardGame(g, lose, cb); } },
+        { l: '⛵ Le laisser filer', sub: 'moral −3 %', fx() { G.moral = clamp(G.moral - 3, 0, 100); } }] };
+  },
+  tresor() {
+    return { kind: 'choice', who: PIW.par, art: '🗺️', tag: 'gold', src: '4 fragments réunis', risk: '🗺️ Carte au trésor',
+      text: 'La carte est complète ! Un grand X sur une petite île. Tu as 5 coups de pelle pour trouver le coffre : chaque trou te dit si tu chauffes.',
+      opts: [{ l: '⛏️ Creuser', sub: `mini-jeu · grand coffre +${fmt(digGain())} 🪙 et un objet rare`, ok: G.maps > 0, no: 'Plus de carte 😢', game(cb) { G.maps--; digGame(cb); } },
+        { l: '🧭 Plus tard', sub: 'la carte reste dans ta cale', fx() { schedule('tresor', 15); } }] };
+  },
+  mutin() {
+    const pay = Math.round(B() * 4), party = Math.round(B() * 2);
+    const s = { chance: 55, win: Math.round(B() * 2), lose: Math.round(B() * 2 * lossBase()), xp: 12, onWin() { G.moral = 50; }, onLose() { G.moral = 20; G.menace += 5; } };
+    return { kind: 'choice', who: PIW.crew, art: '🏴‍☠️', src: `moral de l'équipage : ${Math.round(G.moral)} %`, risk: '😤 Mutinerie',
+      text: 'L\'équipage gronde : trop de défaites et pas assez de rhum. Le maître d\'équipage plante son sabre dans la table : « On veut notre part, capitaine ! »',
+      onShow() { later(() => parrot('Mutinerie ! Mutinerie !', 1), 400); },
+      opts: [{ l: '💰 Payer leur part', sub: `−${fmt(pay)} 🪙 · moral 65 %`, cost: pay, fx() { G.moral = 65; } },
+        { l: '⚔️ Punir les meneurs', sub: `${s.chance} % · gagné : moral 50 % · perdu : 20 %`, risk: '⚔️ Mutinerie', stake: s },
+        { l: '🎉 Faire la fête', sub: `−${fmt(party)} 🪙 · moral 80 % · menace +6`, cost: party, fx() { G.moral = 80; G.menace += 6; } }] };
+  },
+  chasseur() {
+    const b = Math.round(G.prime * .05);
+    const c = MK.fight({ pi: 2, art: '🔫', who: PIW.hunt, src: 'ton avis de recherche circule',
+      text: `Un chasseur de primes a reconnu ton visage sur l'avis de recherche (${fmt(G.prime)} 🪙). Il épaule son mousquet !` });
+    const w0 = c.stake.onWin, l0 = c.stake.onLose;
+    c.stake.onWin = (a, cr) => { w0(a, cr); G.gold += b; later(() => floatTxt(`🔫 +${fmt(b)} 🪙 de prime`), 900); };
+    c.stake.onLose = (a, cr) => { l0(a, cr); G.prime = Math.round(G.prime * .85); };
+    c.risk = '🔫 Chasseur de primes'; c.likeL = '⚔️ Se défendre';
+    return c;
+  },
+  kraken() {
+    G.krakCd = G.n + 60;
+    const g = Math.round(B() * 8 * gainK()), l = Math.round(B() * 3 * lossBase());
+    return { kind: 'choice', who: PIW.par, art: '🫧', tag: 'boss', src: 'les eaux bouillonnent', risk: '🐙 LE KRAKEN',
+      text: 'Le Kraken surgit des profondeurs et enlace la coque ! Tape le plus vite possible pour le repousser avant qu\'il ne broie le navire.',
+      onShow() { later(() => parrot('Kraken ! Kraken !', 1), 300); sfx.boss(); buzz([120, 60, 120]); },
+      opts: [{ l: '🐙 Repousser le Kraken', sub: `tape vite · +${fmt(g)} 🪙 · raté : −${fmt(l)} 🪙`, game(cb) { krakGame(g, l, cb); } }] };
+  },
+});
+const PI_A = { coffre: 'pi_tresor', porte: 'pi_porte', piege: 'pi_piege', feu: 'pi_feu' };
+const aImg = n => `img/a_${G && G.era === 1 && PI_A[n] || n}.png`;
 function rollKind() {
   return wpick([['fight', 46], ['mission', 16], ['dice', G.gold >= 20 ? 7 : 0], ['chest', G.gold >= B() ? 4 + 3 * G.up.tresor : 0], ['boost', G.gold > 40 ? 8 : 0], ['flavor', 6],
     ['wheel', G.gold >= B() * 1.5 ? 3 : 0], ['legend', G.lvl >= 4 && G.n > 60 ? .7 : 0],
     ['chain', Object.keys(G.chains).length < 3 && !queued('chainEnd') && G.n > 15 ? 4 : 0],
-    ['dilemma', G.n > 8 ? 7 : 0], ['evcard', realEv() ? 6 : 0], ['pnj', G.n > 20 ? 4 : 0], ['crochet', G.n > 12 && G.n >= G.lockCd ? 3 : 0], ['maudit', G.n > 25 && !G.curse ? 3 : 0]]);
+    ['dilemma', G.n > 8 ? 7 : 0], ['evcard', realEv() ? 6 : 0], ['pnj', G.n > 20 ? 4 : 0], ['crochet', G.n > 12 && G.n >= G.lockCd ? 3 : 0], ['maudit', G.n > 25 && !G.curse ? 3 : 0],
+    ['abordage', G.era === 1 && G.n > 12 && G.n >= (G.abCd || 0) ? 5 : 0], ['kraken', G.era === 1 && G.n > 30 && G.n >= (G.krakCd || 0) ? .8 : 0]]);
 }
 function pickNext() {
   lastParts = null; advT = null;
@@ -2664,10 +2980,12 @@ function advance() {
   armyTick();
   tickWorld();
   kevTick();
+  if (G.era === 1) piTick();
   const pc = pickNext();
   if (pc.kind === 'fight' && pc.stake && G.n > 3 && Math.random() < goldRate()) makeGolden(pc);
   const next = buildCard(pc);
   if (next.onShow) next.onShow();
+  if (G.era === 1) piCard(next);
   if (next.kind === 'boss' || next.kind === 'legend') { sfx.boss(); buzz([120, 60, 120]); }
   if (next.golden) { sfx.shimmer(); buzz([30, 30, 30, 30, 30]); }
   G.menace = clamp(G.menace, 0, 100); G.gold = Math.max(0, Math.round(G.gold));
@@ -2702,6 +3020,7 @@ function updateHud() {
   if (G.merc > 0) buffs.push(`🪓×${G.merc}`);
   if (G.frenzy > 0) buffs.push(`🔥×2 (${G.frenzy})`);
   const pws = Object.keys(PW).filter(k => G.pw[k]).map(k => PW[k][0] + G.pw[k]).join(''); if (pws) buffs.push(pws);
+  if (G.era === 1) piBuffs(buffs);
   $('res').innerHTML = `<span>🪙 <b id="gold">${fmt(shownGold)}</b></span>
     <span>⭐ Niv ${G.lvl}<span class="xpb"><i style="width:${Math.min(100, G.xp / xpNeed() * 100)}%"></i></span></span>
     ${G.streak > 0 ? `<span class="fire t${G.streak >= 10 ? 3 : G.streak >= 5 ? 2 : 1}"><i class="fl">🔥</i>${G.streak} ×${streakK().toFixed(1)}</span>` : ''}
@@ -2984,9 +3303,9 @@ function runView() {
   let body = '';
   if (R.st === 'doors') {
     const ds = R.map[R.room - 1];
-    body = `<div class="rtxt">${R.msg || ''}</div><div class="doors">${ds.map((t, i) => `<button class="door" data-r="door:${i}">${pic('img/a_porte.png')}<b>${ROOM[t][0]} ${ROOM[t][1]}</b><small>${ROOM[t][2]}</small></button>`).join('')}</div>`;
+    body = `<div class="rtxt">${R.msg || ''}</div><div class="doors">${ds.map((t, i) => `<button class="door" data-r="door:${i}">${pic(aImg('porte'))}<b>${ROOM[t][0]} ${ROOM[t][1]}</b><small>${ROOM[t][2]}</small></button>`).join('')}</div>`;
   } else body = roomHtml(R);
-  d.innerHTML = `<div class="rhead"><b>${R.daily ? '🗝️ Donjon du jour' : R.hard ? '💀 Hardcore' : '🧭 Expédition'} · salle ${R.room}/10</b><span>${hearts}</span><span>💰 ${fmt(R.pot)}</span></div>
+  d.innerHTML = `<div class="rhead"><b>${R.daily ? '🗝️ Donjon du jour' : R.hard ? '💀 Hardcore' : G.era === 1 ? '🧭 Grotte aux trésors' : '🧭 Expédition'} · salle ${R.room}/10</b><span>${hearts}</span><span>💰 ${fmt(R.pot)}</span></div>
     <div class="rprog">${prog}</div><div class="rrel">${rel}</div><div class="rbody">${body}</div>
     <div class="rfoot"><button data-r="pause">⏸️ Plus tard</button>${R.pot ? `<button data-r="flee">🏃 Fuir (garder ${fmt(Math.round(R.pot * .7))} 🪙)</button>` : ''}</div>`;
 }
@@ -2994,9 +3313,9 @@ function roomHtml(R) {
   const t = R.st, btn = (k, l, sub, dis) => `<button class="rbtn" data-r="${k}" ${dis ? 'disabled' : ''}>${l}${sub ? `<small>${sub}</small>` : ''}</button>`;
   const art = a => `<div class="rart">${a}</div>`;
   if (t === 'combat') return art(artImg(R.foe)) + `<div class="rtxt">${R.msg || 'Une bande de la Horde garde la salle.'}</div>` + btn('fight', '⚔️ Combattre', `+${fmt(runGain())} 🪙 au butin · une défaite coûte ❤️`);
-  if (t === 'tresor') return art(pic('img/a_coffre.png')) + `<div class="rtxt">${R.msg || 'Un coffre fermé à goupilles. Et s\'il mordait ?'}</div>` + btn('pick', '🔐 Crocheter', `+${fmt(runGain(1.2 * (hasR('aimant') ? 2 : 1)))} 🪙 · 25 % : une relique · ⚠️ mimiques`) + btn('next', '🚶 Laisser le coffre');
-  if (t === 'piege') return art(pic('img/a_piege.png')) + `<div class="rtxt">${R.msg || 'Des pics sortent du sol en rythme. Saute au bon moment !'}</div>` + btn('trap', '🦘 Traverser', 'aiguille rapide · raté = ❤️');
-  if (t === 'repos') return art(pic('img/a_feu.png')) + `<div class="rtxt">${R.msg || 'Un feu de camp encore chaud. Le calme avant la tempête.'}</div>` + btn('heal', '❤️ Se reposer', '+1 vie', R.hp >= R.max) + btn('search', '🔎 Fouiller les sacs', `+${fmt(runGain())} 🪙`);
+  if (t === 'tresor') return art(pic(aImg('coffre'))) + `<div class="rtxt">${R.msg || 'Un coffre fermé à goupilles. Et s\'il mordait ?'}</div>` + btn('pick', '🔐 Crocheter', `+${fmt(runGain(1.2 * (hasR('aimant') ? 2 : 1)))} 🪙 · 25 % : une relique · ⚠️ mimiques`) + btn('next', '🚶 Laisser le coffre');
+  if (t === 'piege') return art(pic(aImg('piege'))) + `<div class="rtxt">${R.msg || (G.era === 1 ? 'Une palourde géante claque des mâchoires en rythme. Saute au bon moment !' : 'Des pics sortent du sol en rythme. Saute au bon moment !')}</div>` + btn('trap', '🦘 Traverser', 'aiguille rapide · raté = ❤️');
+  if (t === 'repos') return art(pic(aImg('feu'))) + `<div class="rtxt">${R.msg || 'Un feu de camp encore chaud. Le calme avant la tempête.'}</div>` + btn('heal', '❤️ Se reposer', '+1 vie', R.hp >= R.max) + btn('search', '🔎 Fouiller les sacs', `+${fmt(runGain())} 🪙`);
   if (t === 'marchand') {
     const k = G.rep.marchand, pk = k >= 3 ? .7 : k <= -3 ? 1.5 : 1, offer = R.offer || [];
     return art(porImg(CH.bastien)) + `<div class="rtxt">${R.msg || `Bastien a installé son étal dans le donjon${k >= 3 ? ' : « Prix d\'ami ! »' : k <= -3 ? ' et te regarde de travers (prix ×1,5)' : ''}. Il ne prend que le butin de l'expédition.`}</div>`
@@ -3163,7 +3482,7 @@ function renderExp() {
   const R = G.run, dd = G.dd.day === today();
   const cd = (n, k) => G.n >= n ? '' : ` · dans ${n - G.n} carte${n - G.n > 1 ? 's' : ''}`;
   $('kingdom').innerHTML = `<div class="xhero"><b>🧭 Expéditions</b><span>Explore, pêche… et fais-toi des amis.</span></div>
-    <div class="xcard">${pic('img/a_porte.png')}<div><b>🧭 Expédition rogue-like</b><small>10 salles · tu choisis tes portes · reliques temporaires · un gardien au bout. 3 vies. Record : salle ${G.expBest || 0}/10</small>
+    <div class="xcard">${pic(aImg('porte'))}<div><b>${G.era === 1 ? '🧭 Grotte aux trésors' : '🧭 Expédition rogue-like'}</b><small>10 salles · tu choisis tes portes · reliques temporaires · un gardien au bout. 3 vies. Record : salle ${G.expBest || 0}/10</small>
       ${R && !R.daily ? '<button class="btn pres" data-a="xp:resume">▶️ Reprendre l\'expédition</button>' : `<button class="btn pres" data-a="xp:start" ${!expReady() || R ? 'disabled' : ''}>🧭 Partir${cd(G.expCd)}</button>`}</div></div>
     <div class="xcard">${pic('img/a_malvorn.png')}<div><b>💀 Expédition hardcore</b><small>Les mêmes 10 salles, mais une seule vie et aucun soin. Butin ×2,5 et +2 👑 au bout. Débloquée à la salle 5 en expédition normale. Record : salle ${G.hcBest || 0}/10</small>
       <button class="btn pres" data-a="xp:hard" ${!expReady() || R || (G.expBest || 0) < 5 ? 'disabled' : ''}>${(G.expBest || 0) < 5 ? '🔒 Atteins la salle 5' : `💀 Tenter${cd(G.expCd)}`}</button></div></div>
@@ -3240,6 +3559,7 @@ function gamble(c) {
     if (s.fight && !s.noCrit && (c.tim?.perfect || Math.random() * 100 < critP())) { crit = true; amt *= TL('guerrier', 4) ? 4 : 3; G.f.crit = 1; }
     if (s.fight && G.frenzy > 0) { amt *= 2; c.frz = 1; }
     if (c.tim && c.tim.gold2) amt *= 2;
+    if (s.fight && G.era === 1) { amt *= 1 + .05 * shp().proue; if (G.storm > 0) amt *= 2; }
     if (c.kind === 'fight') amt = Math.min(amt, B() * gainK() * 150);
     amt = Math.round(amt); G.gold += amt; G.bigWin = Math.max(G.bigWin, amt);
     if (s.golden) G.f.golden = 1;
@@ -3260,7 +3580,7 @@ function gamble(c) {
       if (c.kind === 'boss' && !c.phaseMid && !c.daily && TL('pillard', 4)) drop2 = makeItem(rollRarity(1));
     }
   } else {
-    amt = Math.min(G.gold, s.lose); G.gold -= amt;
+    amt = Math.min(G.gold, Math.round(s.lose * (s.fight && G.era === 1 ? 1 - .06 * shp().coque : 1))); G.gold -= amt;
   }
   if (s.bet === 10) G.bet = 1;
   if (s.fight) {
@@ -3272,6 +3592,7 @@ function gamble(c) {
     G.f.l90 = !win && s.chance >= 90 ? (G.f.l90 || 0) + 1 : 0; if (G.f.l90 >= 5) G.f.l90ok = 1;
   }
   if (s.fight && c.foe && c.kind === 'fight') tribeCombo(c, win);
+  if (s.fight && G.era === 1) piFight(c, win, amt, crit);
   if (win && c.ftype && counterOf(c.ftype)) addAXp(counterOf(c.ftype), .2);
   c.res = win ? (crit ? '💥' : '✅') : '❌';
   if (win && c.kind === 'mission' && c.art === '🥚' && Math.random() < .5) giveEgg("l'œuf de wyverne était encore chaud", 1);
@@ -3640,6 +3961,39 @@ function musStep(M, i, t, sd) {
   if (mo) tone(musFreq(M, cd + mo.d, 0), sd * mo.l + .1, { type: 'square', vol: .03, lp: 3200, lpTo: 500, at, bus });
   if (i % 256 === 255) musMot = [musMotif(), musMotif()]; // nouveau motif à chaque boucle de 16 mesures
 }
+// Monde 2 : chants de marins en 6/8 (tapements de pied, accordéon « oom-pa-pa », tambourin et violon)
+const SHANTY = [
+  { bpm: 108, r: 196, s: [0, 2, 4, 5, 7, 9, 11], p: [0, 3, 4, 0], tri: 1 },  // sol majeur : I IV V I
+  { bpm: 104, r: 147, s: [0, 2, 3, 5, 7, 9, 10], p: [0, 6, 0, 4], tri: 1 },  // ré dorien
+  { bpm: 112, r: 220, s: [0, 2, 4, 5, 7, 9, 10], p: [0, 6, 3, 0], tri: 1 },  // la mixolydien
+  { bpm: 100, r: 165, s: [0, 2, 3, 5, 7, 8, 10], p: [0, 5, 6, 0], tri: 1 },  // mi éolien
+];
+const SHANTY_BOSS = { bpm: 128, r: 147, s: [0, 2, 3, 5, 7, 8, 11], p: [0, 4, 0, 4], tri: 1, boss: 1 };
+function shantyMotif() {
+  const m = Array(24).fill(null); let d = pick([4, 7]);
+  for (let i = 0; i < 18;) {
+    if (Math.random() < (i % 3 === 0 ? .8 : .35)) { d = clamp(d + pick([-2, -1, 1, 1, 2, 0]), 2, 9); const l = i % 3 === 0 ? pick([1, 2, 3]) : 1; m[i] = { d, l }; i += l; }
+    else i++;
+  }
+  m[18] = { d: pick([7, 4, 9]), l: 5 };
+  return m;
+}
+function shantyStep(M, i, t, sd) {
+  const at = Math.max(0, t - AU.c.currentTime), st = i % 12, bar = Math.floor(i / 12), bus = AU.mg, beat = sd * 3;
+  const ph = bar % 16, cd = M.p[bar % M.p.length];
+  // pieds qui tapent sur le pont (temps 1 et 2 de la mesure à 6/8), plus lourds contre un boss
+  if (st === 0 || st === 6) { tone(105, .3, { type: 'sine', to: 42, vol: M.boss ? .24 : .17, at, bus }); noise(.03, { f: 900, vol: .05, at, bus }); }
+  // tambourin à contretemps
+  if (ph >= 1 && (st === 3 || st === 9)) noise(.09, { f: 7500, hp: 1, vol: .028, at, bus });
+  if (M.boss && st % 2 === 1) noise(.03, { f: 6000, hp: 1, vol: .012, at, bus });
+  // accordéon : basse sur le temps, accord sur les croches suivantes (deux scies légèrement désaccordées)
+  if (st === 0 || st === 6) tone(musFreq(M, cd + (st === 6 ? 4 : 0), -1), beat * .9, { type: 'square', vol: .045, lp: 700, at, bus });
+  if (ph >= 1 && (st === 2 || st === 4 || st === 8 || st === 10)) [0, 2, 4].forEach(k => { const f = musFreq(M, cd + k, 0); tone(f, sd * 1.5, { type: 'sawtooth', vol: .012, lp: 1900, att: .015, at, bus }); tone(f * 1.006, sd * 1.5, { type: 'sawtooth', vol: .009, lp: 1900, att: .015, at, bus }); });
+  // violon : la mélodie (motif B sur la 2e moitié)
+  const mo = ph >= 4 && ph < 15 && musMot[ph >= 10 ? 1 : 0][(bar % 2) * 12 + st];
+  if (mo) tone(musFreq(M, cd + mo.d, 1), sd * mo.l + .06, { type: 'sawtooth', vol: .026, att: .04, lp: 2800, at, bus });
+  if (i % 192 === 191) musMot = [shantyMotif(), shantyMotif()];
+}
 function medStep(M, i, t, sd) {
   const at = Math.max(0, t - AU.c.currentTime), st = i % 16, bar = Math.floor(i / 16), bus = AU.mg, beat = sd * 4;
   const ph = bar % 16, cd = M.p[bar % M.p.length];
@@ -3661,12 +4015,12 @@ function medStep(M, i, t, sd) {
 setInterval(() => {
   if (!OPT.snd || !OPT.mus || !started || document.hidden || !AU.c || AU.c.state !== 'running') { musT = 0; return; }
   if (!AU.mg) { AU.mg = AU.c.createGain(); AU.mg.gain.value = .55; AU.mg.connect(AU.m); }
-  const med = OPT.mst !== 'house', bo = cur && (cur.kind === 'boss' || cur.kind === 'legend'), L = med ? MED : MUS;
-  const M = bo ? (med ? MED_BOSS : MUS_BOSS) : L[(G.chap || 0) % L.length];
-  if (M !== musTh) { musTh = M; musMot = [musMotif(), musMotif()]; musS = 0; musT = 0; }
-  const c = AU.c, sd = 60 / M.bpm / 4;
+  const med = OPT.mst !== 'house', pir = med && G && G.era === 1, bo = cur && (cur.kind === 'boss' || cur.kind === 'legend'), L = pir ? SHANTY : med ? MED : MUS;
+  const M = bo ? (pir ? SHANTY_BOSS : med ? MED_BOSS : MUS_BOSS) : L[(G.chap || 0) % L.length];
+  if (M !== musTh) { musTh = M; musMot = M.tri ? [shantyMotif(), shantyMotif()] : [musMotif(), musMotif()]; musS = 0; musT = 0; }
+  const c = AU.c, sd = 60 / M.bpm / (M.tri ? 3 : 4);
   if (musT < c.currentTime) musT = c.currentTime + .05;
-  while (musT < c.currentTime + .25) { (med ? medStep : musStep)(M, musS, musT, sd); musS++; musT += sd; }
+  while (musT < c.currentTime + .25) { (M.tri ? shantyStep : med ? medStep : musStep)(M, musS, musT, sd); musS++; musT += sd; }
 }, 60);
 function toggleMus() {
   OPT.mus = OPT.mus ? 0 : 1;
@@ -3725,7 +4079,7 @@ function village() {
     const [x, b, w, z] = SLOT[i];
     h += `<span class="vb" style="left:${x}%;bottom:${b}px;width:${w}px;z-index:${z}">${bldImg(BE[n] && G.up[n] >= 4 ? n + '2' : n)}</span>`;
   });
-  const tier = +castle.slice(-1), cw = [0, 96, 112, 128, 146][tier];
+  const pir = G.era === 1, tier = pir ? shipTier() : +castle.slice(-1), cw = pir ? [0, 100, 116, 132, 150][tier] : [0, 96, 112, 128, 146][tier];
   for (let i = 0; i < 3; i++) h += `<span class="cloud" style="top:${8 + i * 17}px;width:${34 + i * 10}px;animation-duration:${70 + i * 25}s;animation-delay:-${i * 31}s"></span>`;
   for (let i = 0; i < 7; i++) h += `<span class="mote" style="left:${(i * 37 + 9) % 94}%;bottom:${10 + (i * 23) % 90}px;animation-duration:${4 + i % 3}s;animation-delay:-${i * .9}s"></span>`;
   const gob = Math.floor(G.W / 8);
@@ -3740,7 +4094,7 @@ function village() {
   if (K && K.k === 'voleur') h += `<span class="kthief" data-a="kev:voleur">${pic('img/a_voleur.png')}</span>`;
   if (K && K.k === 'fete') h += `<span class="kfete">🎉🎊🎉</span>`;
   const ban = G.skin && G.skin.banner ? `<span class="vban b-${G.skin.banner}" style="bottom:${52 + Math.round(cw * .72)}px;margin-left:-${Math.round(cw * .42)}px"></span>` : '';
-  return `${kevBox()}<div class="village vk${night ? ' night' : ''}${K && K.k === 'feu' ? ' burning' : ''}">${ban}${G.prestige ? `<span class="flag" style="bottom:52px;margin-left:${Math.round(cw * .4)}px">${bldImg('drapeau')}</span>` : ''}<span class="vc" style="width:${cw}px">${bldImg(castle)}</span>${h}</div>
+  return `${kevBox()}<div class="village vk${night ? ' night' : ''}${K && K.k === 'feu' ? ' burning' : ''}">${ban}${G.prestige ? `<span class="flag" style="bottom:52px;margin-left:${Math.round(cw * .4)}px">${bldImg('drapeau')}</span>` : ''}<span class="vc${pir ? ' ship' : ''}" style="width:${cw}px">${pir ? pic(`img/v_pi_navire${tier}.png`) : bldImg(castle)}</span>${h}</div>
     <div class="vcap">${gob ? `👺 ${gob} gobelin${gob > 1 ? 's' : ''} capturé${gob > 1 ? 's' : ''} travaillent pour toi` : 'Gagne des combats pour capturer des gobelins'}${night ? ' · 🔥 la Horde est aux portes' : ''}</div>`;
 }
 /* Événements du royaume : un incendie à éteindre, une fête à organiser, un voleur à attraper (15 cartes pour réagir) */
@@ -4031,9 +4385,10 @@ function showVisit() {
 }
 function renderKingdom() {
   const ch = CHAPS[G.chap];
-  const tabs = [['bat', '🏗️ Bâtir'], ['map', '🗺️ Carte'], ['eq', '🎒 Objets'], ['pet', '🐾 Familiers'], ['tow', '🗼 Tour'], ['suc', '🏆 Succès'], ['rec', '📜 Records'], ['pre', '👑 Prestige']];
+  const tabs = [['bat', '🏗️ Bâtir'], ...(G.era === 1 ? [['nav', '⛵ Navire']] : []), ['map', '🗺️ Carte'], ['eq', '🎒 Objets'], ['pet', '🐾 Familiers'], ['tow', '🗼 Tour'], ['suc', '🏆 Succès'], ['rec', '📜 Records'], ['pre', '👑 Prestige']];
   if (ktab === 'tow' && !LOCKS.tour()) ktab = 'bat';
-  const body = { bat: batTab, map: mapTab, eq: eqTab, pet: petTab, tow: towTab, suc: sucTab, rec: recTab, pre: preTab }[ktab]();
+  if (ktab === 'nav' && G.era !== 1) ktab = 'bat';
+  const body = { bat: batTab, nav: navTab, map: mapTab, eq: eqTab, pet: petTab, tow: towTab, suc: sucTab, rec: recTab, pre: preTab }[ktab]();
   $('kingdom').innerHTML = village() + `
     <div class="kname">Royaume d'Aldric</div>
     <div class="kera">${G.era ? `${ERA().e} ${esc(ERA().short)} · ` : ''}${G.prestige ? `Règne ${roman(G.prestige + 1)} · ` : ''}${G.cycle > 1 ? `Cycle ${roman(G.cycle)} · ` : ''}Chapitre ${roman(G.chap + 1)} : ${esc(ch.n)} · butins ×${mult().toFixed(1)}</div>
@@ -4044,8 +4399,9 @@ function renderKingdom() {
 function mineScene() {
   let h = '';
   const d = G.mine.depth;
-  for (let i = 0; i < Math.min(10, diggers()); i++) h += `<span class="vg" style="left:${6 + (i * 37) % 82}%;bottom:${4 + (i * 5) % 12}px;animation-delay:${i * .17}s">${bldImg('ouvrier')}</span>`;
-  return `<div class="village mine${d ? ' d' + d : ''}${winter() ? ' frozen' : ''}">${d ? '' : `<span class="vc">${bldImg('mine')}</span>`}<span class="vw">${bldImg('wagon')}</span>${h}</div>
+  const pir = G.era === 1, ou = pir ? pic('img/v_pi_ouvrier.png') : bldImg('ouvrier');
+  for (let i = 0; i < Math.min(10, diggers()); i++) h += `<span class="vg" style="left:${6 + (i * 37) % 82}%;bottom:${4 + (i * 5) % 12}px;animation-delay:${i * .17}s">${ou}</span>`;
+  return `<div class="village mine${d ? ' d' + d : ''}${winter() ? ' frozen' : ''}">${d && !pir ? '' : `<span class="vc">${pir ? pic('img/v_pi_epave.png') : bldImg('mine')}</span>`}<span class="vw">${pir ? pic('img/v_pi_wagon.png') : bldImg('wagon')}</span>${h}</div>
     <div class="vcap">👺 ${miners()} gobelins · ⛏️ ${diggers()} mineurs · 🔶 ${G.mine.pro} prospecteurs · 🛡️ ${G.mine.gar} gardes${expTeam() ? ` · 🧭 ${expTeam()} en expédition` : ''}${winter() ? ' · ❄️ la mine gèle' : ''}</div>`;
 }
 const STREAK = () => Math.min(10, G.mine.streak) * 5;
@@ -4076,7 +4432,7 @@ function renderMine() {
   const full = st >= cap * .9, sk = STREAK();
   const pend = ['fer', 'gem', 'cri'].map(k => [k, Math.floor(G.mine['p' + k[0]])]).filter(([, v]) => v > 0);
   $('kingdom').innerHTML = mineScene() + `
-    <div class="kname">Mine d'or · ${D.n}</div>
+    <div class="kname">${G.era === 1 ? 'Épave engloutie' : 'Mine d\'or'} · ${D.n}</div>
     <div class="kera">⛏️ ${fmt(mineRate() * 60)} 🪙 par heure · stockage ${1 + G.mine.wagon} h · ${fmt(G.mine.tot)} 🪙 minés ce règne</div>
     <div class="ores"><span>🔩 ${fmt(Math.floor(G.mine.fer))} fer</span><span>🔶 ${fmt(Math.floor(G.mine.gem))} gemmes</span><span>💠 ${fmt(Math.floor(G.mine.cri))} cristaux</span>${G.mine.streak ? `<span>📅 série ${G.mine.streak} j (+${sk} %)</span>` : ''}</div>
     ${mineEvent()}
@@ -4194,6 +4550,8 @@ $('kingdom').addEventListener('click', e => {
   else if (a === 'era') doTravel(+v);
   else if (a === 'chal') { setChal(v); refresh(); }
   else if (a === 'route') { setPath(v); refresh(); }
+  else if (a === 'ship') shipUp(v);
+  else if (a === 'rhum') rhum();
   else if (a === 'mup') mineUp(v);
   else if (a === 'unit') recruit(v);
   else if (a === 'collect') collect();
