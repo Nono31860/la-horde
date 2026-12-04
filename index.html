@@ -429,6 +429,7 @@
   .pw i { display: block; height: 100%; background: linear-gradient(90deg, #2fbf71, #5dff9a); }
   .pack .ph { margin-top: 14px; font-size: 13px; opacity: .8; position: relative; }
   .toast.achv { top: auto; bottom: 24%; font-size: 16px; border-color: #7dffb0; background: linear-gradient(135deg, #123a24ee, #0a1f14ee); z-index: 46; }
+  .plink { display: block; text-align: center; font-size: 12px; color: #fffa; text-decoration: underline; margin: 12px auto 4px; }
   /* Grandes révélations pixel art : nouveau règne, familier épique+, objet légendaire */
   .rev { position: absolute; inset: 0; z-index: 48; display: flex; flex-direction: column; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 42%, #1c1430ee, #000f 70%); overflow: hidden; animation: rollin .25s; cursor: pointer; text-align: center; padding: 0 18px; }
   .rays { position: absolute; left: 50%; top: 42%; width: 1000px; height: 1000px; margin: -500px 0 0 -500px; pointer-events: none;
@@ -688,6 +689,7 @@
     <button class="btn ghost hidden" id="install">📲 Installer sur l'écran d'accueil</button>
     <button class="btn ghost hidden" id="reset">Nouvelle partie</button>
     <div class="meta" id="records"></div>
+    <a class="plink" href="confidentialite.html" target="_blank" rel="noopener">Politique de confidentialité</a>
   </div>
 </div>
 
@@ -4169,7 +4171,7 @@ function gearMenu() {
   const d = document.createElement('div'); d.className = 'ask menu';
   const row = (m, on, l) => `<button data-m="${m}" class="tg${on ? ' on' : ''}">${l}<i>${on ? 'OUI' : 'NON'}</i></button>`;
   d.innerHTML = `<div class="askb"><p><b>⚙️ Réglages</b></p><div class="mb">${row('snd', OPT.snd, '🔊 Bruitages')}${row('mus', OPT.mus, '🎵 Musique')}${row('fast', OPT.fast, '⏩ Animations rapides')}
-    <button data-m="look">🎨 Apparence (aiguille, cadre, bannière)</button></div><button class="no">Fermer</button></div>`;
+    <button data-m="look">🎨 Apparence (aiguille, cadre, bannière)</button></div><a class="plink" href="confidentialite.html" target="_blank" rel="noopener">🔒 Politique de confidentialité</a><button class="no">Fermer</button></div>`;
   d.onclick = e => {
     if (e.target === d || e.target.closest('.no')) { d.remove(); return; }
     const b = e.target.closest('[data-m]'); if (!b) return;
