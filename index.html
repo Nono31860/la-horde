@@ -429,6 +429,35 @@
   .pw i { display: block; height: 100%; background: linear-gradient(90deg, #2fbf71, #5dff9a); }
   .pack .ph { margin-top: 14px; font-size: 13px; opacity: .8; position: relative; }
   .toast.achv { top: auto; bottom: 24%; font-size: 16px; border-color: #7dffb0; background: linear-gradient(135deg, #123a24ee, #0a1f14ee); z-index: 46; }
+  /* Grandes révélations pixel art : nouveau règne, familier épique+, objet légendaire */
+  .rev { position: absolute; inset: 0; z-index: 48; display: flex; flex-direction: column; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 42%, #1c1430ee, #000f 70%); overflow: hidden; animation: rollin .25s; cursor: pointer; text-align: center; padding: 0 18px; }
+  .rays { position: absolute; left: 50%; top: 42%; width: 1000px; height: 1000px; margin: -500px 0 0 -500px; pointer-events: none;
+    background: repeating-conic-gradient(var(--rc) 0deg 9deg, transparent 9deg 30deg); opacity: .22; animation: rspin 14s steps(84) infinite;
+    -webkit-mask: radial-gradient(circle, #000 0, #0000 46%); mask: radial-gradient(circle, #000 0, #0000 46%); }
+  .rev.on .rays, .pack .rays { opacity: .38; }
+  @keyframes rspin { to { transform: rotate(360deg); } }
+  .rev .rsp { position: relative; height: 150px; display: flex; align-items: flex-end; justify-content: center; margin-bottom: 14px; }
+  .rev .rsp img { height: 150px; image-rendering: pixelated; filter: drop-shadow(0 0 3px #000) drop-shadow(0 0 22px var(--rc)); }
+  .rev .egg { animation: eggsh .14s steps(2) infinite; }
+  .rev .egg.hard { animation-duration: .07s; filter: brightness(1.6) drop-shadow(0 0 30px var(--rc)); }
+  @keyframes eggsh { 0% { transform: rotate(-7deg) translateX(-3px); } 100% { transform: rotate(7deg) translateX(3px); } }
+  .rev .pop { animation: revin .55s steps(8) both, rfloat 1.6s .6s steps(4) infinite alternate; }
+  @keyframes revin { from { transform: scale(0) rotate(-20deg); } 60% { transform: scale(1.3) rotate(4deg); } to { transform: scale(1); } }
+  @keyframes rfloat { to { transform: translateY(-8px); } }
+  .rev .drop { animation: cdrop .9s steps(9) both, rfloat 1.6s 1s steps(4) infinite alternate; }
+  @keyframes cdrop { from { transform: translateY(-420px); } 70% { transform: translateY(10px) scaleY(.85); } to { transform: none; } }
+  .rev .rk1 { font: 900 12px system-ui, sans-serif; letter-spacing: .3em; color: var(--rc); text-shadow: 2px 2px 0 #000; position: relative; opacity: 0; }
+  .rev .rt { font: 400 40px Fell, serif; line-height: 1.05; color: #fff; text-shadow: 3px 3px 0 #000, 0 0 22px var(--rc); position: relative; opacity: 0; margin-top: 4px; }
+  .rev .rs { font-size: 14px; font-weight: 700; opacity: 0; margin-top: 10px; line-height: 1.45; position: relative; max-width: 300px; }
+  .rev.on .rk1, .rev.on .rt, .rev.on .rs { animation: rtin .45s steps(5) forwards; }
+  .rev.on .rt { animation-delay: .12s; } .rev.on .rs { animation-delay: .3s; }
+  @keyframes rtin { from { opacity: 0; transform: translateY(14px) scale(.7); } to { opacity: 1; transform: none; } }
+  .rev .rtap { position: absolute; bottom: 9%; font-size: 12px; opacity: 0; animation: rtin .4s 1.4s steps(4) forwards, blink 1s 1.8s steps(2) infinite; }
+  @keyframes blink { 50% { opacity: .3; } }
+  .px { position: absolute; width: var(--z); height: var(--z); background: var(--rc); box-shadow: 0 0 6px var(--rc); pointer-events: none; opacity: 0; animation: pxup var(--t) var(--d) steps(10) infinite; }
+  .px.w { background: #fff; }
+  @keyframes pxup { 0% { opacity: 0; transform: translateY(0); } 15% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; transform: translateY(-120px); } }
+  .pack .bigr { font: 400 30px Fell, serif; color: var(--rc); text-shadow: 3px 3px 0 #000, 0 0 18px var(--rc); margin-bottom: 12px; position: relative; animation: rtin .45s steps(5) both; }
 
   /* ---------- Écran titre ---------- */
   .screen { position: absolute; inset: 0; z-index: 50; display: flex; flex-direction: column; align-items: center; justify-content: safe center; overflow-y: auto; text-align: center; padding: 22px 24px; background: linear-gradient(#0005, #000c 75%), url(bg/titre.png) center / cover, #08060c; }
@@ -1051,6 +1080,7 @@ function hatch(e) {
   if (!ks.length) { const v = [20, 40, 80, 160, 320][r]; G.shards += v; toast(`🥚 L'ŒUF ${RAR[r].n} ÉCLOT…<small>un familier que tu as déjà ! Il est échangé contre ${v} 💎 éclats</small>`, 'achv'); return; }
   const k = pick(ks); G.pets[k] = 1;
   const better = !G.pet || PETS[k].r > PETS[G.pet].r; if (better) G.pet = k;
+  if (r >= 2) return petReveal(k, better ? '<br>🐾 il te suit déjà' : '<br>choisis-le dans Royaume → Familiers');
   toast(`🐣 ${PETS[k].n.toUpperCase()} ${RAR[r].n} !<small>${petDesc(k)}${better ? ' · il te suit déjà' : ' · choisis-le dans Royaume → Familiers'}</small>`, 'achv'); sfx.reveal(r);
 }
 /* ---------- Récompenses quotidiennes (série de 7 jours) ---------- */
@@ -1062,6 +1092,7 @@ function dailyPet() {
   if (!ks.length) { G.shards += 80; later(() => toast('🐾 TU AS DÉJÀ TOUS CES FAMILIERS<small>échangé contre 80 💎 éclats</small>', 'achv'), 400); return; }
   const k = wpick(ks.map(k => [k, [0, 70, 22, 7, 1][PETS[k].r]])), r = PETS[k].r;
   G.pets[k] = 1; const better = !G.pet || PETS[k].r > PETS[G.pet].r; if (better) G.pet = k;
+  if (r >= 2) return later(() => petReveal(k, better ? '<br>🐾 il te suit déjà' : '<br>choisis-le dans Royaume → Familiers'), 400);
   later(() => { toast(`🐣 ${PETS[k].n.toUpperCase()} ${RAR[r].n} !<small>${petDesc(k)}${better ? ' · il te suit déjà' : ' · choisis-le dans Royaume → Familiers'}</small>`, 'achv'); sfx.reveal(r); }, 400);
 }
 const DAILY_GIFTS = [
@@ -1166,6 +1197,7 @@ const gainBase = () => (1 + .12 * G.up.ecuries) * (1 + eq('g') / 100);
 const lineK = (p = G.prestige) => 1 + .6 * p;
 const wearK = () => Math.pow(.5, G.cycle - 1);
 const gainK = () => gainBase() * (1 + .25 * G.perm.fortune) * lineK() * wearK() * (TL('marchand', 1) ? 1.15 : 1) * (1 + petB('g') / 100) * (G.path === 'foret' ? 1.25 : 1);
+const lossBase = () => gainBase() * lineK() * wearK();
 const lossK = () => Math.max(.45, Math.max(.5, 1 - .1 * G.up.remparts) * (1 - eq('l') / 100)) * (TL('marchand', 3) ? .9 : 1) * (1 - petB('l') / 100);
 const streakK = () => 1 + .1 * Math.min(G.streak, 10);
 const critP = () => 5 + 4 * G.up.chapelle + eq('cr') + (TL('guerrier', 2) ? 4 : 0) + petB('cr') + genB('cr');
@@ -1586,7 +1618,7 @@ const MK = {
       kind: 'fight', who: d.who || CH.horde, art: d.art || f.e, text, src: d.src || hordeMood(), risk: P.n,
       foe: d.text ? null : G.chap + '_' + fi, trait: tk, ftype: d.text ? null : FTYPE[G.chap][fi], elite,
       stake: { chance: fightChance(P.c + (d.bonus || 0) + (tr.ch || 0) - (elite ? 6 : 0)), win: Math.round(B() * P.w * gainK() * streakK() * (tr.w || 1) * ek),
-        lose: Math.round(B() * P.l * gainBase() * lossK() * (tr.l || 1)), fight: true, xp: Math.round((10 + 5 * pi) * (1 + G.chap * .3) * (tr.xp || 1) * (elite ? 1.5 : 1)),
+        lose: Math.round(B() * P.l * lossBase() * lossK() * (tr.l || 1)), fight: true, xp: Math.round((10 + 5 * pi) * (1 + G.chap * .3) * (tr.xp || 1) * (elite ? 1.5 : 1)),
         lootK: (tr.loot || 1) * (elite ? 1.5 : 1), noCrit: tr.noCrit,
         onWin: fightWin,
         onLose: tk === 'soigneur' ? () => { fightLose(); schedule('fight', ri(2, 4), { fi, l, pi, src: 'la bande s\'est soignée et revient' }); } : fightLose },
@@ -1604,7 +1636,7 @@ const MK = {
     return c;
   },
   pillage(d) {
-    const loss = Math.min(G.gold, Math.round(B() * rnd(.8, 1.4) * gainBase() * lossK()));
+    const loss = Math.min(G.gold, Math.round(B() * rnd(.8, 1.4) * lossBase() * lossK()));
     const c = MK.fight({ pi: 1, l: d.l, src: `tu as ignoré les gobelins de ${d.l}`, art: '🏚️',
       text: `Les gobelins que tu as ignorés ont pillé ${d.l}. −${loss} 🪙. Ils fuient avec le butin !` });
     c.onShow = () => { G.gold -= loss; floatTxt(`−${loss} 🪙 pillés`); };
@@ -1642,7 +1674,7 @@ const MK = {
       kind: 'boss', who: { e: b.e, h: b.h, n: b.name, ok: 1 }, art: b.e, text, tag: 'boss', bhp: [n - ph + 1, n], phaseMid: !last,
       winTxt: last ? '' : `PHASE ${ph} BRISÉE !`,
       src: d.src || `tu as vaincu ${CHAPS[G.chap].need} bandes de la Horde`, risk: `💀 BOSS · phase ${ph}/${n}`,
-      stake: { chance: bossChance(), win: Math.round(B() * (last ? 7 : 2) * gainK() * streakK()), lose: Math.round(B() * 2.5 * gainBase() * lossK()),
+      stake: { chance: bossChance(), win: Math.round(B() * (last ? 7 : 2) * gainK() * streakK()), lose: Math.round(B() * 2.5 * lossBase() * lossK()),
         fight: true, xp: Math.round((last ? 60 : 25) * (1 + G.chap * .3)),
         onWin: last ? bossBeaten : () => { G.bossPh = ph + 1; schedule('boss', 0, { src: `tu as brisé la phase ${ph} de ${b.name}` }); },
         onLose() { G.menace += 10; schedule('boss', 4, { src: `${b.name} revient pour te finir` }); } },
@@ -1675,7 +1707,7 @@ const MK = {
               later(() => toast(`🏹 L'ARMÉE RECULE<small>${n} ${UNITS[k].n.toLowerCase()} sont tombés au pont</small>`), 200); } } },
           { l: '🏃 Fuir', sub: 'menace +6', fx() { G.menace += 6; } }] };
     }
-    const g1 = Math.round(B() * 1.2 * gainK()), g2 = Math.round(B() * 9 * gainK()), l2 = Math.round(B() * 2 * gainBase() * lossK());
+    const g1 = Math.round(B() * 1.2 * gainK()), g2 = Math.round(B() * 9 * gainK()), l2 = Math.round(B() * 2 * lossBase() * lossK());
     return { kind: 'choice', scene: 'cave', who: CH.pik, art: '🕳️', src: 'Pik a trouvé une grotte', risk: '⚖️ Décision',
       text: "Au fond d'une grotte, un trésor oublié brille sous les éboulis. Le plafond craque à chaque coup de pioche…",
       opts: [{ l: '🧺 Prendre ce qui dépasse', sub: `+${fmt(g1)} 🪙 · sans risque`, fx() { G.gold += g1; coins(5); } },
@@ -1733,7 +1765,7 @@ const MK = {
       text: H ? "Les tombes s'ouvrent et le Roi Citrouille sort du brouillard, sa lanterne pleine d'âmes. Il ne vient qu'une fois par an et garde un trésor ensorcelé."
         : F ? "Une ronce géante a poussé en une nuit et étouffe les champs en fleurs. La Ronce Reine ne revient qu'une fois par an, et ses racines enserrent un trésor."
         : "Le Géant du Givre descend des montagnes dans une tempête de neige. Il ne vient qu'une fois par an, et son trésor est taillé dans la glace éternelle.",
-      stake: { chance: fightChance(12 + 4 * G.up.arsenal), win: Math.round(B() * 25 * gainK()), lose: Math.round(B() * 3 * gainBase() * lossK()), fight: true, xp: 80, loot: 2,
+      stake: { chance: fightChance(12 + 4 * G.up.arsenal), win: Math.round(B() * 25 * gainK()), lose: Math.round(B() * 3 * lossBase() * lossK()), fight: true, xp: 80, loot: 2,
         onWin() { G.evDone[ev.key] = 1; G.menace -= 20; later(() => toast(`${ev.e} ${name.toUpperCase()} EST VAINCU !<small>il reviendra l'an prochain</small>`, 'achv'), 300); giveEgg(`${name} gardait un œuf`, 2); } },
       likeL: '⚔️ Affronter', passL: 'Le laisser repartir' };
   },
@@ -1741,7 +1773,7 @@ const MK = {
     const sg = LOCKS.siege(), wk = G.wallHit || pick(Object.keys(WALLS)), share = G.walls[wk] / 100;
     const A = Math.round(armyPow() * (sg ? .4 + 1.8 * share : 1)), H = hordePow(), tribut = Math.round(G.gold * .45);
     const endA = () => { G.wallHit = ''; G.wallTip = ''; };
-    const lose = Math.max(Math.round(B() * 2 * gainBase() * lossK()), Math.round(G.gold * .3 * lossK()));
+    const lose = Math.max(Math.round(B() * 2 * lossBase() * lossK()), Math.round(G.gold * .3 * lossK()));
     return {
       kind: 'boss', assault: true, who: CH.grizzlak, art: '🏰', tag: 'boss', src: 'la jauge de menace est pleine', risk: '🔥 ASSAUT',
       text: `ASSAUT DU ROYAUME ! La Horde (👹 ${fmt(H)}) se jette sur ${sg ? `ta ${WALLS[wk].slice(3).toLowerCase()} (${G.walls[wk]} % de tes défenseurs)` : 'tes murs'}. Ton armée (🛡️ ${fmt(A)}) doit la repousser. Si elle cède, la Horde pille ton or, brûle un bâtiment et blesse tes soldats.`,
@@ -1756,7 +1788,7 @@ const MK = {
     const m = pick(MISSIONS);
     return { kind: 'mission', who: CH[m.who], art: m.e, text: m.t, src: pick(['les rumeurs de la taverne', 'le crieur public', 'une lettre glissée sous ta porte', 'ta réputation grandit']),
       risk: m.c >= 70 ? '🟢 Facile' : m.c >= 45 ? '🟡 Moyen' : m.c >= 25 ? '🟠 Dur' : '🔴 Légendaire',
-      stake: { chance: Math.round(clamp(m.c + (G.lvl - 1), 5, 95)), win: Math.round(B() * m.w * gainK()), lose: Math.round(B() * m.l * 1.3 * gainBase() * lossK()), mise: m.mise, xp: 6 },
+      stake: { chance: Math.round(clamp(m.c + (G.lvl - 1), 5, 95)), win: Math.round(B() * m.w * gainK()), lose: Math.round(B() * m.l * 1.3 * lossBase() * lossK()), mise: m.mise, xp: 6 },
       likeL: m.like, passL: 'Refuser' };
   },
   dice() {
@@ -1785,7 +1817,7 @@ const MK = {
     return { kind: 'legend', who: { e: '🐲', h: 'vorthax_l_ancien', n: "Vorthax l'Ancien", ok: 1 }, art: '🐲', tag: 'legend',
       src: 'un rugissement a fait trembler les montagnes', risk: '🌟 LÉGENDAIRE',
       text: "Vorthax l'Ancien, le dragon qu'aucun roi n'a jamais vaincu, s'est posé sur ton donjon. Son trésor vaut dix royaumes. Il ne reviendra peut-être jamais.",
-      stake: { chance, win: Math.round(B() * 60 * gainK()), lose: Math.round(B() * 5 * gainBase() * lossK()), fight: true, xp: 150, loot: 3,
+      stake: { chance, win: Math.round(B() * 60 * gainK()), lose: Math.round(B() * 5 * lossBase() * lossK()), fight: true, xp: 150, loot: 3,
         onWin() { G.f.legend = 1; G.album.vorthax = (G.album.vorthax || 0) + 1; G.menace = 0; giveEgg('dans le nid de Vorthax', 3); } },
       likeL: '🐉 Défier le dragon', passL: "Le laisser s'envoler" };
   },
@@ -1802,7 +1834,7 @@ const MK = {
       likeL: '🎲 Doubler', passL: 'Garder mes pièces' };
   },
   taunt() {
-    const w = Math.round(B() * 5 * gainK()), l = Math.round(B() * 2.5 * gainBase() * lossK());
+    const w = Math.round(B() * 5 * gainK()), l = Math.round(B() * 2.5 * lossBase() * lossK());
     return { kind: 'casino', who: CH.grizzlak, art: '😈', tag: 'casino', src: 'tu as perdu 3 fois de suite',
       text: '« Tu perds encore, petit roi ? Parie contre moi. Si tu gagnes, je te paie. Si tu perds… je prends. »', risk: '😈 Pari du diable',
       stake: { chance: 40, win: w, lose: l, xp: 8 }, likeL: '😤 Relever le défi', passL: "L'ignorer" };
@@ -1888,7 +1920,7 @@ const MK = {
   bete() {
     return { kind: 'fight', who: { e: '🕷️', h: '', n: 'Créature de la mine' }, art: '🕷️', tag: 'boss', src: 'elle rôde dans ta mine', risk: '🕷️ Créature',
       text: 'Une araignée géante a tissé sa toile au fond de la mine. Tes gobelins refusent de descendre tant qu\'elle est là (or miné −50 %).',
-      stake: { chance: fightChance(48 + 4 * G.mine.gar), win: Math.round(B() * 3 * gainK()), lose: Math.round(B() * 1.5 * gainBase() * lossK()), fight: true, xp: 30, loot: 1,
+      stake: { chance: fightChance(48 + 4 * G.mine.gar), win: Math.round(B() * 3 * gainK()), lose: Math.round(B() * 1.5 * lossBase() * lossK()), fight: true, xp: 30, loot: 1,
         onWin() { const g = ri(1, 3); G.mine.gem += g; G.mine.ev = ''; later(() => toast(`🕷️ LA MINE EST LIBRE !<small>+${g} 🔶 gemmes dans la toile</small>`), 200); if (Math.random() < .15) giveEgg('un œuf était pris dans la toile'); } },
       likeL: '⚔️ La chasser', passL: 'Plus tard' };
   },
@@ -1936,7 +1968,7 @@ const MK = {
       return { kind: 'choice', who: N.who, art: '🧙‍♀️', src: `réputation ${repTxt(k)}`, risk: '🌙 Rencontre', text: rp >= 3 ? 'Ysalis sourit : « Les étoiles parlent de toi, ami. Approche. »' : 'Une jeune sorcière cueille des herbes au bord du chemin. Ses yeux brillent comme la lune.', opts: o };
     }
     // Sir Gauvin
-    if (rp <= -3) { const s = { chance: fightChance(28), win: Math.round(B() * 5 * gainK()), lose: Math.round(B() * 2 * gainBase() * lossK()), fight: true, xp: 40, loot: 1,
+    if (rp <= -3) { const s = { chance: fightChance(28), win: Math.round(B() * 5 * gainK()), lose: Math.round(B() * 2 * lossBase() * lossK()), fight: true, xp: 40, loot: 1,
         onWin() { R(2, '🛡️ GAUVIN S\'INCLINE<small>« Tu es digne du trône. » Réputation +2</small>'); }, onLose() { R(-1); } };
       return { kind: 'choice', who: N.who, art: '🤺', src: 'Gauvin te défie', risk: '⚔️ Rival', text: 'Sir Gauvin, vexé, te provoque en duel devant tout le royaume. Refuser, c\'est perdre la face.',
         opts: [{ l: '⚔️ Relever le défi', sub: `${s.chance} % · +${fmt(s.win)} / −${fmt(s.lose)} 🪙 · objet`, risk: '⚔️ Duel de rival', stake: s }, { l: '🏳️ Refuser', sub: 'réputation −1 · menace +5', fx() { R(-1); G.menace += 5; } }] }; }
@@ -1950,7 +1982,7 @@ const MK = {
   // Un coffre verrouillé : mini-jeu de crochetage en rythme
   crochet() {
     G.lockCd = G.n + 12;
-    const g = Math.round(B() * 3 * gainK()), s = { chance: 45, win: Math.round(g * .8), lose: Math.round(B() * gainBase() * lossK()), xp: 10 };
+    const g = Math.round(B() * 3 * gainK()), s = { chance: 45, win: Math.round(g * .8), lose: Math.round(B() * lossBase() * lossK()), xp: 10 };
     return { kind: 'choice', who: CH.pik, art: '🗝️', src: 'Pik a trouvé un coffre', risk: '🔐 Crochetage',
       text: 'Un coffre en fer, fermé à quatre goupilles. Pik te tend ses crochets : « Tape quand l\'aiguille passe dans l\'encoche dorée. »',
       opts: [{ l: '🔐 Crocheter', sub: `mini-jeu · +${fmt(g)} 🪙 et 35 % : un objet`, game(cb) {
@@ -1986,7 +2018,7 @@ const MK = {
     return { kind: 'boss', daily: true, who: CH.gazette, art: CHAPS[ch].foes[fi].e, tag: 'gold', src: 'un nouveau défi chaque jour', risk: '🎯 DÉFI DU JOUR',
       text: `Défi du jour : la bande « ${n} » (${TRAITS[tk].n.toLowerCase()}) attaque le royaume. Un seul essai aujourd'hui. Gains ×${k} et un objet garanti si tu gagnes !`,
       onShow() { G.daily = today(); },
-      stake: { chance, win: Math.round(B() * k * gainK()), lose: Math.round(B() * 2 * gainBase() * lossK()), fight: true, xp: 50, loot: 2,
+      stake: { chance, win: Math.round(B() * k * gainK()), lose: Math.round(B() * 2 * lossBase() * lossK()), fight: true, xp: 50, loot: 2,
         onWin() { G.f.daily = (G.f.daily || 0) + 1; } },
       likeL: '🎯 Relever le défi', passL: "Pas aujourd'hui" };
   },
@@ -2184,7 +2216,7 @@ function buildCard(c) {
   const s = c.stake;
   let stake = '';
   if (s) {
-    if (c.kind === 'fight' && s.fight) c.base = { win: s.win, lose: s.lose, xp: s.xp, chance: s.chance };
+    if (c.kind === 'fight' && s.fight && !c.golden) c.base = { win: s.win, lose: s.lose, xp: s.xp, chance: s.chance };
     if (s.fight && !c.assault && !c.parts) c.parts = lastParts;
     const why = c.parts ? c.parts.filter(x => Math.round(x[1])).map(([n, v], i) => `<span class="${v < 0 && i ? 'neg' : ''}">${n} ${i && v > 0 ? '+' : ''}${Math.round(v)}</span>`).join('') : '';
     stake = `<div class="stake">
@@ -2550,7 +2582,7 @@ const hasR = k => G.run && G.run.rel.includes(k);
 const runGain = (m = 1) => Math.round(B() * (.6 + .18 * G.run.room) * gainK() * m * (hasR('bourse') ? 1.3 : 1));
 const expReady = () => G.n >= G.expCd;
 function runMap(rng) {
-  const W = [['combat', 40], ['tresor', 15], ['marchand', 12], ['piege', 13], ['repos', 10], ['pnj', 10]], map = [];
+  const W = [['combat', 40], ['tresor', 9], ['marchand', 12], ['piege', 13], ['repos', 10], ['pnj', 10]], map = [];
   for (let i = 1; i <= 9; i++) {
     const n = rng() < .5 ? 2 : 3, ds = [];
     while (ds.length < n) { let t = rng() * 100, k = 'combat'; for (const [x, w] of W) { if (t < w) { k = x; break; } t -= w; } if (!ds.includes(k) || ds.length >= 5) ds.push(k); }
@@ -2590,7 +2622,7 @@ function roomHtml(R) {
   const t = R.st, btn = (k, l, sub, dis) => `<button class="rbtn" data-r="${k}" ${dis ? 'disabled' : ''}>${l}${sub ? `<small>${sub}</small>` : ''}</button>`;
   const art = a => `<div class="rart">${a}</div>`;
   if (t === 'combat') return art(artImg(R.foe)) + `<div class="rtxt">${R.msg || 'Une bande de la Horde garde la salle.'}</div>` + btn('fight', '⚔️ Combattre', `+${fmt(runGain())} 🪙 au butin · une défaite coûte ❤️`);
-  if (t === 'tresor') return art(pic('img/a_coffre.png')) + `<div class="rtxt">${R.msg || 'Un coffre fermé à goupilles. Et s\'il mordait ?'}</div>` + btn('pick', '🔐 Crocheter', `+${fmt(runGain(2 * (hasR('aimant') ? 2 : 1)))} 🪙 · 35 % : une relique`) + btn('next', '🚶 Laisser le coffre');
+  if (t === 'tresor') return art(pic('img/a_coffre.png')) + `<div class="rtxt">${R.msg || 'Un coffre fermé à goupilles. Et s\'il mordait ?'}</div>` + btn('pick', '🔐 Crocheter', `+${fmt(runGain(1.2 * (hasR('aimant') ? 2 : 1)))} 🪙 · 25 % : une relique · ⚠️ mimiques`) + btn('next', '🚶 Laisser le coffre');
   if (t === 'piege') return art(pic('img/a_piege.png')) + `<div class="rtxt">${R.msg || 'Des pics sortent du sol en rythme. Saute au bon moment !'}</div>` + btn('trap', '🦘 Traverser', 'aiguille rapide · raté = ❤️');
   if (t === 'repos') return art(pic('img/a_feu.png')) + `<div class="rtxt">${R.msg || 'Un feu de camp encore chaud. Le calme avant la tempête.'}</div>` + btn('heal', '❤️ Se reposer', '+1 vie', R.hp >= R.max) + btn('search', '🔎 Fouiller les sacs', `+${fmt(runGain())} 🪙`);
   if (t === 'marchand') {
@@ -2640,13 +2672,13 @@ function runClick(e) {
   if (a === 'trap') { needle({ w: W(26), P: PP(400), label: '📌 Saute au-dessus des pics !', tools: false }, r => { if (r.inZ) { sfx.win(); runNext('🦘 Tu passes sans une égratignure.'); } else { sfx.lose(); if (runHurt()) runNext('📌 Aïe ! Les pics t\'ont eu.'); } }); return; }
   if (a === 'pick') {
     runBusy = true; host.querySelectorAll('.rbtn').forEach(x => x.disabled = true);
-    lockGame(host, R.room > 5 ? 4 : 3, ok => {
+    lockGame(host, R.room > 5 ? 5 : 4, ok => {
       runBusy = false;
-      if (ok) { const g = runGain(2 * (hasR('aimant') ? 2 : 1)); R.pot += g; coins(10); sfx.win(); let m = `🔓 +${fmt(g)} 🪙`;
-        if (Math.random() < .35) { const k = runRelic(); if (k) m += ` · relique : ${RELIC[k][0]} ${RELIC[k][1]}`; } runNext(m); }
-      else if (Math.random() < .3) { sfx.lose(); if (runHurt()) runNext('👅 C\'était une mimique ! Elle t\'a mordu.'); }
+      if (ok) { const g = runGain(1.2 * (hasR('aimant') ? 2 : 1)); R.pot += g; coins(10); sfx.win(); let m = `🔓 +${fmt(g)} 🪙`;
+        if (Math.random() < .25) { const k = runRelic(); if (k) m += ` · relique : ${RELIC[k][0]} ${RELIC[k][1]}`; } runNext(m); }
+      else if (Math.random() < .55) { sfx.lose(); if (runHurt()) runNext('👅 C\'était une mimique ! Elle t\'a mordu.'); }
       else runNext('🔒 Le crochet casse. Le coffre reste fermé.');
-    }); return;
+    }, { size: 36, sp: .26 }); return;
   }
   if (a === 'next') return runNext('');
   if (a === 'heal') { R.hp = Math.min(R.max, R.hp + 1); sfx.level(); return runNext('❤️ Tu reprends des forces.'); }
@@ -2836,6 +2868,7 @@ function gamble(c) {
     if (s.fight && !s.noCrit && (c.tim?.perfect || Math.random() * 100 < critP())) { crit = true; amt *= TL('guerrier', 4) ? 4 : 3; G.f.crit = 1; }
     if (s.fight && G.frenzy > 0) { amt *= 2; c.frz = 1; }
     if (c.tim && c.tim.gold2) amt *= 2;
+    if (c.kind === 'fight') amt = Math.min(amt, B() * gainK() * 150);
     amt = Math.round(amt); G.gold += amt; G.bigWin = Math.max(G.bigWin, amt);
     if (s.golden) G.f.golden = 1;
     if (s.bet === 10) G.f.tout = 1;
@@ -2953,6 +2986,37 @@ function spinWheel(c) {
 }
 
 /* Ouverture d'un objet : la boîte tremble, puis se révèle avec la couleur de sa rareté */
+/* ---------- Grandes révélations pixel art (file d'attente : une à la fois) ---------- */
+const revQ = []; let revOn = false;
+function pixels(host, n) {
+  for (let i = 0; i < n; i++) { const d = document.createElement('i'); d.className = 'px' + (i % 3 ? '' : ' w');
+    d.style.cssText = `left:${rnd(4, 96)}%;top:${rnd(35, 100)}%;--z:${[4, 6, 8][i % 3]}px;--t:${rnd(1.2, 2.6)}s;--d:${rnd(0, 1.6)}s`; host.appendChild(d); }
+}
+function bigReveal(o) {
+  if (revOn) { revQ.push(o); return; }
+  revOn = true;
+  const d = document.createElement('div'); d.className = 'rev'; d.style.setProperty('--rc', o.rc || '#ffcf4a');
+  d.innerHTML = `<div class="rays"></div><div class="rsp">${o.egg ? `<img class="egg" src="img/a_oeuf.png" alt="" draggable="false">` : ''}</div>
+    <div class="rk1">${o.kicker || ''}</div><div class="rt">${o.title}</div><div class="rs">${o.sub || ''}</div><div class="rtap">touche pour continuer</div>`;
+  pixels(d, 26); phone.appendChild(d);
+  const sp = d.querySelector('.rsp');
+  const show = () => {
+    sp.innerHTML = `<img class="${o.crown ? 'drop' : 'pop'}" src="${o.img}" alt="" draggable="false">`;
+    d.classList.add('on'); flashIt(o.rc || '#ffcf4a', .7); shakeIt(o.big ? 2 : 1);
+    o.crown ? (sfx.level(), later(() => { sfx.jackpot(); coins(18); }, 700)) : sfx.reveal(o.r ?? 3);
+    buzz([80, 40, 80, 40, 240]);
+  };
+  if (o.egg) { sfx.shake(); buzz([20, 60, 20, 60, 20, 60]); later(() => d.querySelector('.egg')?.classList.add('hard'), 700); later(show, 1300); }
+  else later(show, 120);
+  let t0 = performance.now(), closed = false;
+  const close = () => { if (closed) return; closed = true; d.remove(); revOn = false; updateHud(); if (o.done) o.done(); if (revQ.length) later(() => bigReveal(revQ.shift()), 250); };
+  d.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); if (performance.now() - t0 > 1200 + (o.egg ? 1300 : 0)) close(); });
+  later(close, (o.dur || 4200) + (o.egg ? 1300 : 0));
+}
+function petReveal(k, extra) {
+  const P = PETS[k];
+  bigReveal({ egg: 1, img: `img/a_${P.img}.png`, rc: RAR[P.r].c, r: P.r, big: P.r >= 3, kicker: `FAMILIER ${RAR[P.r].n}`, title: P.n, sub: `${petDesc(k)}${extra || ''}` });
+}
 function showPack(it, msg, done) {
   const R = RAR[it.r];
   const p = document.createElement('div');
@@ -2964,9 +3028,10 @@ function showPack(it, msg, done) {
     p.innerHTML = `<div class="flash"></div><div class="item"><div class="ie">${it.e}</div><div class="ir">${R.n}</div>
       <div class="in">${esc(it.n)}</div><div class="is">${statTxt(it)}</div></div><div class="ph">${msg}</div>`;
     sfx.reveal(it.r);
-    if (it.r >= 3) { shakeIt(); buzz([100, 50, 100, 50, 300]); }
+    if (it.r >= 3) { p.insertAdjacentHTML('afterbegin', '<div class="rays"></div>'); p.querySelector('.item').insertAdjacentHTML('beforebegin', `<div class="bigr">${it.r === 4 ? 'MYTHIQUE !!' : 'LÉGENDAIRE !'}</div>`);
+      pixels(p, 30); flashIt(R.c, .7); shakeIt(it.r === 4 ? 2 : 1); buzz([100, 50, 100, 50, 300]); later(() => sfx.jackpot(), 250); }
   }, 1000);
-  later(() => { p.remove(); updateHud(); if (done) done(); }, 1000 + 1500 + it.r * 300);
+  later(() => { p.remove(); updateHud(); if (done) done(); }, 1000 + 1500 + it.r * 300 + (it.r >= 3 ? 1600 : 0));
 }
 
 function addXp(x) {
@@ -4077,8 +4142,9 @@ function doPrestige() {
   schedule('reign', 0);
   feed.innerHTML = ''; cur = null; shownGold = G.gold; ktab = 'pre';
   setView('feed');
-  sfx.level(); buzz([100, 50, 100]);
   advance();
+  bigReveal({ crown: 1, big: 1, img: 'img/a_couronne.png', rc: '#ffcf4a', kicker: G.prestige === 1 ? 'TA PREMIÈRE ABDICATION' : 'UN NOUVEL HÉRITIER',
+    title: `Règne ${roman(G.prestige + 1)}`, sub: `Gains ×${lineK().toFixed(1)} pour toute la lignée<br>👑 ${G.crowns} couronnes à dépenser${G.prestige === 1 ? '<br>⛏️ La Mine est ouverte !' : ''}`, dur: 5000 });
   });
 }
 function setView(v) {
