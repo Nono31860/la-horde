@@ -1,12 +1,15 @@
 // Réseau d'abord, cache en secours : le jeu marche hors ligne après la première visite.
-const CACHE = 'rempart-v26';
-const FILES = ['./', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png', 'img/logo.png', 'fonts/IMFellDWPica-Regular.ttf',
+const CACHE = 'rempart-v35';
+const FILES = ['./', 'index.html', 'eras.js', 'manifest.json', 'icon-192.png', 'icon-512.png', 'img/logo.png', 'fonts/IMFellDWPica-Regular.ttf',
+  'img/map_pi.jpg', ...['v_pi_forge', 'v_pi_remparts', 'v_pi_ecuries', 'v_pi_chapelle', 'v_pi_marche', 'v_pi_tresor', 'v_pi_caserne', 'v_pi_taverne', 'v_pi_tour', 'v_pi_banque', 'v_pi_atelier', 'v_pi_arsenal', 'v_pi_fonderie', 'v_pi_academie', 'v_pi_menagerie', 'v_pi_forge2', 'v_pi_remparts2', 'v_pi_ecuries2', 'v_pi_chapelle2', 'v_pi_marche2', 'v_pi_tresor2', 'v_pi_caserne2', 'v_pi_taverne2', 'v_pi_tour2', 'v_pi_banque2', 'v_pi_atelier2', 'v_pi_arsenal2', 'v_pi_fonderie2', 'v_pi_academie2', 'v_pi_menagerie2', 'v_pi_chateau1', 'v_pi_chateau2', 'v_pi_chateau3', 'v_pi_chateau4', 'v_pi_maison1', 'v_pi_maison2', 'v_pi_drapeau', 'a_pi_pet_bernard', 'a_pi_pet_perroquet', 'a_pi_pet_tortue', 'a_pi_pet_kraken', 'a_pi_pet_hippocampe'].map(n => `img/${n}.png`),
   ...['foret', 'champs', 'brume', 'montagne', 'ruines', 'orage', 'feu', 'nuit', 'chemin', 'cloitre', 'cave', 'royaume', 'village', 'titre', 'mine', 'bd1', 'bd2', 'bd3', 'bd4', 'mine1', 'mine2', 'mine3'].map(n => `bg/${n}.png`),
   ...['gobelin', 'loup', 'archer', 'pyro', 'pillard', 'barque', 'sanglier', 'coupebourse', 'chaman', 'squelette', 'brume', 'crapaud', 'troll',
     'rocher', 'os', 'pont', 'vexa', 'murg', 'grizzlak', 'cheval', 'vache', 'grotte', 'oeuf', 'duel', 'caisse', 'pepites', 'trophee', 'pomme',
     'ferme', 'parchemin', 'chateau', 'des', 'cible', 'coffre', 'roue', 'dragon', 'couronne', 'chapeau', 'diable', 'fete', 'potion', 'hache',
     'boule', 'carte', 'lezard', 'pieces', 'valise', 'luth', 'hibou', 'slime', 'dragonnet', 'renard', 'griffon', 'dragonpet', 'phenix', 'colporteur', 'tourinf', 'creature', 'gobelin_noel', 'renne'].map(n => `img/a_${n}.png`),
   'img/map.jpg',
+  ...['pi_abysses', 'pi_brume', 'pi_cabine', 'pi_epaves', 'pi_grotte', 'pi_ile', 'pi_jungle', 'pi_lagon', 'pi_navire', 'pi_neant', 'pi_plage', 'pi_port', 'pi_royaume', 'pi_taverne', 'pi_tempete', 'pi_titre', 'pi_village'].map(n => `bg/${n}.png`),
+  ...['a_pi_albatros.png', 'a_pi_ancre.png', 'a_pi_b_colosse.png', 'a_pi_b_grizzlak.png', 'a_pi_b_gruel.png', 'a_pi_b_kraknor.png', 'a_pi_b_morvenne.png', 'a_pi_b_nyxthar.png', 'a_pi_b_ondine.png', 'a_pi_b_osblanc.png', 'a_pi_b_vliche.png', 'a_pi_b_zephyra.png', 'a_pi_baudroie.png', 'a_pi_bernard.png', 'a_pi_canon.png', 'a_pi_chaloupe.png', 'a_pi_corsaire.png', 'a_pi_crabe.png', 'a_pi_elite.png', 'a_pi_esprit.png', 'a_pi_fantome.png', 'a_pi_feufollet.png', 'a_pi_galion.png', 'a_pi_lanterne.png', 'a_pi_leviathan.png', 'a_pi_meduse.png', 'a_pi_mousse.png', 'a_pi_perroquet.png', 'a_pi_pieuvre.png', 'a_pi_plante.png', 'a_pi_poissonhomme.png', 'a_pi_singe.png', 'a_pi_sirene.png', 'a_pi_squelette.png', 'a_pi_tiki.png', 'a_pi_tonneau.png', 'a_pi_trombe.png', 'p_pi_colosse.png', 'p_pi_grizzlak.png', 'p_pi_gruel.png', 'p_pi_kraknor.png', 'p_pi_morvenne.png', 'p_pi_nyxthar.png', 'p_pi_ondine.png', 'p_pi_osblanc.png', 'p_pi_vliche.png', 'p_pi_zephyra.png'].map(n => `img/${n}`),
   ...['roi_aldric', 'la_horde', 'gazette_du_royaume', 'bastien_marchand', 'rosa_la_fermiere', 'pik_espion', 'ysolde_voit_tout', 'sir_gauvin',
     'marchand_louche', 'margot_potions', 'brac_mercenaires', 'krotz_preteur', 'bourbak_les_des', 'grizzlak_roi_gobelin', 'vorthax_l_ancien',
     'skrag_hurleur', 'reine_vexa', 'grand_chaman_murg', 'bouldour'].map(n => `img/p_${n}.png`),
@@ -14,6 +17,8 @@ const FILES = ['./', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.pn
     'ouvrier', 'drapeau', 'caserne', 'taverne', 'tour', 'banque', 'atelier', 'mine', 'wagon', 'arsenal'].map(n => `img/v_${n}.png`),
   ...['forge', 'remparts', 'ecuries', 'chapelle', 'marche', 'tresor', 'caserne', 'taverne', 'tour', 'banque', 'atelier', 'arsenal'].map(n => `img/v_${n}2.png`),
   ...['milice', 'archers', 'chevaliers', 'catapultes', 'mages'].map(n => `img/u_${n}.png`),
+  // v29 : icônes pixel pirates
+  ...'anchor back barrel bell bomb buoy card chili coat coral crab deer dizzy dynamite gradcap hibiscus hook jelly jolly knife lantern lobster mermaid monkey octopus palm parrot pearl pegleg pistol pointdown pointright sailboat saw ship snowman strawhat tooth tornado vest'.split(' ').map(n => `img/i_${n}.png`),
   // v18 : poissons, requin, icônes pixel restantes
   ...['carpe', 'truite', 'saumon', 'brochet', 'anguille', 'poissondore', 'requin', 'bouteille'].map(n => `img/a_${n}.png`),
   ...'volcano ruin rocket boomerang compass herb paw wind bolt pine xmas pumpkin storm rod snow lockkey unlock checker gear loupe fullmoon moon point hourglass chick cloud sun rain jump bottle puffer palette meat forge eagle bubbles dove blossom leaves down basket candy speak pray whiteflag magnet tropical warning drop lightning picture pin calendar hand owl fox clown ogem crystal bdiamond syellow sred sblue sblack swhite circle dash play up pause excl quest heart gheart bheart'.split(' ').map(n => `img/i_${n}.png`),
@@ -43,7 +48,7 @@ self.addEventListener('periodicsync', e => {
     if (!st.on || now - (st.seen || now) < 6 * 36e5 || now - (st.notified || 0) < 20 * 36e5) return;
     const d = new Date(), day = `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
     const gift = st.gift !== day;
-    await self.registration.showNotification(gift ? '🎁 Ton cadeau du jour t\'attend !' : '⚔️ La Horde attaque ton village !', {
+    await self.registration.showNotification(gift ? 'Ton cadeau du jour t\'attend !' : 'La Horde attaque ton village !', {
       body: gift ? 'Reviens le chercher avant minuit, Majesté.' : 'Tes remparts ont besoin de toi. Reviens défendre le royaume !',
       icon: 'icon-192.png', badge: 'icon-192.png', tag: 'rappel' });
     st.notified = now; await c.put('state', new Response(JSON.stringify(st)));

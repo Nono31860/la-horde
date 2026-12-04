@@ -52,7 +52,7 @@
   #chap .bossline { color: #ffcf4a; }
   #menace { display: flex; align-items: center; gap: 6px; justify-content: center; margin-top: 5px; font-size: 12px; }
   #menace .mb { width: 150px; height: 6px; background: #fff2; border-radius: 3px; overflow: hidden; }
-  #menace .mb i { display: block; height: 100%; background: linear-gradient(90deg, #ffb340, #c0392b); transition: width .5s; }
+  #menace .mb i { display: block; height: 100%; background: linear-gradient(90deg, #ffb340, #c0392b); transform-origin: left; transform: scaleX(var(--m, 0)); transition: transform .5s; }
   #menace.hot .mb i { animation: hot .8s infinite alternate; }
   @keyframes hot { to { filter: brightness(1.6); } }
   #res { display: flex; justify-content: center; gap: 8px; margin-top: 7px; font-size: 13px; font-weight: 800; flex-wrap: wrap; }
@@ -84,10 +84,10 @@
   .scene, #kingdom, .village, .screen, .card img, .village img, .bld img, .album img { image-rendering: pixelated; }
   @keyframes drift { from { transform: scale(1.04) translateX(-1%); } to { transform: scale(1.1) translateX(1%); } }
   .tint { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 40%, transparent 45%, #000b 100%), var(--kt, transparent); }
-  .art { position: absolute; top: var(--at, 110px); bottom: var(--ab, 50%); left: 0; right: 0; display: flex; align-items: center; justify-content: center; font-size: min(34vw, 19dvh); }
+  .art { position: absolute; top: var(--at, 110px); bottom: calc(var(--ih, 45%) + var(--nav, 0px) + 2px + env(safe-area-inset-bottom)); /* = haut du panneau de texte, comme avant */ left: 0; right: 0; display: flex; align-items: center; justify-content: center; font-size: min(34vw, 19dvh); }
   .art span.pi { height: min(100%, 340px); aspect-ratio: 1; max-width: 86%; }
   .art img { display: block; width: 100%; height: 100%; object-fit: contain; }
-  .art span { display: inline-block; animation: bob 2.6s ease-in-out infinite; filter: drop-shadow(0 0 1.5px #fff8e0aa) drop-shadow(0 0 22px #ffe2a040) drop-shadow(0 18px 14px #000c); }
+  .art span { display: inline-block; animation: bob 2.6s ease-in-out infinite; filter: drop-shadow(0 0 22px #ffe2a030) drop-shadow(0 16px 10px #0009); }
   @keyframes bob { 0%,100% { transform: translateY(-4%) rotate(-3deg) scale(1); } 50% { transform: translateY(4%) rotate(3deg) scale(1.06); } }
   .card.k-boss .art span { animation: bossbob 1.4s ease-in-out infinite; }
   @keyframes bossbob { 0%,100% { transform: scale(1); } 50% { transform: scale(1.15); filter: drop-shadow(0 0 40px #f33); } }
@@ -130,11 +130,11 @@
   @keyframes pop { 50% { transform: scale(1.5); } }
 
   /* Jet de dés : l'aiguille balaie la barre, la zone verte est ta chance */
-  .roll { position: absolute; z-index: 5; left: 8%; right: 8%; top: 30%; background: #000000ee; backdrop-filter: blur(6px); border-radius: 16px; padding: 16px 14px 14px; text-align: center; box-shadow: 0 10px 40px #000a; animation: rollin .2s ease-out; }
+  .roll { position: absolute; z-index: 5; left: 8%; right: 8%; top: 30%; background: #000000ee; border-radius: 16px; padding: 16px 14px 14px; text-align: center; box-shadow: 0 10px 40px #000a; animation: rollin .2s ease-out; }
   @keyframes rollin { from { transform: scale(.8); opacity: 0; } }
-  .track { position: relative; height: 26px; border-radius: 8px; background: #b3243c; overflow: visible; }
+  .track { position: relative; container-type: inline-size; height: 26px; border-radius: 8px; background: #b3243c; overflow: visible; }
   .zone { position: absolute; left: 0; top: 0; bottom: 0; background: #22c06a; border-radius: 8px 0 0 8px; }
-  .needle { position: absolute; top: -8px; bottom: -8px; width: 4px; margin-left: -2px; background: #fff; border-radius: 2px; box-shadow: 0 0 10px #fff; left: 50%; transition: left .13s ease-out; }
+  .needle { position: absolute; top: -8px; bottom: -8px; width: 4px; margin-left: -2px; background: #fff; border-radius: 2px; box-shadow: 0 0 10px #fff; left: 0; transform: translateX(calc(var(--p, 50) * 1cqw)); transition: transform .13s ease-out; }
   .rres { min-height: 58px; margin-top: 12px; }
   .rres b { display: block; font-size: 28px; font-weight: 900; letter-spacing: .03em; animation: pop .45s; }
   .rres b.win { color: #5dff9a; text-shadow: 0 0 18px #22c06a; }
@@ -145,7 +145,7 @@
   .rres small.cmb { display: block; font-size: 13px; font-weight: 800; color: #ffb340; margin-top: 3px; }
   .roll.bossroll { border: 2px solid #ff5a5a88; }
   .roll.tense { animation: tense .42s ease-in-out infinite alternate; box-shadow: 0 0 0 2px #ffcf4aaa, 0 10px 40px #000a, 0 0 46px #ffcf4a55; }
-  .roll.tense .needle { transition: left .32s cubic-bezier(.3, 1.6, .5, 1); }
+  .roll.tense .needle { transition: transform .32s cubic-bezier(.3, 1.6, .5, 1); }
   .roll.tense .zone { box-shadow: 3px 0 14px #ffcf4a; }
   @keyframes tense { from { transform: scale(1); } to { transform: scale(1.05); } }
   .roll.punch { animation: punch .35s ease-out; }
@@ -253,7 +253,8 @@
   @keyframes toast { from { opacity: 0; transform: translate(-50%, 20px) scale(.8); } 12% { opacity: 1; transform: translate(-50%, 0) scale(1.04); } 20% { transform: translate(-50%, 0) scale(1); } 85% { opacity: 1; } to { opacity: 0; } }
   .jackpot { position: absolute; z-index: 41; left: 50%; top: 14%; transform: translateX(-50%); font-weight: 900; font-size: 34px; color: #ffcf4a; text-shadow: 0 0 20px #f90, 0 3px 0 #a50; pointer-events: none; white-space: nowrap; animation: rise 1.6s ease-out forwards; }
   @keyframes rise { from { opacity: 0; transform: translate(-50%, 20px) scale(.6); } 25% { opacity: 1; transform: translate(-50%, 0) scale(1.15); } to { opacity: 0; transform: translate(-50%, -40px) scale(1); } }
-  #phone.danger::after { content: ''; position: absolute; inset: 0; z-index: 19; pointer-events: none; box-shadow: inset 0 0 60px #f0244a88; animation: hot 1s infinite alternate; }
+  #phone.danger::after { content: ''; position: absolute; inset: 0; z-index: 19; pointer-events: none; box-shadow: inset 0 0 60px #f0244a88; animation: dangerp 1s infinite alternate; }
+  @keyframes dangerp { from { opacity: .6; } to { opacity: 1; } }
 
   /* ---------- Royaume ---------- */
   #kingdom { position: absolute; inset: 0; z-index: 15; overflow-y: auto; padding: 150px 16px 30px; background: linear-gradient(#0a0c0899, #0b0a08ee 30%, #0a0908 55%), url(bg/royaume.png) center top / 100% auto no-repeat, #0a0908; }
@@ -277,22 +278,22 @@
   .ktabs { display: flex; gap: 6px; margin: 10px 0 12px; }
   .ktabs span { flex: 1; text-align: center; font-size: 12px; font-weight: 800; padding: 8px 0; border-radius: 10px; background: #ffffff12; cursor: pointer; }
   .ktabs span.on { background: #e2b65c; color: #1a1208; }
-  .village { position: relative; height: 170px; border-radius: 14px; overflow: hidden; background: url(bg/village.png) center 70% / cover, #2a3a20; border: 1px solid #e2b65c66; box-shadow: 0 8px 24px #000a; }
+  .village { position: relative; container-type: inline-size; height: 170px; border-radius: 14px; overflow: hidden; background: url(bg/village.png) center 70% / cover, #2a3a20; border: 1px solid #e2b65c66; box-shadow: 0 8px 24px #000a; }
   .village.night { filter: sepia(.5) hue-rotate(-30deg) saturate(1.7) brightness(.7); }
   .village .vc { position: absolute; left: 50%; bottom: 6px; transform: translateX(-50%); width: 132px; z-index: 6; }
   .village .vb { position: absolute; }
-  .village .vv { position: absolute; left: -8%; width: 24px; z-index: 19; animation: walk 16s linear infinite; }
+  .village .vv { position: absolute; left: 0; width: 24px; z-index: 19; animation: walk 16s linear infinite; }
   .village .vv.rev { animation-name: walkr; }
   .village .vv img { animation: march .5s ease-in-out infinite; }
-  @keyframes walk { 0% { left: -8%; transform: scaleX(1); } 49% { left: 100%; transform: scaleX(1); } 50% { left: 100%; transform: scaleX(-1); } 99% { left: -8%; transform: scaleX(-1); } 100% { left: -8%; transform: scaleX(1); } }
-  @keyframes walkr { 0% { left: 100%; transform: scaleX(-1); } 49% { left: -8%; transform: scaleX(-1); } 50% { left: -8%; transform: scaleX(1); } 99% { left: 100%; transform: scaleX(1); } 100% { left: 100%; transform: scaleX(-1); } }
+  @keyframes walk { 0% { transform: translateX(-8cqw) scaleX(1); } 49% { transform: translateX(100cqw) scaleX(1); } 50% { transform: translateX(100cqw) scaleX(-1); } 99% { transform: translateX(-8cqw) scaleX(-1); } 100% { transform: translateX(-8cqw) scaleX(1); } }
+  @keyframes walkr { 0% { transform: translateX(100cqw) scaleX(-1); } 49% { transform: translateX(-8cqw) scaleX(-1); } 50% { transform: translateX(-8cqw) scaleX(1); } 99% { transform: translateX(100cqw) scaleX(1); } 100% { transform: translateX(100cqw) scaleX(-1); } }
   .village.burning { box-shadow: 0 0 0 2px #ff6a2a, 0 0 30px #ff6a2a88; }
   .village .kfire { position: absolute; bottom: 30px; width: 48px; height: 48px; z-index: 30; cursor: pointer; animation: fire .35s infinite alternate; filter: drop-shadow(0 0 10px #ff8a2a); }
   .village .kfire::after { content: ''; position: absolute; inset: -12px; }
   @keyframes fire { to { transform: scale(1.12) translateY(-3px); } }
-  .village .kthief { position: absolute; bottom: 8px; width: 46px; z-index: 30; cursor: pointer; animation: thief 3.2s ease-in-out infinite alternate; filter: drop-shadow(0 0 8px #ffcf4a); }
+  .village .kthief { position: absolute; left: 0; bottom: 8px; width: 46px; z-index: 30; cursor: pointer; animation: thief 3.2s ease-in-out infinite alternate; filter: drop-shadow(0 0 8px #ffcf4a); }
   .village .kthief::after { content: ''; position: absolute; inset: -14px; }
-  @keyframes thief { from { left: 4%; } to { left: 82%; } }
+  @keyframes thief { from { transform: translateX(4cqw); } to { transform: translateX(82cqw); } }
   .village .kfete { position: absolute; top: 8px; left: 0; right: 0; text-align: center; font-size: 26px; z-index: 30; animation: dodgep .5s infinite alternate; }
   .village .vban { position: absolute; left: 50%; bottom: 96px; margin-left: -60px; width: 18px; height: 34px; z-index: 7; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%); box-shadow: inset 0 3px #ffd76a; animation: march 2s ease-in-out infinite; }
   .vban.b-rouge { background: #c8283c; } .vban.b-bleu { background: #2c5ad8; } .vban.b-noir { background: #15121a; }
@@ -335,8 +336,8 @@
   .village.vk .vb::before, .village.vk .vc::before { content: ''; position: absolute; left: 8%; right: 8%; bottom: -4px; height: 10px; border-radius: 50%; background: radial-gradient(#0a14066e, transparent 70%); }
   .village.vk img { filter: drop-shadow(0 2px 2px #0008); }
   .village.vk .vb:hover img { filter: drop-shadow(0 2px 2px #0008) brightness(1.15); }
-  .village .cloud { position: absolute; z-index: 1; height: 14px; border-radius: 10px; background: #fff; opacity: .55; box-shadow: 10px -6px 0 2px #fff, 24px 0 0 #fff; animation: cloud linear infinite; }
-  @keyframes cloud { from { left: -22%; } to { left: 110%; } }
+  .village .cloud { position: absolute; left: 0; z-index: 1; height: 14px; border-radius: 10px; background: #fff; opacity: .55; box-shadow: 10px -6px 0 2px #fff, 24px 0 0 #fff; animation: cloud linear infinite; }
+  @keyframes cloud { from { transform: translateX(-22cqw); } to { transform: translateX(110cqw); } }
   .village .mote { position: absolute; z-index: 24; width: 3px; height: 3px; background: #fff6c8; box-shadow: 0 0 4px #ffe58a; animation: mote ease-in-out infinite; opacity: 0; }
   @keyframes mote { 0% { opacity: 0; transform: translate(0, 0); } 30% { opacity: .9; } 100% { opacity: 0; transform: translate(14px, -40px); } }
   .village.vk.night .mote { background: #d8ff6a; box-shadow: 0 0 6px #b8ff4a; }
@@ -378,8 +379,8 @@
 
   /* Vidéo dorée et dragon légendaire */
   .card.golden { box-shadow: inset 0 0 0 4px #ffcf4a, inset 0 0 70px #ffcf4a99; }
-  .card.golden::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(115deg, transparent 30%, #fff5 45%, #ffe9a0aa 50%, transparent 65%); background-size: 250% 100%; animation: shine 2.2s linear infinite; }
-  @keyframes shine { from { background-position: 150% 0; } to { background-position: -100% 0; } }
+  .card.golden::before { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 250%; z-index: 1; pointer-events: none; background: linear-gradient(115deg, transparent 30%, #fff5 45%, #ffe9a0aa 50%, transparent 65%); animation: shine 2.2s linear infinite; }
+  @keyframes shine { from { transform: translateX(-90%); } to { transform: translateX(60%); } }
   .tag.gold { background: linear-gradient(90deg, #ffe066, #f7a400); color: #3a2400; }
   .tag.legend { background: linear-gradient(90deg, #00c8ff, #a100ff, #ff2d95); }
   .card.k-legend { box-shadow: inset 0 0 0 3px #a100ff, inset 0 0 80px #a100ff88; }
@@ -470,12 +471,12 @@
   #start.hidden { display: none; }
   #start .scin { position: relative; z-index: 2; height: 100%; overflow-y: auto; display: flex; flex-direction: column; align-items: center; justify-content: safe center; padding: 22px 24px; }
   #start .scin > * { flex-shrink: 0; }
-  .tdeco { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; }
+  .tdeco { position: absolute; inset: 0; container-type: inline-size; pointer-events: none; overflow: hidden; z-index: 1; }
   .tmoon { position: absolute; left: 42%; top: 15%; width: 260px; height: 260px; margin: -130px 0 0 -130px; border-radius: 50%; background: radial-gradient(circle, #e8f6d055 0%, #b8d8ff22 35%, transparent 65%); animation: tmoon 5s steps(6) infinite alternate; }
   @keyframes tmoon { to { transform: scale(1.18); opacity: .7; } }
   .tsky i { position: absolute; width: 2px; height: 2px; background: #fff; animation: tstar var(--t) var(--d) steps(2) infinite; }
   @keyframes tstar { 50% { opacity: .15; } }
-  .tsky b { position: absolute; height: 8px; width: var(--w); background: #2a3560; opacity: .55; border-radius: 4px; animation: cloud linear infinite; }
+  .tsky b { position: absolute; left: 0; height: 8px; width: var(--w); background: #2a3560; opacity: .55; border-radius: 4px; animation: cloud linear infinite; }
   .tsky b::before, .tsky b::after { content: ''; position: absolute; bottom: 4px; background: #2a3560; border-radius: 4px 4px 0 0; }
   .tsky b::before { left: 18%; width: 36%; height: 10px; } .tsky b::after { left: 46%; width: 30%; height: 6px; }
   .tembers i { position: absolute; bottom: -6px; width: var(--z); height: var(--z); background: #ff9a3a; box-shadow: 0 0 6px #ff6a1a; opacity: 0; animation: tember var(--t) var(--d) steps(14) infinite; }
@@ -487,7 +488,7 @@
   .throw span img { height: var(--h); image-rendering: pixelated; filter: brightness(0) drop-shadow(0 0 3px #ff5a1a66); }
   .throw span i { position: absolute; top: -6px; right: -2px; width: 5px; height: 8px; background: #ffb43a; box-shadow: 0 0 8px 3px #ff6a1aaa, 0 -3px 0 -1px #ffe27a; animation: ttorch .18s steps(2) infinite alternate; }
   @keyframes tbob { 50% { transform: translateY(-2px); } }
-  @keyframes ttorch { to { height: 6px; top: -4px; box-shadow: 0 0 12px 4px #ff6a1a99, 0 -2px 0 -1px #ffe27a; } }
+  @keyframes ttorch { to { transform: scaleY(.75); opacity: .8; } }
   .embw { position: relative; display: inline-block; line-height: 0; }
   .embw .glint { position: absolute; inset: 0; -webkit-mask: url(img/logo.png) center / 100% 100% no-repeat; mask: url(img/logo.png) center / 100% 100% no-repeat;
     background: linear-gradient(105deg, transparent 42%, #fff8 49%, #fff 50%, #fff8 51%, transparent 58%) 160% 0 / 300% 100% no-repeat; animation: tglint 4.5s 1.2s steps(16) infinite, emb 3s ease-in-out infinite alternate; }
@@ -505,10 +506,40 @@
   .bd.anim figure.in { animation: tpanel .45s steps(5) both; }
   @keyframes tpanel { from { opacity: 0; transform: scale(.8) rotate(-2deg); } to { opacity: 1; transform: none; } }
   .bdg figcaption .tg { color: transparent; }
+  /* Époques : décors de l'Âge des Pirates */
+  body[data-era="1"] .screen { background: linear-gradient(#0005, #000c 75%), url(bg/pi_titre.png) center / cover, #06080c; }
+  body[data-era="1"] #kingdom { background: linear-gradient(#080c0f99, #080a0bee 30%, #08090a 55%), url(bg/pi_royaume.png) center top / 100% auto no-repeat, #08090a; }
+  body[data-era="1"] .village:not(.mine) { background: url(bg/pi_village.png) center 70% / cover, #2a6a8a; }
+  body[data-era="1"] .village.vk { background: url(bg/pi_village.png) center bottom / cover, #2a6a8a; }
+  body[data-era="1"] .bdg img { object-fit: cover; }
+  .bigrev.tv { background: radial-gradient(circle at 50% 42%, #0b2a44ee, #000f 72%); }
+  .tvort { position: absolute; left: 50%; top: 38%; width: 0; height: 0; pointer-events: none; }
+  .tvort i { position: absolute; left: -210px; top: -210px; width: 420px; height: 420px; border-radius: 50%; background: conic-gradient(from 0deg, #4ad8ff00, #4ad8ff88, #b46aff66, #4ad8ff00 40%, #ffd76a55, #4ad8ff00 70%, #4ad8ff88, #4ad8ff00); -webkit-mask: radial-gradient(circle, #0000 18%, #000 30%, #000 55%, #0000 70%); mask: radial-gradient(circle, #0000 18%, #000 30%, #000 55%, #0000 70%); animation: tvspin 3s linear infinite, tvin .9s ease-out; }
+  .tvort i:nth-child(2) { transform: scale(.66); animation-duration: 2s, .9s; animation-direction: reverse, normal; opacity: .8; }
+  .tvort i:nth-child(3) { transform: scale(1.35); animation-duration: 5s, 1.2s; opacity: .5; }
+  @keyframes tvspin { to { rotate: 360deg; } }
+  @keyframes tvin { from { scale: 0; opacity: 0; } }
+  .bigrev.tv .rsp img { animation: tvfloat 2.4s ease-in-out infinite; }
+  @keyframes tvfloat { 50% { translate: 0 -8px; } }
+  .ksec.enew { color: #4ad8ff; text-shadow: 0 0 10px #4ad8ff; animation: enew 1s ease-in-out 4; }
+  @keyframes enew { 50% { scale: 1.05; } }
+  .ntag { font: 800 10px sans-serif; background: #4ad8ff; color: #02121f; border-radius: 6px; padding: 2px 6px; vertical-align: middle; }
+  .eras { display: grid; gap: 8px; margin-bottom: 12px; }
+  .eras > div { display: flex; gap: 10px; align-items: center; background: #ffffff10; border: 2px solid transparent; border-radius: 14px; padding: 9px 10px; text-align: left; font-size: 12px; line-height: 1.35; }
+  .eras > div.on { border-color: #ffd76a; background: #ffd76a1c; }
+  .eras > div.no { opacity: .55; }
+  .eras .ei { width: 54px; height: 54px; border-radius: 10px; background: center / cover; flex: none; image-rendering: pixelated; border: 1px solid #fff3; }
+  .eras b { display: block; font-size: 14px; }
+  .eras .eh { color: #ff9a7a; font-weight: 800; }
+  .eras button { margin-left: auto; flex: none; }
+  .ask.estory .askb { max-width: 360px; padding: 10px; }
+  .ask.estory .bd { margin: 0 auto 10px; }
+  .ask.estory .bdg figure { opacity: 0; transform: translateY(8px); transition: .5s; }
+  .ask.estory .bdg figure.in { opacity: 1; transform: none; }
   .bd .bskip { font: 700 10px system-ui, sans-serif; color: #6b1d10aa; margin-top: 7px; }
   .btn.play { position: relative; overflow: hidden; font-size: 22px; padding: 16px 52px; border-radius: 14px; border: 2px solid #ffd76a; box-shadow: 0 0 0 3px #3b0f0a, 0 6px 0 #4a0c10, 0 0 30px #ff5a2a66; animation: tbreath 1.6s steps(4) infinite alternate; text-shadow: 2px 2px 0 #4a0c10; }
   .btn.play::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, #fff6 50%, transparent 60%) 160% 0 / 300% 100% no-repeat; animation: tglint 3s steps(12) infinite; }
-  @keyframes tbreath { to { transform: scale(1.06); box-shadow: 0 0 0 3px #3b0f0a, 0 6px 0 #4a0c10, 0 0 46px #ff7a2aaa; } }
+  @keyframes tbreath { to { transform: scale(1.06); } }
   .btn.play:active { transform: translateY(4px) scale(1); box-shadow: 0 0 0 3px #3b0f0a, 0 2px 0 #4a0c10; }
   .tkg { width: 100%; max-width: 340px; margin: 16px 0 0; padding: 10px; border-radius: 10px; background: #1a120cdd; border: 2px solid #c9a24a; box-shadow: 0 0 0 3px #000a, 0 8px 26px #000c; animation: rtin .5s .5s steps(5) both; }
   .tkg.hidden { display: none; }
@@ -637,6 +668,10 @@
   .stake .why .neg { color: #ff8a7a; }
   #res .peek { background: #2a4a6a99; border-color: #8ac4ff55; }
   .map { position: relative; aspect-ratio: 1 / 2; background: url(img/map2.jpg) center / cover; border-radius: 14px; border: 2px solid #e2b65c66; margin: 6px 0 8px; box-shadow: inset 0 0 40px #0008; }
+  body[data-era="1"] .map { background-image: url(img/map_pi.jpg); border-color: #4ad8ff66; }
+  body[data-era="1"] .map { image-rendering: pixelated; }
+  body[data-era="1"] .map .nd span { font-size: 14px; }
+  body[data-era="1"] .map .nd b { background: #000a; border-radius: 6px; padding: 1px 5px; display: inline-block; }
   .map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
   .map polyline { fill: none; stroke: #5a2d0c; stroke-width: .9; stroke-dasharray: 2 1.6; opacity: .8; }
   .map .nd { position: absolute; transform: translate(-50%, -50%); text-align: center; font-size: 10px; color: #fff; text-shadow: 0 1px 3px #000, 0 0 6px #000; width: 34%; }
@@ -749,6 +784,16 @@
   .inpanel #top { background: linear-gradient(#0a0908 0, #0a0908 calc(100% - 22px), #0a090800); }
   .inpanel .snowfx { opacity: .45; }
   .tutglow { box-shadow: 0 0 0 3px #ffcf4a, 0 0 18px 4px #ffcf4acc !important; }
+  /* Graphismes légers : on coupe les boucles décoratives (le jeu reste identique, seules les animations d'ambiance s'arrêtent) */
+  body.lite .snowfx, body.lite .village .mote, body.lite .village .cloud, body.lite .tembers { display: none; }
+  body.lite .scene, body.lite .art span, body.lite .card.k-boss .art span, body.lite .card.k-legend .art span,
+  body.lite .village .vv, body.lite .village .vv img, body.lite .village .kfire, body.lite .village .kfete, body.lite .village .vban,
+  body.lite .village .vg, body.lite .village .vu, body.lite .village .vrow, body.lite .village .vpet,
+  body.lite .card.fr-feu, body.lite .card.golden::before, body.lite #phone.danger::after, body.lite #res .fire .fl,
+  body.lite .tmoon, body.lite .tsky i, body.lite .tsky b, body.lite .throw, body.lite .throw span, body.lite .throw span i,
+  body.lite .embf i, body.lite .logo i.shine, body.lite .tvort i, body.lite .emblem, body.lite #start .emblem, body.lite .btn.play::after { animation: none !important; }
+  body.lite .art span { filter: drop-shadow(0 10px 6px #0008); }
+  body.lite .card.golden::before { display: none; }
 </style>
 </head>
 <body>
@@ -788,6 +833,7 @@
   </div>
 </div>
 
+<script src="eras.js"></script>
 <script>
 /* =====================================================================
    OUTILS
@@ -903,7 +949,11 @@ const CHAPS = [
 ];
 // Règne nécessaire pour chaque chapitre (0 = premier règne). Le jeu demande d'abdiquer pour aller plus loin.
 const CHAP_UNLOCK = [0, 0, 0, 0, 0, 1, 1, 2, 2, 3];
-const lastChap = () => { let i = 0; CHAPS.forEach((c, j) => { if (CHAP_UNLOCK[j] <= G.prestige) i = j; }); return i; };
+const lastChap = () => { let i = 0; CHAPS.forEach((c, j) => { if (CHAP_UNLOCK[j] <= eraRn()) i = j; }); return i; };
+// Règnes vécus dans l'époque actuelle, et numéro du règne qui ouvrira le chapitre i
+// Chaque époque est un monde à part : ses propres règnes, couronnes et bonus royaux
+const eraRn = () => G.prestige;
+const reignAt = i => CHAP_UNLOCK[i] + 1;
 
 const CH = {
   roi: { e: '🤴', h: 'roi_aldric', n: 'Roi Aldric', ok: 1 },
@@ -963,6 +1013,7 @@ const UP = {
   menagerie: { e: '🐾', n: 'Ménagerie', d: '+10 % aux bonus du familier, et les œufs éclosent 20 % plus vite', base: 250, max: 6,
     lock: () => Object.values(G.pets).some(Boolean), how: 'La Ménagerie se débloque quand tu as ton premier familier (le louveteau de Rosa ou un œuf).' },
 };
+const UP0 = Object.fromEntries(Object.entries(UP).map(([k, u]) => [k, { n: u.n, e: u.e }]));
 const upOpen = k => !UP[k].lock || UP[k].lock();
 const costOf = k => Math.round(UP[k].base * Math.pow(1.8, G.up[k]));
 const canBuy = k => upOpen(k) && (!UP[k].max || G.up[k] < UP[k].max) && G.gold >= costOf(k);
@@ -979,7 +1030,8 @@ const SLOTS = {
   bottes: { n: 'Bottes', e: '👢', stat: 'cr', base: [1, 2, 4, 6, 10],
     names: [['👢', 'Bottes'], ['🥾', 'Godillots'], ['🩴', 'Sandales'], ['🪶', 'Plume de vent'], ['🧤', 'Gantelets']] },
 };
-const SUFX = ['', ' solide', ' runique', ' des anciens rois', ' du Néant'];
+const SUFX = ['', ' solide', ' runique', ' des anciens rois', ' du Néant'], SUFX0 = SUFX.slice();
+const SLOTS0 = Object.fromEntries(Object.entries(SLOTS).map(([k, v]) => [k, v.names]));
 /* Élites : 12 % des bandes après la 20e carte. Plus dures à l'aiguille, mais bien mieux payées */
 const ELITE = {
   blinde: { e: '🛡️', n: 'Blindé', d: 'zone verte deux fois plus petite', w: .5 },
@@ -994,6 +1046,9 @@ const PETPW = {
   hibou: ['🦉', 'Temps figé', 'aiguille très lente', 'slow'], renard: ['🦊', 'Rapine', 'or ×2 sur ce combat', 'gold'],
   dragon: ['🐉', 'Souffle', "l'aiguille se pose au centre", 'auto'],
   renne: ['❄️', 'Souffle glacé', 'aiguille très lente', 'slow'],
+  bernard: ['🐚', 'Carapace', 'un essai de plus', 'retry'], perroquet: ['🦜', 'Bavardage', 'or ×2 sur ce combat', 'gold'],
+  tortue: ['🐢', 'Sagesse', 'aiguille très lente', 'slow'], kraken: ['🦑', 'Étreinte', 'zone verte ×1,5', 'zone'],
+  hippocampe: ['✨', 'Courant doré', "l'aiguille se pose au centre", 'auto'],
 };
 const petReady = () => G.pet && G.petEvo[G.pet] && G.n >= (G.petCd || 0);
 /* Pouvoirs de combo : une charge tous les 3 combats gagnés d'affilée (3 max par pouvoir) */
@@ -1009,7 +1064,13 @@ const SETS = {
   roi: { n: 'Roi', e: '👑', st: 'g', v: [15, 25, 45] },
   murg: { n: 'Murg', e: '🔮', st: 'cr', v: [4, 7, 12] },
   roc: { n: 'Roc', e: '🪨', st: 'l', v: [8, 13, 22] },
+  // panoplies des mers du Sud : seulement à l'Âge des Pirates
+  flibuste: { n: 'Flibuste', e: '🏴‍☠️', st: 'ch', v: [5, 8, 13], w: 1 },
+  doublon: { n: 'Doublon', e: '🪙', st: 'g', v: [18, 30, 50], w: 1 },
+  abysses: { n: 'Abysses', e: '🦑', st: 'cr', v: [5, 8, 13], w: 1 },
+  corail: { n: 'Corail', e: '🪸', st: 'l', v: [9, 14, 24], w: 1 },
 };
+const setsHere = () => Object.keys(SETS).filter(k => (SETS[k].w || 0) === (G.era || 0));
 /* Enchantements (forge) : un seul par objet, payé en éclats, conservé si on relance les attributs */
 const ENCH = { feu: ['🔥', 'de feu', 'cr', 3], givre: ['❄️', 'de givre', 'l', 5], or: ['✨', "d'or", 'g', 6], chance: ['🍀', 'de chance', 'ch', 2] };
 const enchCost = it => 30 * (it.r + 1);
@@ -1085,6 +1146,21 @@ const canPerm = k => G.perm[k] < PERM[k].max && G.crowns >= permCost(k);
 
 /* ---------- Succès : [id, emoji, nom, description, condition] ---------- */
 const ACH = [
+  ['era1', '🏴‍☠️', 'Pirate du temps', "Voyager jusqu'à l'Âge des Pirates", () => G.eras && G.eras[1]],
+  ['era1b', '🦑', 'Roi des mers du Sud', "Vaincre Nyx'thar, Seigneur des Marées", () => G.era === 1 && G.album.pi_nyxthar],
+  ['pi_gruel', '🦷', 'Dent pour dent', 'Vaincre Gruel Dent-de-Requin (Âge des Pirates)', () => G.era === 1 && G.album.pi_gruel],
+  ['pi_osblanc', '☠️', 'Retour au fond', "Couler la flotte de l'Amiral Os-Blanc", () => G.era === 1 && G.album.pi_osblanc],
+  ['pi_grizzlak', '👑', 'Roi des pirates', 'Vaincre le Roi-Pirate Grizzlak', () => G.era === 1 && G.album.pi_grizzlak],
+  ['pi_kraknor', '🦞', 'Kraken rôti', 'Vaincre Kraknor, le kraken des abysses', () => G.era === 1 && G.album.pi_kraknor],
+  ['pi_pres', '⚓', 'Capitaine abdiqué', "Faire un prestige à l'Âge des Pirates", () => G.era === 1 && G.prestige >= 1],
+  ['pi_pres3', '🏴‍☠️', 'Dynastie corsaire', "Atteindre le règne IV à l'Âge des Pirates", () => G.era === 1 && G.prestige >= 3],
+  ['pi_troph', '🏆', 'Tableau de chasse', 'Gagner 5 trophées de boss pirates', () => G.era === 1 && trophN() >= 5],
+  ['pi_fort', '🏰', 'Citadelle des mers', "Bâtir la citadelle pirate (18 niveaux de bâtiments)", () => G.era === 1 && Object.values(G.up).reduce((a, b) => a + b, 0) >= 18],
+  ['pi_gold', '💰', 'Trésor enfoui', "Avoir 100 000 🪙 à l'Âge des Pirates", () => G.era === 1 && G.gold >= 1e5],
+  ['pi_set', '🦑', 'Tenue de capitaine', 'Équiper 4 pièces d\'une panoplie des mers', () => Object.keys(SETS).some(k => SETS[k].w && setCount(k) >= 4)],
+  ['pi_myth', '🔱', 'Trésor des abysses', "Trouver un objet mythique à l'Âge des Pirates", () => G.era === 1 && G.f.mythItem],
+  ['pi_pet', '🦜', 'Moussaillon à plumes', 'Faire éclore un familier des mers', () => PIPETS.some(k => G.pets[k])],
+  ['pi_pets', '🐚', 'Aquarium royal', 'Posséder les 5 familiers des mers', () => PIPETS.every(k => G.pets[k]), 1],
   ['w1', '⚔️', 'Premier sang', 'Gagner un combat', () => G.W >= 1],
   ['w100', '🗡️', 'Centurion', 'Gagner 100 combats', () => G.W >= 100],
   ['s5', '🔥', 'En feu', '5 victoires de suite', () => G.bestStreak >= 5],
@@ -1138,7 +1214,7 @@ const ACH = [
   ['flee', '🏃', 'Courage, fuyons !', 'Fuir 5 fois devant un boss', () => (G.f.flee || 0) >= 5, 1],
   ['pigeon', '🕊️', 'Pigeon', 'Perdre 3 quitte-ou-double de suite', () => G.f.pigeon, 1],
   ['ruine', '🫗', 'De la gloire à la ruine', 'Tomber à 0 🪙 après en avoir eu 10 000', () => { if (G.gold >= 1e4) G.f.rich = 1; return G.f.rich && G.gold < 1; }, 1],
-  ['zoo', '🦉', 'Ménagerie', 'Posséder tous les familiers', () => Object.keys(PETS).every(k => PETS[k].lim || G.pets[k]), 1],
+  ['zoo', '🦉', 'Ménagerie', 'Posséder tous les familiers du Moyen Âge', () => Object.keys(PETS).every(k => PETS[k].lim || PETS[k].w || G.pets[k]), 1],
   ['phenix', '🔥', 'Renaissance', 'Faire éclore le Phénix mythique', () => G.pets.phenix],
   ['ebo3', '🪨', 'Mineur maudit', 'Subir 3 éboulements dans un règne', () => G.mine.ebo >= 3, 1],
   ['nug', '✨', "Ruée vers l'or", 'Toucher 25 pépites dans un seul filon', () => G.f.nug, 1],
@@ -1164,7 +1240,16 @@ const PETS = {
   dragon: { r: 3, img: 'dragonpet', n: 'Dragon', b: { ch: 6, g: 35 } },
   phenix: { r: 4, img: 'phenix', n: 'Phénix', b: { ch: 10, g: 30, xp: 30, lo: 5 } },
   renne: { r: 3, img: 'renne', n: 'Renne du Givre', lim: 1, b: { ch: 5, g: 20, cr: 3 } },
+  // familiers des mers : ils n'éclosent qu'à l'Âge des Pirates, mais te suivent dans tous les mondes
+  bernard: { r: 0, img: 'pi_pet_bernard', n: "Bernard l'ermite", w: 1, b: { l: 14, xp: 10 } },
+  perroquet: { r: 1, img: 'pi_pet_perroquet', n: 'Perroquet bavard', w: 1, b: { g: 16, xp: 15 } },
+  tortue: { r: 2, img: 'pi_pet_tortue', n: 'Tortue des mers', w: 1, b: { ch: 5, l: 18 } },
+  kraken: { r: 3, img: 'pi_pet_kraken', n: 'Bébé kraken', w: 1, b: { ch: 7, g: 22, lo: 4 } },
+  hippocampe: { r: 4, img: 'pi_pet_hippocampe', n: "Hippocampe d'or", w: 1, b: { ch: 9, g: 40, cr: 4 } },
 };
+const PIPETS = Object.keys(PETS).filter(k => PETS[k].w);
+// À l'Âge des Pirates, les œufs donnent d'abord des familiers des mers ; ailleurs, jamais
+const petHere = k => (PETS[k].w || 0) === (G.era || 0) || (G.era && PIPETS.every(p => G.pets[p] || PETS[p].r !== PETS[k].r));
 // Familier d'édition limitée : seulement pendant les Fêtes du Givre (boss de saison, cadeaux, bataille de neige)
 function giveRenne(src) {
   if (G.pets.renne) { G.shards += 60; later(() => toast(`🦌 UN AUTRE RENNE !<small>${src} · tu l'as déjà : +60 💎 éclats</small>`, 'achv'), 900); return; }
@@ -1188,7 +1273,7 @@ function giveEgg(src, b = 0) {
 }
 function hatch(e) {
   const r = e.r == null ? eggRar() : e.r;
-  const ks = Object.keys(PETS).filter(k => PETS[k].r === r && k !== 'loup' && !PETS[k].lim && !G.pets[k]);
+  const ks = Object.keys(PETS).filter(k => PETS[k].r === r && k !== 'loup' && !PETS[k].lim && !G.pets[k] && petHere(k));
   if (!ks.length) { const v = [20, 40, 80, 160, 320][r]; G.shards += v; toast(`🥚 L'ŒUF ${RAR[r].n} ÉCLOT…<small>un familier que tu as déjà ! Il est échangé contre ${v} 💎 éclats</small>`, 'achv'); return; }
   const k = pick(ks); G.pets[k] = 1;
   const better = !G.pet || PETS[k].r > PETS[G.pet].r; if (better) G.pet = k;
@@ -1200,7 +1285,7 @@ const dGold = g => () => { G.gold += g; G.rs.gold += g; coins(10); floatTxt(`+${
 const dItem = r => () => { const it = makeItem(r); later(() => showPack(it, gainItem(it), () => {}), 300); };
 // Un familier rare ou mieux, que tu n'as pas encore (sinon des éclats)
 function dailyPet() {
-  const ks = Object.keys(PETS).filter(k => PETS[k].r >= 1 && !PETS[k].lim && !G.pets[k]);
+  const ks = Object.keys(PETS).filter(k => PETS[k].r >= 1 && !PETS[k].lim && !G.pets[k] && petHere(k));
   if (!ks.length) { G.shards += 80; later(() => toast('🐾 TU AS DÉJÀ TOUS CES FAMILIERS<small>échangé contre 80 💎 éclats</small>', 'achv'), 400); return; }
   const k = wpick(ks.map(k => [k, [0, 70, 22, 7, 1][PETS[k].r]])), r = PETS[k].r;
   G.pets[k] = 1; const better = !G.pet || PETS[k].r > PETS[G.pet].r; if (better) G.pet = k;
@@ -1282,20 +1367,31 @@ function fresh() {
     // conservés au prestige :
     crowns: 0, prestige: 0, perm: { sang: 0, fortune: 0, heritage: 0, butin: 0, etoile: 0, xp: 0, poches: 0, elan: 0, filon: 0, garde: 0 }, ach: {}, album: {},
     tal: { guerrier: 0, marchand: 0, pillard: 0 }, best: {}, bestR: {}, reigns: [], daily: '',
-    pets: { loup: 0, slime: 0, hibou: 0, renard: 0, griffon: 0, dragon: 0, phenix: 0, renne: 0 }, pet: '', eggs: [], towerBest: 0,
+    pets: { loup: 0, slime: 0, hibou: 0, renard: 0, griffon: 0, dragon: 0, phenix: 0, renne: 0, bernard: 0, perroquet: 0, tortue: 0, kraken: 0, hippocampe: 0 }, pet: '', eggs: [], towerBest: 0,
     petXp: {}, evDone: {}, petEvo: {}, petFood: {}, rep: { marchand: 0, sorciere: 0, chevalier: 0 },
     skin: { needle: '', frame: '', banner: '' }, dd: { day: '', best: 0, done: 0 }, expBest: 0, hcBest: 0, login: { day: '', n: 0, best: 0 }, curse: 0,
     // pouvoirs de combo, frénésie, expédition en cours, évènements du royaume, délais des mini-jeux
     pw: { sablier: 0, oeil: 0, seconde: 0 }, perfRow: 0, frenzy: 0, petCd: 0, run: null, expCd: 0, kev: null, fishCd: 0, lockCd: 0,
     // par règne : journal, combos de tribus, route du chapitre, défi
-    log: [], tribe: {}, path: '', route: {}, chal: null, chalOff: null, peekK: '' };
+    log: [], tribe: {}, path: '', route: {}, chal: null, chalOff: null, peekK: '',
+    // époques : actuelle, règnes vécus dans chacune, époques visitées (conservés au prestige)
+    era: 0, eras: { 0: 1 }, worlds: {}, eraUnl: 0 };
 }
+// Partagé entre les mondes : familiers, succès, apparence, quêtes du jour et connexion. Tout le reste appartient au monde (époque).
+const WSHARED = ['ach', 'pets', 'pet', 'eggs', 'petXp', 'petEvo', 'petFood', 'skin', 'daily', 'dq', 'dqN', 'seen', 'login', 'dd', 'evDone', 'evNote', 'era', 'eras', 'worlds', 'eraUnl'];
+const WSUB = ['up', 'eq', 'perm', 'mine', 'army', 'tal', 'rs', 'pets', 'wx', 'armyXp', 'wounded', 'walls', 'ban', 'gens', 'pw', 'petEvo', 'petFood', 'rep', 'skin', 'dd', 'login'];
 const save = () => { try { localStorage.setItem(SAVE, JSON.stringify(G)); } catch (e) {} };
 function load() {
   try {
     const s = JSON.parse(localStorage.getItem(SAVE));
-    if (s && s.up) { const f = fresh(), g = Object.assign(f, s); for (const k of ['up', 'eq', 'perm', 'mine', 'army', 'tal', 'rs', 'pets', 'wx', 'armyXp', 'wounded', 'walls', 'ban', 'gens', 'pw', 'petEvo', 'petFood', 'rep', 'skin', 'dd', 'login']) g[k] = Object.assign(fresh()[k], s[k]);
-      if (g.wolf && !g.pets.loup) { g.pets.loup = 1; if (!g.pet) g.pet = 'loup'; } return g; }
+    if (s && s.up) { const f = fresh(), g = Object.assign(f, s); for (const k of WSUB) g[k] = Object.assign(fresh()[k], s[k]);
+      if (g.wolf && !g.pets.loup) { g.pets.loup = 1; if (!g.pet) g.pet = 'loup'; }
+      if (g.f && g.f.eraUnl) g.eraUnl = 1;
+      if (s.eraR && g.era) g.era = 0; // ancien système : ce royaume était celui du Moyen Âge
+      if (!g.worlds) g.worlds = {};
+      delete g.eraR;
+      if (!ERA_DATA[g.era]) g.era = 0;
+      return g; }
   } catch (e) {}
   return null;
 }
@@ -1310,7 +1406,7 @@ const lineK = (p = G.prestige) => 1 + .6 * p;
 const wearK = () => Math.pow(.5, G.cycle - 1);
 const trophN = () => CHAPS.filter(c => G.album[c.boss.h]).length;
 const gainK = () => (1 + .03 * trophN()) * gainBase() * (1 + .25 * G.perm.fortune) * lineK() * wearK() * (TL('marchand', 1) ? 1.15 : 1) * (1 + petB('g') / 100) * (G.path === 'foret' ? 1.25 : 1);
-const lossBase = () => gainBase() * lineK() * wearK();
+const lossBase = () => gainBase() * lineK() * wearK() * eraLoss();
 const lossK = () => Math.max(.45, Math.max(.5, 1 - .1 * G.up.remparts) * (1 - eq('l') / 100)) * (TL('marchand', 3) ? .9 : 1) * (1 - petB('l') / 100);
 const streakK = () => 1 + .1 * Math.min(G.streak, 10);
 const critP = () => 5 + 4 * G.up.chapelle + eq('cr') + (TL('guerrier', 2) ? 4 : 0) + petB('cr') + genB('cr');
@@ -1320,7 +1416,7 @@ const lvlBonus = () => Math.min(15, 1.5 * (G.lvl - 1));
 function chanceParts(base) {
   const p = [['🎯 ennemi', base + CHAPS[G.chap].diff], ['⭐ niveau', lvlBonus()], ['⚔️ forge', 3 * G.up.forge], ['🎒 objets', eq('ch')],
     ['👑 lignée', 3 * G.perm.sang + (TL('guerrier', 1) ? 3 : 0) + (TL('guerrier', 3) ? 5 : 0)], ['🛡️ armée', armyBonus()],
-    ['✨ renforts', G.next + (G.merc > 0 ? 10 : 0)], ['🐾 familier', petB('ch')], [advT && counterOf(advT) ? `${UICO[counterOf(advT)]} avantage` : '🎯 avantage', advBonus(advT)], ['🎖️ général', genB('ch')], ['📚 bestiaire', G.bestR[G.chap] ? 5 : 0], ['🌧️ pluie', G.wx.k === 'pluie' ? -5 : 0], ['🌩️ malédiction', G.curse > 0 ? -12 : 0], ['🔁 cycle', -10 * (G.cycle - 1)]];
+    ['✨ renforts', G.next + (G.merc > 0 ? 10 : 0)], ['🐾 familier', petB('ch')], [advT && counterOf(advT) ? `${UICO[counterOf(advT)]} avantage` : '🎯 avantage', advBonus(advT)], ['🎖️ général', genB('ch')], ['📚 bestiaire', G.bestR[G.chap] ? 5 : 0], ['🌧️ pluie', G.wx.k === 'pluie' ? -5 : 0], ['🌩️ malédiction', G.curse > 0 ? -12 : 0], ['🔁 cycle', -10 * (G.cycle - 1)], ['⏳ époque', -ERA_HARD * (G.era || 0)]];
   const raw = p.reduce((t, x) => t + x[1], 0);
   // Plafond doux : au-delà de 85 %, chaque point ne compte que pour moitié (et jamais plus de 92 %)
   const v = Math.round(clamp(raw > 85 ? 85 + (raw - 85) / 2 : raw, 5, 92));
@@ -1365,7 +1461,7 @@ const chalState = () => { const c = G.chal, C = c && CHAL[c.k]; if (!C) return '
 function setPath(k) {
   if (G.path || !['foret', 'marais'].includes(k)) return;
   G.path = k; G.route[G.chap] = k;
-  floatTxt(k === 'foret' ? "🌲 Forêt : +25 % d'or" : "🌿 Marais : +50 % d'objets");
+  floatTxt(k === 'foret' ? `${RT()[0]} : +25 % d'or` : `${RT()[1]} : +50 % d'objets`);
 }
 
 /* ---------- Journal : les 20 dernières cartes ---------- */
@@ -1434,7 +1530,7 @@ const LOCKTXT = {
 const LOCKIMG = '<span class="lockov"><img src="img/i_padlock.png" alt="🔒"></span>';
 function lockInfo(k) {
   let m = LOCKTXT[k];
-  if (k.startsWith('chap')) { const i = +k.slice(4); m = `Le chapitre ${roman(i + 1)} « ${CHAPS[i].n} » s'ouvre au règne ${roman(CHAP_UNLOCK[i] + 1)}. Vaincs le dernier boss de ton règne, puis abdique dans Royaume → 👑 Prestige.`; }
+  if (k.startsWith('chap')) { const i = +k.slice(4); m = `Le chapitre ${roman(i + 1)} « ${CHAPS[i].n} » s'ouvre au règne ${roman(reignAt(i))}. Vaincs le dernier boss de ton règne, puis abdique dans Royaume → 👑 Prestige.`; }
   else if (k.startsWith('b_')) m = UP[k.slice(2)].how;
   else if (k.startsWith('g_')) m = GENS[k.slice(2)].how;
   if (k === 'auto') m += ` Tu es au règne ${roman(G.prestige + 1)}.`;
@@ -1601,7 +1697,8 @@ function makeItem(r, slot) {
   if (r >= 2 && S.stat !== 'cr') it.cr = r === 4 ? ri(8, 12) : r === 3 ? ri(4, 7) : ri(1, 3);
   if (r >= 2 && S.stat === 'cr') it.g = ri(3, 8) * (r - 1);
   if (r === 4 && !it.ch) it.ch = ri(2, 4);
-  if (r >= 1 && Math.random() < .4) it.set = pick(Object.keys(SETS));
+  if (r >= 1 && Math.random() < .4) it.set = pick(setsHere());
+  if (G.era) it.w = G.era;
   if (r === 3) G.f.legItem = 1;
   if (r === 4) G.f.mythItem = 1;
   return it;
@@ -1845,8 +1942,8 @@ const MK = {
     return { kind: 'info', who: CH.roi, art: '🗺️', tag: 'boss', src: G.chap ? `tu as vaincu ${CHAPS[G.chap - 1].boss.name}` : 'la Horde est revenue',
       text: `Chapitre ${roman(G.chap + 1)} : ${ch.n}. ${ch.intro} Les butins valent ×${mult().toFixed(1)}. Deux routes mènent au repaire de ${ch.boss.name} : laquelle prends-tu ?`,
       onShow() { newQuest(); },
-      opts: [{ l: '🌲 La forêt', sub: "+25 % d'or ce chapitre", fx() { setPath('foret'); } },
-        { l: '🌿 Le marais', sub: "+50 % d'objets ce chapitre", fx() { setPath('marais'); } }] };
+      opts: [{ l: (t => t.replace(/\p{L}/u, c => c.toUpperCase()))(RT()[0]), sub: "+25 % d'or ce chapitre", fx() { setPath('foret'); } },
+        { l: (t => t.replace(/\p{L}/u, c => c.toUpperCase()))(RT()[1]), sub: "+50 % d'objets ce chapitre", fx() { setPath('marais'); } }] };
   },
   // Carte à plusieurs choix : combattre, payer, envoyer l'armée ou fuir… ou tout risquer
   dilemma() {
@@ -2224,9 +2321,10 @@ function bossBeaten(amt) {
   G.postBoss = G.n; G.tribe = {};
   if (firstKill) later(() => bigReveal({ img: 'img/a_trophee.png', rc: '#ffcf4a', r: 3, big: 1, kicker: 'TROPHÉE UNIQUE', title: `Le trophée ${deN(b.name)}`,
     sub: `Accroché dans ta salle du trône pour toujours : +3 % d'or<br>🏆 ${trophN()}/${CHAPS.length} trophées · +${3 * trophN()} % d'or au total` }), 1500);
+  if (b.h === 'nyxthar_empereur' && !G.eraUnl) later(eraUnlockFx, 1700);
   if (G.chap >= lastChap()) {
     G.cycle++; G.chap = 0; G.route = {};
-    const nx = lastChap() + 1, more = nx < CHAPS.length ? `🔒 Le chapitre ${roman(nx + 1)} « ${CHAPS[nx].n} » s'ouvre au règne ${roman(CHAP_UNLOCK[nx] + 1)} : 👑 abdique dans le Royaume pour y aller` : '👑 Abdique dans le Royaume pour repartir plus fort';
+    const nx = lastChap() + 1, more = nx < CHAPS.length ? `🔒 Le chapitre ${roman(nx + 1)} « ${CHAPS[nx].n} » s'ouvre au règne ${roman(reignAt(nx))} : 👑 abdique dans le Royaume pour y aller` : '👑 Abdique dans le Royaume pour repartir plus fort';
     later(() => toast(`🏆 ${b.name.toUpperCase()} EST VAINCU !<small>Tous les chapitres de ce règne sont finis. Cycle ${roman(G.cycle)} : la Horde revient plus forte et tes gains sont divisés par ${Math.round(1 / wearK())} · ${more}</small>`, 'achv'), 300);
   } else {
     G.chap++;
@@ -2315,17 +2413,23 @@ const POR = new Set(['ysalis_sorciere', 'roi_aldric', 'la_horde', 'gazette_du_ro
   'grizzlak_roi_gobelin', 'vorthax_l_ancien', 'skrag_hurleur', 'reine_vexa', 'grand_chaman_murg', 'bouldour',
   'morgrel_sorciere', 'kragor_minotaure', 'malvorn_roi_liche', 'azgal_flammes', 'nyxthar_empereur', 'elwen_elfe', 'orlan_mage']);
 const pic = src => `<img src="${src}" alt="" draggable="false">`;
-const artImg = e => e === '👺' && xmas() ? pic('img/a_gobelin_noel.png') : ART[e] ? pic(`img/a_${ART[e]}.png`) : e;
+const artImg = e => e === '👺' && xmas() && !EART[e] ? pic('img/a_gobelin_noel.png') : EART[e] ? pic(`img/a_${EART[e]}.png`) : ART[e] ? pic(`img/a_${ART[e]}.png`) : e;
 const porImg = w => POR.has(w.h) ? pic(`img/p_${w.h}.png`) : artImg(w.e);
-const bldImg = n => pic(`img/v_${n}.png`);
+const PI_V = new Set(['forge', 'remparts', 'ecuries', 'chapelle', 'marche', 'tresor', 'caserne', 'taverne', 'tour', 'banque', 'atelier', 'arsenal', 'fonderie', 'academie', 'menagerie'].flatMap(k => [k, k + '2']).concat(['chateau1', 'chateau2', 'chateau3', 'chateau4', 'maison1', 'maison2', 'drapeau']));
+const bldImg = n => pic(`img/v_${G && G.era && PI_V.has(n) ? 'pi_' + n : n}.png`);
 /* Icônes pixel art : chaque emoji affiché est remplacé par son image img/i_<nom>.png */
-const ICO = {"🪙": "coin", "👑": "crown", "⚔": "swords", "🛡": "shield", "🎲": "dice", "⛏": "pickaxe", "🔥": "flame", "💰": "bag", "💀": "skull", "✨": "sparkle", "🎡": "wheel", "🐲": "dragon", "🐉": "dragon", "👹": "ogre", "👺": "goblin", "🪓": "axe", "🏆": "trophy", "🏰": "castle", "🏯": "castle", "🎁": "gift", "🔮": "orb", "🧪": "potion", "💎": "gem", "⭐": "star", "🌟": "bigstar", "📜": "scroll", "🏹": "bow", "🗡": "dagger", "🎒": "backpack", "💥": "boom", "🔊": "sound", "🔇": "mute", "🍀": "clover", "🏦": "bank", "🎯": "target", "🔒": "padlock", "📯": "horn", "🐎": "horse", "🐴": "horse", "🔨": "hammer", "📿": "amulet", "👢": "boot", "🩸": "blood", "🔁": "cycle", "🏗": "build", "📲": "phone", "🚩": "flag", "🥁": "drum", "🤴": "prince", "🧔": "beard", "👩‍🌾": "farmer", "🔦": "torch", "🧗": "climb", "🫳": "dive", "🏃": "run", "🏪": "shop", "🗝": "key", "🔑": "key", "🍺": "beer", "🔭": "telescope", "🔱": "trident", "🪃": "boomerang", "🦯": "rapier", "🪵": "log", "🔰": "ecu", "🐢": "turtle", "🪞": "mirror", "🥋": "mail", "🧿": "eye", "💍": "ring", "🪬": "talisman", "🐚": "shell", "🥾": "shoes", "🩴": "sandal", "🪶": "feather", "🧤": "gloves", "🚀": "rocket", "💂": "guard", "📚": "books", "☄": "comet", "🌋": "volcano", "🎰": "slot", "⚜": "fleur", "🎖": "medal", "🪖": "helmet", "🧱": "bricks", "🏛": "temple", "👼": "angel", "♾": "infinity", "🛒": "cart", "🏇": "rider", "🤝": "deal", "🏠": "house", "🎶": "music", "⚖": "scale", "📖": "book", "😤": "angry", "😱": "scream", "😒": "meh", "😢": "sad", "😈": "devil", "🎉": "party", "🎩": "tophat", "📦": "crate", "💸": "flycoins", "🗺": "map", "🦎": "lizard", "🧙": "wizard", "🧙‍♂": "wizard", "🐺": "wolf", "🧌": "troll", "🪨": "rock", "🌉": "bridge", "🧰": "chest", "🍎": "apple", "🧳": "satchel", "🪕": "lute", "🐄": "cow", "🥚": "egg", "🦴": "bone", "🏚": "ruin", "🕳": "hole", "🐗": "boar", "🐸": "frog", "🛶": "boat", "🌫": "fog", "👸": "queen", "🤺": "duel", "🟢": "dgreen", "🟡": "dyellow", "🟠": "dorange", "🔴": "dred", "✖": "cross", "❌": "cross", "✅": "check", "✔": "check", "🧹": "img/a_morgrel.png", "🦟": "img/a_moustique.png", "🐊": "img/a_croco.png", "🧟": "img/a_noye.png", "🍄": "img/a_champi.png", "🐂": "img/a_kragor.png", "🦂": "img/a_scorpion.png", "🐍": "img/a_serpent.png", "🗿": "img/a_golem.png", "🦇": "img/a_chauvesouris.png", "☠": "img/a_malvorn.png", "👻": "img/a_spectre.png", "🧛": "img/a_vampire.png", "⚰": "img/a_cercueil.png", "🕯": "img/a_cultiste.png", "🦹": "img/a_demon.png", "🐕": "img/a_chien.png", "⚒": "img/a_forgedemon.png", "🌑": "img/a_nyxthar.png", "🌀": "img/a_portail.png", "👁": "img/a_oeil.png", "🦑": "img/a_tentacule.png", "🎭": "img/a_masque.png", "🧙‍♀": "img/a_ysalis.png", "🗼": "img/a_tourinf.png", "🎪": "img/a_colporteur.png", "🚪": "img/a_porte.png", "🏕": "img/a_feu.png", "🕷": "img/a_creature.png", "🐟": "img/a_poisson.png", "🏺": "img/a_relique.png", "👅": "img/a_mimique.png", "📌": "img/a_piege.png", "🧑‍🌾": "img/a_paysan.png", "👩‍🦰": "img/a_paysanne.png", "🥷": "img/a_voleur.png", "🦈": "img/a_requin.png", "🙄": "meh", "🙊": "meh", "😠": "angry", "💢": "angry", "🎊": "party", "🍻": "beer", "🎵": "note", "⏩": "fast", "🙅": "cross", "🤖": "auto", "🫗": "potion", "⚙": "gear", "🧭": "compass", "🏭": "forge", "🐾": "paw", "💨": "wind", "🦅": "eagle", "🫧": "bubbles", "🦉": "owl", "🦊": "fox", "⏳": "hourglass", "🔍": "loupe", "🔎": "loupe", "❄": "snow", "🐣": "chick", "🤡": "clown", "🕊": "dove", "☁": "cloud", "☀": "sun", "🌧": "rain", "🌕": "fullmoon", "🌸": "blossom", "🍂": "leaves", "🔩": "bolt", "📉": "down", "🌲": "pine", "🌿": "herb", "🎃": "pumpkin", "🎄": "xmas", "🧺": "basket", "🚶": "boot", "🍬": "candy", "🗣": "speak", "👋": "hand", "✋": "hand", "🖐": "hand", "🌩": "storm", "🙏": "pray", "🌙": "moon", "🏳": "whiteflag", "🔐": "lockkey", "🔓": "unlock", "👆": "point", "🧲": "magnet", "🦘": "jump", "🎣": "rod", "🍾": "bottle", "🏁": "checker", "⚠": "warning", "💧": "drop", "⚡": "lightning", "🖼": "picture", "🎨": "palette", "🍖": "meat", "📍": "pin", "📅": "calendar", "🐠": "tropical", "🐡": "puffer", "🔶": "ogem", "💠": "crystal", "🔷": "bdiamond", "🟨": "syellow", "🟥": "sred", "🟦": "sblue", "⬛": "sblack", "▫": "swhite", "⚪": "circle", "➖": "dash", "▶": "play", "⬆": "up", "⏸": "pause", "❗": "excl", "❔": "quest", "❤": "heart", "💚": "gheart", "🖤": "bheart"};
+const ICO = {"🪙": "coin", "👑": "crown", "⚔": "swords", "🛡": "shield", "🎲": "dice", "⛏": "pickaxe", "🔥": "flame", "💰": "bag", "💀": "skull", "✨": "sparkle", "🎡": "wheel", "🐲": "dragon", "🐉": "dragon", "👹": "ogre", "👺": "goblin", "🪓": "axe", "🏆": "trophy", "🏰": "castle", "🏯": "castle", "🎁": "gift", "🔮": "orb", "🧪": "potion", "💎": "gem", "⭐": "star", "🌟": "bigstar", "📜": "scroll", "🏹": "bow", "🗡": "dagger", "🎒": "backpack", "💥": "boom", "🔊": "sound", "🔇": "mute", "🍀": "clover", "🏦": "bank", "🎯": "target", "🔒": "padlock", "📯": "horn", "🐎": "horse", "🐴": "horse", "🔨": "hammer", "📿": "amulet", "👢": "boot", "🩸": "blood", "🔁": "cycle", "🏗": "build", "📲": "phone", "🚩": "flag", "🥁": "drum", "🤴": "prince", "🧔": "beard", "👩‍🌾": "farmer", "🔦": "torch", "🧗": "climb", "🫳": "dive", "🏃": "run", "🏪": "shop", "🗝": "key", "🔑": "key", "🍺": "beer", "🔭": "telescope", "🔱": "trident", "🪃": "boomerang", "🦯": "rapier", "🪵": "log", "🔰": "ecu", "🐢": "turtle", "🪞": "mirror", "🥋": "mail", "🧿": "eye", "💍": "ring", "🪬": "talisman", "🐚": "shell", "🥾": "shoes", "🩴": "sandal", "🪶": "feather", "🧤": "gloves", "🚀": "rocket", "💂": "guard", "📚": "books", "☄": "comet", "🌋": "volcano", "🎰": "slot", "⚜": "fleur", "🎖": "medal", "🪖": "helmet", "🧱": "bricks", "🏛": "temple", "👼": "angel", "♾": "infinity", "🛒": "cart", "🏇": "rider", "🤝": "deal", "🏠": "house", "🎶": "music", "⚖": "scale", "📖": "book", "😤": "angry", "😱": "scream", "😒": "meh", "😢": "sad", "😈": "devil", "🎉": "party", "🎩": "tophat", "📦": "crate", "💸": "flycoins", "🗺": "map", "🦎": "lizard", "🧙": "wizard", "🧙‍♂": "wizard", "🐺": "wolf", "🧌": "troll", "🪨": "rock", "🌉": "bridge", "🧰": "chest", "🍎": "apple", "🧳": "satchel", "🪕": "lute", "🐄": "cow", "🥚": "egg", "🦴": "bone", "🏚": "ruin", "🕳": "hole", "🐗": "boar", "🐸": "frog", "🛶": "boat", "🌫": "fog", "👸": "queen", "🤺": "duel", "🟢": "dgreen", "🟡": "dyellow", "🟠": "dorange", "🔴": "dred", "✖": "cross", "❌": "cross", "✅": "check", "✔": "check", "🧹": "img/a_morgrel.png", "🦟": "img/a_moustique.png", "🐊": "img/a_croco.png", "🧟": "img/a_noye.png", "🍄": "img/a_champi.png", "🐂": "img/a_kragor.png", "🦂": "img/a_scorpion.png", "🐍": "img/a_serpent.png", "🗿": "img/a_golem.png", "🦇": "img/a_chauvesouris.png", "☠": "img/a_malvorn.png", "👻": "img/a_spectre.png", "🧛": "img/a_vampire.png", "⚰": "img/a_cercueil.png", "🕯": "img/a_cultiste.png", "🦹": "img/a_demon.png", "🐕": "img/a_chien.png", "⚒": "img/a_forgedemon.png", "🌑": "img/a_nyxthar.png", "🌀": "img/a_portail.png", "👁": "img/a_oeil.png", "🦑": "img/a_tentacule.png", "🎭": "img/a_masque.png", "🧙‍♀": "img/a_ysalis.png", "🗼": "img/a_tourinf.png", "🎪": "img/a_colporteur.png", "🚪": "img/a_porte.png", "🏕": "img/a_feu.png", "🕷": "img/a_creature.png", "🐟": "img/a_poisson.png", "🏺": "img/a_relique.png", "👅": "img/a_mimique.png", "📌": "img/a_piege.png", "🧑‍🌾": "img/a_paysan.png", "👩‍🦰": "img/a_paysanne.png", "🥷": "img/a_voleur.png", "🦈": "img/a_requin.png", "🙄": "meh", "🙊": "meh", "😠": "angry", "💢": "angry", "🎊": "party", "🍻": "beer", "🎵": "note", "⏩": "fast", "🙅": "cross", "🤖": "auto", "🫗": "potion", "⚙": "gear", "🧭": "compass", "🏭": "forge", "🐾": "paw", "💨": "wind", "🦅": "eagle", "🫧": "bubbles", "🦉": "owl", "🦊": "fox", "⏳": "hourglass", "🔍": "loupe", "🔎": "loupe", "❄": "snow", "🐣": "chick", "🤡": "clown", "🕊": "dove", "☁": "cloud", "☀": "sun", "🌧": "rain", "🌕": "fullmoon", "🌸": "blossom", "🍂": "leaves", "🔩": "bolt", "📉": "down", "🌲": "pine", "🌿": "herb", "🎃": "pumpkin", "🎄": "xmas", "🧺": "basket", "🚶": "boot", "🍬": "candy", "🗣": "speak", "👋": "hand", "✋": "hand", "🖐": "hand", "🌩": "storm", "🙏": "pray", "🌙": "moon", "🏳": "whiteflag", "🔐": "lockkey", "🔓": "unlock", "👆": "point", "🧲": "magnet", "🦘": "jump", "🎣": "rod", "🍾": "bottle", "🏁": "checker", "⚠": "warning", "💧": "drop", "⚡": "lightning", "🖼": "picture", "🎨": "palette", "🍖": "meat", "📍": "pin", "📅": "calendar", "🐠": "tropical", "🐡": "puffer", "🔶": "ogem", "💠": "crystal", "🔷": "bdiamond", "🟨": "syellow", "🟥": "sred", "🟦": "sblue", "⬛": "sblack", "▫": "swhite", "⚪": "circle", "➖": "dash", "▶": "play", "⬆": "up", "⏸": "pause", "❗": "excl", "❔": "quest", "❤": "heart", "💚": "gheart", "🖤": "bheart", "🏴‍☠": "jolly", "🦜": "parrot", "🪸": "coral", "⚓": "anchor", "🦷": "tooth", "🔔": "bell", "🦞": "lobster", "💣": "bomb", "🛢": "barrel", "⛵": "sailboat", "🪝": "hook", "🦌": "deer", "👇": "pointdown", "🦀": "crab", "🏮": "lantern", "🧜‍♀": "mermaid", "🧜": "mermaid", "🪼": "jelly", "🚢": "ship", "🧨": "dynamite", "🐒": "monkey", "🌺": "hibiscus", "🌪": "tornado", "🥴": "dizzy", "🐙": "octopus", "👒": "strawhat", "🗓": "calendar", "🏅": "medal", "🃏": "card", "☃": "snowman", "👉": "pointright", "🌴": "palm", "↩": "back", "🎓": "gradcap", "🌶": "chili", "🪚": "saw", "🔪": "knife", "🔫": "pistol", "🧥": "coat", "🦺": "vest", "🛟": "buoy", "⚫": "pearl", "🦵": "pegleg"};
 const ICO_RE = new RegExp('(' + Object.keys(ICO).sort((a, b) => b.length - a.length)
   .map(k => [...k].map(ch => ch.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\uFE0F?').join('')).join('|') + ')', 'gu');
 const ICO_SKIP = new Set(['SCRIPT', 'STYLE', 'TITLE', 'OPTION', 'TEXTAREA', 'INPUT']);
+// Tri rapide : un texte sans aucun caractère « emoji » (symboles, pictogrammes) n'a rien à remplacer
+const EMO_HINT = /[\u2190-\u2BFF\u3297\u3299\uFE0F\u{1F000}-\u{1FAFF}]/u;
 function emo(root) {
+  if (!EMO_HINT.test(root.nodeType === 3 ? root.nodeValue : root.textContent)) return;
+  if (root.nodeType === 3) root = root.parentNode || root;
   const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), list = [];
   for (let n = w.nextNode(); n; n = w.nextNode()) {
+    if (!EMO_HINT.test(n.nodeValue)) continue;
     ICO_RE.lastIndex = 0;
     if (n.parentNode && !ICO_SKIP.has(n.parentNode.nodeName) && !(n.parentNode.classList && n.parentNode.classList.contains('noico')) && ICO_RE.test(n.nodeValue)) list.push(n);
   }
@@ -2345,14 +2449,109 @@ function emo(root) {
   }
 }
 new MutationObserver(ms => {
+  // Un seul passage par lot de changements, et seulement sur les morceaux encore dans la page
+  const roots = new Set();
   for (const m of ms) {
-    if (m.type === 'characterData') { if (m.target.parentNode) emo(m.target.parentNode); }
-    else for (const n of m.addedNodes) if (n.nodeType === 1 || n.nodeType === 3) emo(n.nodeType === 3 ? n.parentNode || n : n);
+    if (m.type === 'characterData') { if (m.target.parentNode) roots.add(m.target); }
+    else for (const n of m.addedNodes) if (n.nodeType === 1 || n.nodeType === 3) roots.add(n);
   }
+  for (const r of roots) if (r.isConnected) emo(r);
 }).observe(document.body, { childList: true, subtree: true, characterData: true });
 emo(document.body);
 const CHAP_BG = ['foret', 'champs', 'brume', 'montagne', 'ruines', 'marais', 'labyrinthe', 'terresmortes', 'volcan', 'neant'];
-function sceneOf(c) {
+/* ---------- Époques (données dans eras.js) : on remplace chapitres, bandes, lieux et décors ---------- */
+const ERA_DATA = window.ERA_DATA || [null];
+const ERA0 = { n: 'Le Moyen Âge', e: '🏰', short: 'Moyen Âge', desc: "Le royaume d'Aldric, ses gobelins, ses trolls et ses dragons.",
+  chaps: CHAPS.slice(), foesN: FOES.map(f => f.slice()), ftype: FTYPE.map(f => f.slice()), lieux: LIEUX.slice(), bg: CHAP_BG.slice(), unlock: CHAP_UNLOCK.slice(), art: {}, scene: {},
+  story: [...document.querySelectorAll('#start .bdg figure')].map(f => [f.querySelector('img').getAttribute('src'), f.querySelector('figcaption').textContent]) };
+ERA_DATA[0] = ERA0;
+const ERA_HARD = 6; // chance en moins à chaque époque
+const eraLoss = () => 1 + .3 * (G && G.era || 0); // pertes plus lourdes, pas de compensation
+const ALLBOSS = ERA_DATA.flatMap(d => d.chaps.map(c => c.boss.h));
+let EART = {};
+const ERA = () => ERA_DATA[G && G.era || 0] || ERA0;
+function applyEra() {
+  const d = ERA(), put = (a, b) => a.splice(0, a.length, ...b);
+  put(CHAPS, d.chaps); put(FOES, d.foesN); put(FTYPE, d.ftype); put(LIEUX, d.lieux); put(CHAP_BG, d.bg); put(CHAP_UNLOCK, d.unlock);
+  EART = d.art || {};
+  for (const k in UP) { const o = UP0[k], v = (d.up || {})[k]; UP[k].n = v ? v[1] : o.n; UP[k].e = v ? v[0] : o.e; }
+  for (const k in SLOTS) SLOTS[k].names = (d.items || {})[k] || SLOTS0[k];
+  SUFX.splice(0, SUFX.length, ...(d.sufx || SUFX0));
+  d.chaps.forEach(c => POR.add(c.boss.h));
+  document.body.dataset.era = G && G.era || 0;
+  // la chronique de l'écran titre raconte l'époque
+  const figs = document.querySelectorAll('#start .bdg figure');
+  figs.forEach((f, i) => { const st = d.story[i]; if (!st) return; f.querySelector('img').src = st[0]; const c = f.querySelector('figcaption'); c.textContent = st[1]; c.dataset.t = st[1]; });
+  const bt = document.querySelector('#start .bdt'); if (bt) bt.textContent = G && G.era ? `Chronique · ${d.short}` : 'Chronique de la Horde';
+}
+const eraOpen = () => !!(G.eraUnl || G.album.nyxthar_empereur || Object.keys(G.eras || {}).length > 1);
+function eraUnlockFx() {
+  if (G.eraUnl) return; G.eraUnl = 1; G.f.eraNew = 1; save();
+  const v = document.createElement('div'); v.className = 'tvort'; v.innerHTML = '<i></i><i></i><i></i>';
+  bigReveal({ big: 1, img: 'img/a_portail.png', rc: '#4ad8ff', r: 4, kicker: '⏳ NOUVEAU POUVOIR DÉBLOQUÉ', title: 'Le voyage dans le temps !',
+    sub: `Le temps s'est déchiré. Ta lignée peut maintenant voyager vers <b>${ERA_DATA[1].e} ${esc(ERA_DATA[1].n)}</b> : la Horde y est revenue… en pirates maudits.<br><br>👉 Royaume › 👑 Prestige › ⏳ Les époques<br><small>C'est un autre monde : tu y commences au règne I, sans or ni couronnes. Ton royaume actuel t'attend, tu peux revenir quand tu veux. Tes familiers et tes succès te suivent.</small>`,
+    fx: v, dur: 9000, done: () => later(() => toast('⏳ VOYAGE DANS LE TEMPS DÉBLOQUÉ<small>Royaume › Prestige › Les époques</small>', 'achv'), 300) });
+}
+function eraStory(k, done) {
+  const d = ERA_DATA[k], a = document.createElement('div'); a.className = 'ask estory';
+  a.innerHTML = `<div class="askb"><div class="bd"><div class="bdt">${esc(d.e + ' ' + d.n)}</div><div class="bdg">${d.story.map(([im, t]) => `<figure><img src="${im}" alt="" draggable="false"><figcaption>${esc(t)}</figcaption></figure>`).join('')}</div></div>
+    <div class="acts"><button class="yes">${k ? '⚓ Prendre la mer' : '⚔️ Aux armes'}</button></div></div>`;
+  phone.appendChild(a);
+  a.querySelectorAll('figure').forEach((f, i) => later(() => f.classList.add('in'), 200 + i * 900));
+  a.querySelector('.yes').onclick = () => { a.remove(); if (done) done(); };
+}
+function erasHtml() {
+  if (!eraOpen()) return `<div class="ksec">⏳ Les époques</div><div class="khint" style="margin-bottom:12px">🔒 Un jour, le temps se déchirera… Vaincs Nyx'thar, l'Empereur du Néant (chapitre X, au 4e règne), pour voyager dans une autre époque.</div>`;
+  const nw = G.f.eraNew; if (nw) later(() => { G.f.eraNew = 0; save(); }, 6000);
+  return `<div class="ksec${nw ? ' enew' : ''}">⏳ Les époques${nw ? ' <span class="ntag">NOUVEAU</span>' : ''}</div>
+    <div class="khint">Chaque époque est un monde à part, avec son propre royaume : règnes, or, couronnes, bonus royaux, bâtiments, objets et trophées. Un nouveau monde commence au règne I, sans aucun bonus. Ton royaume actuel est gardé tel quel : tu peux faire l'aller-retour quand tu veux. Tes familiers, tes succès et ton apparence te suivent partout. Chaque époque est plus dure : −${ERA_HARD} % de chance, la menace monte 20 % plus vite et les défaites coûtent 30 % d'or en plus, à chaque époque.</div>
+    <div class="eras">${ERA_DATA.map((d, k) => {
+      const here = k === (G.era || 0), w = G.worlds && G.worlds[k];
+      return `<div class="${here ? 'on' : ''}"><i class="ei" style="background-image:url(bg/${d.bg[0]}.png)"></i><div><b>${d.e} ${esc(d.n)}</b>${esc(d.desc)}<br><span class="eh">${k ? `difficulté +${k} · −${ERA_HARD * k} % de chance` : 'difficulté normale'}</span>${here ? ` · règne ${roman(G.prestige + 1)}` : w ? ` · ton royaume : règne ${roman((w.prestige || 0) + 1)}, chapitre ${roman((w.chap || 0) + 1)}` : ' · nouveau monde'}</div>
+        ${here ? '<small>📍 ici</small>' : `<button class="mini" data-a="era:${k}">⏳ Voyager</button>`}</div>`;
+    }).join('')}</div>`;
+}
+// Photo du monde actuel (tout sauf ce qui est partagé)
+function worldSnap() { const o = {}; for (const k in G) if (!WSHARED.includes(k)) o[k] = G[k]; return JSON.parse(JSON.stringify(o)); }
+function doTravel(k) {
+  if (k === (G.era || 0) || !ERA_DATA[k]) return;
+  const d = ERA_DATA[k], w = G.worlds && G.worlds[k], here = ERA();
+  ask(`<b>Voyager vers ${esc(d.n)} ?</b>${esc(d.desc)}<br><br>${w ? `Tu retrouves ton royaume de cette époque là où tu l'as laissé : règne ${roman((w.prestige || 0) + 1)}, chapitre ${roman((w.chap || 0) + 1)}, ${fmt(w.gold || 0)} 🪙.` : `<b>Un tout nouveau monde</b> : tu commences au règne I, chapitre I, sans couronnes et sans bonus royaux.`}<br><br>Ton royaume ${esc(here.short || 'du Moyen Âge')} reste tel quel : tu pourras y revenir quand tu veux. 🐾 Tes familiers, tes succès et ton apparence te suivent.<br><br><span style="color:#ff9a7a;font-weight:800">${k ? `Plus dur : −${ERA_HARD * k} % de chance, la menace monte ${20 * k} % plus vite, les défaites coûtent ${Math.round(30 * k)} % d'or en plus.` : 'Retour à la difficulté normale.'}</span>`, '⏳ Voyager', () => {
+    G.worlds = G.worlds || {};
+    G.worlds[G.era || 0] = worldSnap();
+    const sh = {}; for (const x of WSHARED) if (G[x] !== undefined) sh[x] = G[x];
+    delete sh.worlds[k];
+    const nG = Object.assign(fresh(), w ? JSON.parse(JSON.stringify(w)) : {}, sh);
+    if (w) for (const x of WSUB) if (!WSHARED.includes(x)) nG[x] = Object.assign(fresh()[x], w[x]);
+    G = nG; G.era = k; G.eras = Object.assign({}, G.eras, { [k]: 1 });
+    applyEra(); if (k) G.f['era' + k] = 1;
+    if (!w) { G.gold = startGold(); G.mine.at = Date.now(); G.queue = []; }
+    feed.innerHTML = ''; cur = null; busy = false; shownGold = G.gold; ktab = 'bat';
+    setView('feed'); save();
+    const go = () => { advance(); bigReveal({ big: 1, img: `bg/${ERA().bg[0]}.png`, rc: k ? '#4ad8ff' : '#ffcf4a', kicker: 'TU AS VOYAGÉ DANS LE TEMPS',
+      title: `${ERA().e} ${ERA().n}`, sub: `${w ? `De retour au règne ${roman(G.prestige + 1)}` : 'Règne I · un nouveau monde, tout est à construire'}<br>${k ? `La Horde est revenue… en ${k === 1 ? 'pirates maudits' : 'monstres d\'un autre temps'} !` : 'Le bon vieux royaume d\'Aldric.'}`, dur: 5000 }); };
+    !w && k ? eraStory(k, go) : go();
+  });
+}
+function sceneOf(c) { const s = sceneOf0(c); return (ERA().scene || {})[s] || s; }
+// Préchargement : pendant un temps mort, on télécharge ET décode les décors que la prochaine carte peut demander
+// (chapitre en cours, boss, légende, pari, mission, choix, bonus). Ainsi la carte arrive sans à-coup quand sa grande image s'affiche.
+let preImg = new Map(), preKey = '';
+function preloadScenes() {
+  const k = (G.era || 0) + ':' + G.chap; if (k === preKey) return; preKey = k;
+  const sc = ERA().scene || {}, urls = [CHAP_BG[G.chap] || 'foret', 'orage', 'feu', 'nuit', 'chemin', 'cloitre', 'cave'].map(n => `bg/${sc[n] || n}.png`);
+  const idle = window.requestIdleCallback || (f => setTimeout(f, 300));
+  idle(() => {
+    const keep = new Map(); // on ne garde en mémoire que les décors utiles maintenant
+    for (const u of urls) {
+      let im = preImg.get(u);
+      if (!im) { im = new Image(); im.decoding = 'async'; im.src = u; if (im.decode) im.decode().catch(() => {}); }
+      keep.set(u, im);
+    }
+    preImg = keep;
+  }, { timeout: 2500 });
+}
+function sceneOf0(c) {
   if (c.scene) return c.scene;
   if (c.kind === 'boss') return 'orage';
   if (c.kind === 'legend') return 'feu';
@@ -2396,7 +2595,7 @@ function buildCard(c) {
   const fightish = s && (s.fight || c.kind === 'boss' || c.kind === 'legend');
   el.innerHTML = `
     <div class="scene" style="background-image:url(bg/${sceneOf(c)}.png)"></div><div class="tint"></div>
-    <div class="art"><span class="${ART[c.art] ? 'pi' : ''}">${artImg(c.art)}</span></div><div class="shade"></div>
+    <div class="art">${(h => `<span class="${h.startsWith('<img') ? 'pi' : ''}">${h}</span>`)(artImg(c.art))}</div><div class="shade"></div>
     <div class="info">
       <div class="tag ${c.tag || ''}">${kindLabel(c)}</div>
       <div class="who"><span class="med">${porImg(c.who)}</span><b>${esc(c.who.n)}</b></div>
@@ -2416,14 +2615,13 @@ function buildCard(c) {
   fitArt(el);
   return c;
 }
-// L'illustration occupe l'espace libre entre la barre du haut et le panneau de texte
+// L'illustration occupe l'espace libre entre la barre du haut (--at, posé sur #phone) et le panneau de texte (--ih).
+// La hauteur du panneau arrive par un ResizeObserver : aucune mesure forcée pendant l'arrivée de la carte (c'était la 1re cause de lag).
+const infoRO = new ResizeObserver(es => { for (const e of es) { const c = e.target.parentNode, b = e.borderBoxSize && e.borderBoxSize[0]; if (c) c.style.setProperty('--ih', (b ? b.blockSize : e.target.offsetHeight) + 'px'); } });
 function fitArt(el) {
   const info = el.querySelector('.info');
-  if (!info) return;
-  el.style.setProperty('--at', Math.max(60, $('top').offsetHeight - 24) + 'px');
-  el.style.setProperty('--ab', (el.clientHeight - info.offsetTop + 6) + 'px');
+  if (info && !el.dataset.ro) { el.dataset.ro = 1; infoRO.observe(info); }
 }
-window.addEventListener('resize', () => { if (cur && cur.el) fitArt(cur.el); });
 
 function tickWorld() {
   // Météo et saisons
@@ -2461,7 +2659,7 @@ function advance() {
   if (G.up.marche) G.gold += 2 * G.up.marche;
   if (G.up.banque) G.gold += Math.min(G.gold * .004 * G.up.banque, B() * G.up.banque);
   // La menace monte à chaque carte, de plus en plus vite à mesure que la jauge se remplit
-  G.menace = clamp(G.menace + (.4 + .8 * G.menace / 100) * (1 - .1 * G.up.tour), 0, 100);
+  G.menace = clamp(G.menace + (.4 + .8 * G.menace / 100) * (1 - .1 * G.up.tour) * (1 + .2 * (G.era || 0)), 0, 100);
   mineTick();
   armyTick();
   tickWorld();
@@ -2474,14 +2672,14 @@ function advance() {
   if (next.golden) { sfx.shimmer(); buzz([30, 30, 30, 30, 30]); }
   G.menace = clamp(G.menace, 0, 100); G.gold = Math.max(0, Math.round(G.gold));
   const old = cur;
-  void next.el.offsetHeight;          // place la carte en bas avant de l'animer
-  next.el.classList.remove('below');
-  if (old) { old.el.classList.add('gone'); setTimeout(() => old.el.remove(), 420); }
+  // On attend l'image suivante pour lancer le glissement : la mise en page se fait une seule fois, avec le reste de l'image
+  requestAnimationFrame(() => { void next.el.offsetHeight; next.el.classList.remove('below'); });
+  if (old) { old.el.classList.add('gone'); setTimeout(() => { const i = old.el.querySelector('.info'); if (i) infoRO.unobserve(i); old.el.remove(); }, 420); }
   cur = next;
   busy = true;
   setTimeout(() => { busy = false; }, SP(380));
   updateHud(); save();
-  fitArt(next.el); // la barre du haut a pu changer de hauteur
+  preloadScenes();
 }
 
 /* =====================================================================
@@ -2491,11 +2689,11 @@ let shownGold = 0, goldTimer = null;
 function updateHud() {
   checkAch(); chalCheck();
   const ch = CHAPS[G.chap];
-  const cyc = (G.prestige ? `👑${roman(G.prestige + 1)} · ` : '') + (G.cycle > 1 ? `Cycle ${roman(G.cycle)} · ` : '');
+  const cyc = (G.era ? ERA().e + ' ' : '') + (G.prestige ? `👑${roman(G.prestige + 1)} · ` : '') + (G.cycle > 1 ? `Cycle ${roman(G.cycle)} · ` : '');
   $('chap').innerHTML = G.bossDue
     ? `<span class="bossline">${cyc}💀 BOSS : ${esc(ch.boss.name)}</span>`
     : `<span class="cn">${cyc}⚔️ Ch. ${roman(G.chap + 1)} · ${esc(ch.n)}</span><span class="pips">${ch.need > 8 ? `● ${Math.min(G.wins, ch.need)}/${ch.need}` : '●'.repeat(Math.min(G.wins, ch.need)) + '○'.repeat(Math.max(0, ch.need - G.wins))}</span>`;
-  $('menace').querySelector('i').style.width = G.menace + '%';
+  $('menace').querySelector('i').style.setProperty('--m', G.menace / 100);
   $('menace').classList.toggle('hot', G.menace > 75);
   $('menace').querySelector('b').textContent = Math.floor(G.menace) + '%';
   $('tabM').classList.toggle('lockd', !mineOn()); autoIcon();
@@ -2527,12 +2725,14 @@ function updateHud() {
 let goldPopTo = null;
 // Le compteur d'or réagit : il grossit, et un « +X » ou « −X » s'en échappe
 function goldPop(d) {
+  requestAnimationFrame(() => { // mesure groupée avec l'image suivante, plutôt qu'une mise en page forcée en plein calcul
   const el = $('gold'); if (!el) return;
   const sp = el.parentElement; sp.classList.remove('gup', 'gdown'); void sp.offsetWidth; sp.classList.add(d > 0 ? 'gup' : 'gdown');
   const r = el.getBoundingClientRect(), p = phone.getBoundingClientRect();
   const f = document.createElement('div'); f.className = 'gfly ' + (d > 0 ? 'up' : 'dn'); f.textContent = (d > 0 ? '+' : '−') + fmt(Math.abs(d));
   f.style.left = (r.left - p.left + r.width / 2) + 'px'; f.style.top = (r.bottom - p.top + 4) + 'px';
   phone.appendChild(f); setTimeout(() => f.remove(), 1300);
+  });
 }
 function tweenGold() {
   clearInterval(goldTimer);
@@ -2542,10 +2742,10 @@ function tweenGold() {
   goldPopTo = to;
   if (from === to) return;
   goldTimer = setInterval(() => {
-    i++; shownGold = Math.round(from + (to - from) * (i / 14));
-    const el = $('gold'); if (el) el.textContent = fmt(shownGold);
-    if (i >= 14) { shownGold = to; clearInterval(goldTimer); }
-  }, 40);
+    i++; shownGold = Math.round(from + (to - from) * (i / 8));
+    const el = $('gold'); if (el && el.firstChild && el.firstChild.nodeType === 3) el.firstChild.nodeValue = fmt(shownGold); else if (el) el.textContent = fmt(shownGold);
+    if (i >= 8) { shownGold = to; clearInterval(goldTimer); }
+  }, 65);
 }
 
 /* =====================================================================
@@ -2618,7 +2818,7 @@ function runNeedle(host, cfg, done) {
   let w = cfg.w, P = cfg.P, need = cfg.hits || 1, got = 0, fr = 0, retry = 0, gold2 = false;
   const perfW = cfg.perfW || 4, tools = cfg.tools && !autoOn;
   const box = document.createElement('div'); box.className = 'roll timing' + (cfg.cls ? ' ' + cfg.cls : '');
-  box.innerHTML = `<div class="rlabel">${cfg.label}</div>${need > 1 ? '<div class="nhits"></div>' : ''}<div class="track"><div class="zone"></div><div class="perf"></div><div class="needle${G.skin.needle ? ' sk-' + G.skin.needle : ''}" style="transition:none;left:0"></div></div><div class="pwr"></div><div class="rres"><span class="thint">👆 TAPE !</span></div>`;
+  box.innerHTML = `<div class="rlabel">${cfg.label}</div>${need > 1 ? '<div class="nhits"></div>' : ''}<div class="track"><div class="zone"></div><div class="perf"></div><div class="needle${G.skin.needle ? ' sk-' + G.skin.needle : ''}" style="transition:none;--p:0"></div></div><div class="pwr"></div><div class="rres"><span class="thint">👆 TAPE !</span></div>`;
   host.appendChild(box);
   const zn = box.querySelector('.zone'), pf = box.querySelector('.perf'), nd = box.querySelector('.needle'), hEl = box.querySelector('.nhits'), pwr = box.querySelector('.pwr');
   let z0 = 0, zdir = Math.random() < .5 ? 1 : -1;
@@ -2639,7 +2839,7 @@ function runNeedle(host, cfg, done) {
     if (petReady()) { const [ic, n, , k] = PETPW[G.pet]; btn(ic, n, () => {
       G.petCd = G.n + 20;
       if (k === 'zone') widen(1.5); else if (k === 'slow') { P *= 2.2; box.classList.add('slowed'); } else if (k === 'retry') retry++;
-      else if (k === 'gold') { gold2 = true; spawn('gain', '🦊 Or ×2 !'); } else if (k === 'auto') { pos = z0 + w / 2; nd.style.left = pos + '%'; later(() => stop(null), 60); }
+      else if (k === 'gold') { gold2 = true; spawn('gain', '🦊 Or ×2 !'); } else if (k === 'auto') { pos = z0 + w / 2; nd.style.setProperty('--p', pos); later(() => stop(null), 60); }
     }); }
     if (G.pw.seconde > 0) { const t = document.createElement('span'); t.className = 'pws'; t.textContent = `🔁×${G.pw.seconde}`; pwr.appendChild(t); }
   }
@@ -2654,7 +2854,7 @@ function runNeedle(host, cfg, done) {
       if (pos >= 100) { pos = 200 - pos; dir = -1; } else if (pos <= 0) { pos = -pos; dir = 1; }
       if (cfg.drift) { z0 += zdir * dt / (P * 2.6) * 100; if (z0 <= 0) { z0 = 0; zdir = 1; } else if (z0 >= 100 - w) { z0 = 100 - w; zdir = -1; } paint(); }
       if (cfg.ghost) nd.style.opacity = Math.sin(now / 150) > .15 ? 1 : 0;
-      nd.style.left = pos + '%';
+      nd.style.setProperty('--p', pos);
     }
     raf = requestAnimationFrame(step);
   };
@@ -3167,9 +3367,10 @@ function pixels(host, n) {
 function bigReveal(o) {
   if (revOn) { revQ.push(o); return; }
   revOn = true;
-  const d = document.createElement('div'); d.className = 'bigrev'; d.style.setProperty('--rc', o.rc || '#ffcf4a');
+  const d = document.createElement('div'); d.className = 'bigrev' + (o.fx ? ' tv' : ''); d.style.setProperty('--rc', o.rc || '#ffcf4a');
   d.innerHTML = `<div class="rays"></div><div class="rsp">${o.egg ? `<img class="egg" src="img/a_oeuf.png" alt="" draggable="false">` : ''}</div>
     <div class="rk1">${o.kicker || ''}</div><div class="rt">${o.title}</div><div class="rs">${o.sub || ''}</div><div class="rtap">touche pour continuer</div>`;
+  if (o.fx) d.prepend(o.fx);
   pixels(d, 26); phone.appendChild(d);
   const sp = d.querySelector('.rsp');
   const show = () => {
@@ -3249,7 +3450,7 @@ function roll(c, chance, disp, done) {
   for (let i = 0; i < 10; i++) {
     t += SP(55 + i * 15);
     const p = i >= 8 ? clamp(chance + rnd(-12, 12), 1, 99) : Math.random() * 100;
-    later(() => { nd.style.left = p + '%'; sfx.tick(i); }, t);
+    later(() => { nd.style.setProperty('--p', p); sfx.tick(i); }, t);
   }
   if (tense) {
     later(() => box.classList.add('tense'), t);
@@ -3257,11 +3458,11 @@ function roll(c, chance, disp, done) {
     for (let k = 0; k < n; k++) {
       t += SP(320 + k * 110);
       const p = clamp(chance + (k % 2 ? 1 : -1) * rnd(1.5, 7 - k), 1, 99);
-      later(() => { nd.style.left = p + '%'; heartBeat(); buzz(15); }, t);
+      later(() => { nd.style.setProperty('--p', p); heartBeat(); buzz(15); }, t);
     }
     t += SP(430);
   } else t += SP(205);
-  later(() => { nd.style.left = disp + '%'; sfx.tick(10); }, t);
+  later(() => { nd.style.setProperty('--p', disp); sfx.tick(10); }, t);
   later(() => done(box), t + SP(tense ? 360 : 230));
 }
 
@@ -3319,7 +3520,7 @@ function achBanner(e, n, d, g) {
   achOn = true;
   const b = document.createElement('div'); b.className = 'achban';
   b.innerHTML = `<div class="ai">${(v => v ? pic(v.includes('/') ? v : `img/i_${v}.png`) : e)(typeof ICO !== 'undefined' && ICO[e.replace(/️/g, '')])}</div><div><small>🏆 SUCCÈS DÉBLOQUÉ</small><b>${esc(n)}</b><span>${esc(d)} · +${fmt(g)} 🪙</span></div>`;
-  phone.appendChild(b); void b.offsetWidth; b.classList.add('on'); sfx.ach(); buzz([40, 30, 80]);
+  phone.appendChild(b); requestAnimationFrame(() => { void b.offsetWidth; b.classList.add('on'); }); sfx.ach(); buzz([40, 30, 80]);
   setTimeout(() => { b.classList.remove('on'); setTimeout(() => { b.remove(); achOn = false; if (achQ.length) achBanner(...achQ.shift()); }, 500); }, 3000);
 }
 
@@ -3671,33 +3872,37 @@ function sucTab() {
 function petTab() {
   const cards = Object.entries(PETS).map(([k, p]) => G.pets[k]
     ? `<div class="${G.pet === k ? 'on' : ''}${G.petEvo[k] ? ' evo' : ''}" style="--rc:${RAR[p.r].c}" data-a="pet:${k}">${pic(`img/a_${p.img}.png`)}<b>${G.petEvo[k] ? '★ ' : ''}${p.n}</b><i class="pr">${RAR[p.r].n} · niv ${petLvl(k)}</i>${petDesc(k)}<span class="pxp"><i style="width:${petLvl(k) >= 5 ? 100 : ((G.petXp[k] || 0) % 100)}%"></i></span>${G.pet === k ? '✅ t\'accompagne' : 'Toucher pour l\'emmener'}</div>`
-    : `<div class="no" style="--rc:${RAR[p.r].c}"><span style="font-size:40px;display:block">❔</span><b>???</b><i class="pr">${RAR[p.r].n}</i>${k === 'loup' ? 'Adopte le louveteau de Rosa' : p.lim ? '❄️ Édition limitée : seulement pendant les Fêtes du Givre (décembre)' : `Sort d'un œuf ${RAR[p.r].n.toLowerCase()}`}</div>`).join('');
+    : `<div class="no" style="--rc:${RAR[p.r].c}"><span style="font-size:40px;display:block">❔</span><b>???</b><i class="pr">${RAR[p.r].n}</i>${k === 'loup' ? 'Adopte le louveteau de Rosa' : p.lim ? '❄️ Édition limitée : seulement pendant les Fêtes du Givre (décembre)' : p.w ? `🏴‍☠️ Sort d'un œuf ${RAR[p.r].n.toLowerCase()}, seulement à l'Âge des Pirates` : `Sort d'un œuf ${RAR[p.r].n.toLowerCase()}${G.era ? ' (Moyen Âge, ou quand tu as tous ceux des mers de cette rareté)' : ''}`}</div>`).join('');
   const eggs = G.eggs.length ? G.eggs.map(e => `<span class="egg" style="--rc:${RAR[e.r || 0].c}">🥚 ${e.r == null ? 'œuf' : 'œuf ' + rarSpan(e.r)} · ${Math.ceil(e.left)} carte${Math.ceil(e.left) > 1 ? 's' : ''}</span>`).join('') : '<span>Aucun œuf pour l\'instant</span>';
   const P = G.pet && PETS[G.pet], pp = P && PETPW[G.pet], fd = P ? (G.petFood[G.pet] || 0) : 0, fc = feedCost();
   const feed = P ? `<div class="pfeed${G.petEvo[G.pet] ? ' evo' : ''}">${pic(`img/a_${P.img}.png`)}<div><b>${G.petEvo[G.pet] ? '★ ' + P.n + ' évolué' : P.n}</b>
       ${G.petEvo[G.pet] ? `<small>Bonus ×1,3. Pouvoir en combat : ${pp[0]} <b>${pp[1]}</b> (${pp[2]}), un bouton sous l'aiguille, une fois toutes les 20 cartes${G.n < (G.petCd || 0) ? ` · prêt dans ${G.petCd - G.n} cartes` : ' · ✅ prêt'}.</small>`
         : `<small>Nourris-le ${FEED} fois pour qu'il évolue : bonus ×1,3 et un pouvoir en combat, ${pp[0]} ${pp[1]} (${pp[2]}).</small><span class="pxp"><i style="width:${fd / FEED * 100}%"></i></span>
         <button class="btn pres" data-a="feed" ${G.gold < fc ? 'disabled' : ''}>🍖 Nourrir (${fd}/${FEED}) · ${fmt(fc)} 🪙</button>`}</div></div>` : '';
-  return `${feed}<div class="ksec">🐾 Familiers</div><div class="khint">Un seul familier t'accompagne à la fois. Ils restent d'un règne à l'autre. Tous les 100 cartes passées ensemble, il gagne un niveau (max 5) et ses bonus grandissent de 25 %.</div>
+  return `${feed}<div class="ksec">🐾 Familiers</div><div class="khint">Un seul familier t'accompagne à la fois. Ils restent d'un règne à l'autre et te suivent dans toutes les époques ; ceux des mers (🏴‍☠️) n'éclosent qu'à l'Âge des Pirates. Tous les 100 cartes passées ensemble, il gagne un niveau (max 5) et ses bonus grandissent de 25 %.</div>
     <div class="pets">${cards}</div>
     <div class="ksec">🥚 Œufs</div><div class="ores">${eggs}</div>
     <div class="khint">Plus l'œuf est rare, plus le familier qui en sort est puissant. Les œufs se trouvent dans les expéditions de la mine (plus elles sont longues et profondes, plus les œufs sont rares), chez les boss, sur Vorthax (souvent légendaire), chez les créatures de la mine et dans l'œuf de wyverne d'Ysolde.</div>`;
 }
+const RT = () => G.era ? ['🌴 la jungle', '🪸 les récifs'] : ['🌲 la forêt', '🌿 le marais'];
 const MAPXY = [[42, 93], [28, 77], [45, 61], [58, 45], [38, 32], [72, 53], [62, 37], [78, 27], [80, 11], [37, 14]];
+// Âge des Pirates : une île par chapitre (img/map_pi.jpg), le nom s'affiche sous l'île
+const MAPXY_PI = [[45, 88.5], [20, 82], [50, 73], [79, 64], [24, 53], [62, 45], [82, 32], [44, 29], [19, 18], [62, 9.5]];
+const mapXY = i => G.era ? [MAPXY_PI[i][0], MAPXY_PI[i][1] + (100 + i * 6.5) / 1152 * 50 + 2.2] : MAPXY[i];
 function mapTab() {
-  const pts = MAPXY.map(([x, y]) => `${x},${y}`).join(' ');
+  const pts = G.era ? '' : MAPXY.map(([x, y]) => `${x},${y}`).join(' ');
   const nodes = CHAPS.map((ch, i) => {
-    const rl = CHAP_UNLOCK[i] > G.prestige, st = i < G.chap ? 'done' : i === G.chap ? 'cur' : 'lock', r = G.route[i];
-    return `<div class="nd ${st}${rl ? ' rl' : ''}" ${rl ? `data-a="locked:chap${i}"` : ''} style="left:${MAPXY[i][0]}%;top:${MAPXY[i][1]}%"><span>${st === 'done' ? '✅' : st === 'cur' ? '📍' : '🔒'}</span><b>${roman(i + 1)}. ${esc(ch.n)}</b>${rl ? `<i>👑 règne ${roman(CHAP_UNLOCK[i] + 1)}</i>` : ''}${r ? `<i>${r === 'foret' ? '🌲 forêt' : '🌿 marais'}</i>` : ''}</div>`;
+    const rl = CHAP_UNLOCK[i] > eraRn(), st = i < G.chap ? 'done' : i === G.chap ? 'cur' : 'lock', r = G.route[i];
+    return `<div class="nd ${st}${rl ? ' rl' : ''}" ${rl ? `data-a="locked:chap${i}"` : ''} style="left:${mapXY(i)[0]}%;top:${mapXY(i)[1]}%"><span>${st === 'done' ? '✅' : st === 'cur' ? '📍' : '🔒'}</span><b>${roman(i + 1)}. ${esc(ch.n)}</b>${rl ? `<i>👑 règne ${roman(reignAt(i))}</i>` : ''}${r ? `<i>${r === 'foret' ? RT()[0] : RT()[1]}</i>` : ''}</div>`;
   }).join('');
-  const route = G.path ? `<div class="khint">Route du chapitre : ${G.path === 'foret' ? "🌲 la forêt, +25 % d'or" : "🌿 le marais, +50 % d'objets"}.</div>`
-    : `<div class="khint">Choisis ta route pour ce chapitre :</div><div class="routes"><button class="mini" data-a="route:foret">🌲 Forêt<br><small>+25 % d'or</small></button><button class="mini" data-a="route:marais">🌿 Marais<br><small>+50 % d'objets</small></button></div>`;
+  const route = G.path ? `<div class="khint">Route du chapitre : ${G.path === 'foret' ? `${RT()[0]}, +25 % d'or` : `${RT()[1]}, +50 % d'objets`}.</div>`
+    : `<div class="khint">Choisis ta route pour ce chapitre :</div><div class="routes"><button class="mini" data-a="route:foret">${RT()[0]}<br><small>+25 % d'or</small></button><button class="mini" data-a="route:marais">${RT()[1]}<br><small>+50 % d'objets</small></button></div>`;
   const C = G.chal && CHAL[G.chal.k];
   const chal = C ? `<div class="chal on"><b>${C.e} ${esc(C.n)}</b>${esc(C.d)}<br><span>${chalState()} · récompense +${C.cr} 👑</span></div>`
     : `<div class="khint">Choisis un défi pour ce règne. Réussis-le pour gagner des couronnes.</div>` + chalOffer().map(k => `<div class="chal" data-a="chal:${k}"><b>${CHAL[k].e} ${esc(CHAL[k].n)}</b>${esc(CHAL[k].d)}<br><span>+${CHAL[k].cr} 👑 · toucher pour choisir</span></div>`).join('');
   const log = G.log.length ? G.log.map(l => `<div class="jl"><span class="jn">#${l.n}</span><span class="jt"><b>${esc(l.k)}</b> · ${esc(l.t || '')} ${l.r}${l.it ? ` · <span style="color:${RAR[l.it.r || 0].c}">🎁 ${esc(l.it.n)}</span>` : ''}</span><span class="jg ${l.g > 0 ? 'p' : l.g < 0 ? 'm' : ''}">${l.g ? (l.g > 0 ? '+' : '−') + fmt(Math.abs(l.g)) + ' 🪙' : '·'}</span></div>`).join('')
     : '<div class="khint">Aucune carte jouée pour l\'instant.</div>';
-  return `<div class="ksec">🗺️ Carte du royaume${G.cycle > 1 ? ` · cycle ${roman(G.cycle)}` : ''}</div>
+  return `<div class="ksec">🗺️ ${G.era ? 'Carte au trésor des îles' : 'Carte du royaume'}${G.cycle > 1 ? ` · cycle ${roman(G.cycle)}` : ''}</div>
     <div class="map"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="${pts}" /></svg>${nodes}</div>
     ${route}
     <div class="ksec">🎯 Défi du règne</div>${chal}
@@ -3746,8 +3951,9 @@ function preTab() {
       <div style="${G.cycle > 1 ? 'color:#ff8a7a' : ''}"><b>×${wearK() < 1 ? wearK().toFixed(2) : '1'}</b>usure du règne${G.cycle > 1 ? ' : tes gains fondent !' : ''}</div>
       <div><b>${G.prestige ? '⛏️ ouverte' : '🔒'}</b>la Mine${G.prestige ? '' : ' (après ton 1er règne)'}</div>
     </div>
-    <div class="khint" style="margin-bottom:10px">Ce règne s'arrête au chapitre ${roman(lastChap() + 1)} (${esc(CHAPS[lastChap()].boss.name)}). Après lui, la Horde revient sans fin : chaque nouveau cycle divise tes gains par 2 et rend les combats plus durs. Abdique pour repartir avec une lignée plus forte${lastChap() < CHAPS.length - 1 ? ` et ouvrir de nouveaux chapitres (chapitre ${roman(lastChap() + 2)} au règne ${roman(CHAP_UNLOCK[lastChap() + 1] + 1)})` : ''}.</div>
+    <div class="khint" style="margin-bottom:10px">Ce règne s'arrête au chapitre ${roman(lastChap() + 1)} (${esc(CHAPS[lastChap()].boss.name)}). Après lui, la Horde revient sans fin : chaque nouveau cycle divise tes gains par 2 et rend les combats plus durs. Abdique pour repartir avec une lignée plus forte${lastChap() < CHAPS.length - 1 ? ` et ouvrir de nouveaux chapitres (chapitre ${roman(lastChap() + 2)} au règne ${roman(reignAt(lastChap() + 1))})` : ''}.</div>
     <button class="btn pres" data-a="pres" ${can ? '' : 'disabled'}>${can ? `🔁 Abdiquer : +${crownsGain()} 👑` : `🔒 Vaincs ${esc(CHAPS[lastChap()].boss.name)} pour débloquer`}</button>
+    ${erasHtml()}
     <div class="ksec">⭐ Talents · ${talPts() - talUsed()} point${talPts() - talUsed() > 1 ? 's' : ''} libre${talPts() - talUsed() > 1 ? 's' : ''}</div>
     <div class="khint">1 point au premier règne, +2 à chaque abdication. Les talents restent d'un règne à l'autre. Une seule voie peut dépasser le rang 2.</div>
     <div class="tal">${Object.entries(TAL).map(([k, t]) => `<div class="tp"><b>${t.e} ${t.n}</b>${t.t.map((d, i) => {
@@ -3830,7 +4036,7 @@ function renderKingdom() {
   const body = { bat: batTab, map: mapTab, eq: eqTab, pet: petTab, tow: towTab, suc: sucTab, rec: recTab, pre: preTab }[ktab]();
   $('kingdom').innerHTML = village() + `
     <div class="kname">Royaume d'Aldric</div>
-    <div class="kera">${G.prestige ? `Règne ${roman(G.prestige + 1)} · ` : ''}${G.cycle > 1 ? `Cycle ${roman(G.cycle)} · ` : ''}Chapitre ${roman(G.chap + 1)} : ${esc(ch.n)} · butins ×${mult().toFixed(1)}</div>
+    <div class="kera">${G.era ? `${ERA().e} ${esc(ERA().short)} · ` : ''}${G.prestige ? `Règne ${roman(G.prestige + 1)} · ` : ''}${G.cycle > 1 ? `Cycle ${roman(G.cycle)} · ` : ''}Chapitre ${roman(G.chap + 1)} : ${esc(ch.n)} · butins ×${mult().toFixed(1)}</div>
     <div class="ktabs">${tabs.map(([k, n]) => k === 'tow' && !LOCKS.tour() ? `<span data-a="locked:tour" class="lk">🔒 ${n}</span>` : `<span data-a="tab:${k}" class="${ktab === k ? 'on' : ''}">${n}</span>`).join('')}</div>
     ${body}
     <div class="khint">Touche R ou l'onglet « Aventure » pour retourner au combat.</div>`;
@@ -3985,6 +4191,7 @@ $('kingdom').addEventListener('click', e => {
   else if (a === 'shop') shop(+v);
   else if (a === 'perm') buyPerm(v);
   else if (a === 'pres') doPrestige();
+  else if (a === 'era') doTravel(+v);
   else if (a === 'chal') { setChal(v); refresh(); }
   else if (a === 'route') { setPath(v); refresh(); }
   else if (a === 'mup') mineUp(v);
@@ -4348,6 +4555,7 @@ function doPrestige() {
     tal: G.tal, best: G.best, bestR: G.bestR, daily: G.daily, pets: G.pets, pet: G.pet, eggs: G.eggs, towerBest: G.towerBest,
     petXp: G.petXp, evDone: G.evDone, evNote: G.evNote, dq: G.dq, dqN: G.dqN, seen: G.seen, gens: G.gens, gen: G.gen, ban: G.ban,
     petEvo: G.petEvo, petFood: G.petFood, rep: G.rep, skin: G.skin, dd: G.dd, expBest: G.expBest,
+    era: G.era, eras: G.eras, worlds: G.worlds, eraUnl: G.eraUnl, login: G.login,
     reigns: [...G.reigns, { n: G.prestige + 1, lvl: G.lvl, gold: Math.round(rs.gold), boss: rs.boss, items: rs.items, best: rs.best }].slice(-5) };
   G = Object.assign(fresh(), keep);
   G.gold = startGold(); G.lvl = 1 + 3 * G.perm.elan; G.mine.at = Date.now();
@@ -4370,7 +4578,7 @@ function setView(v) {
   else if (cur && cur.base) { applyBet(cur); fitArt(cur.el); }
 }
 // Le panneau commence sous la barre du haut, quelle que soit sa hauteur (elle grandit avec les badges)
-new ResizeObserver(() => { $('kingdom').style.paddingTop = Math.max(112, $('top').offsetHeight - 14) + 'px'; }).observe($('top'));
+new ResizeObserver(() => { const h = $('top').offsetHeight; $('kingdom').style.paddingTop = Math.max(112, h - 14) + 'px'; phone.style.setProperty('--at', Math.max(60, h - 24) + 'px'); }).observe($('top'));
 $('tabK').onclick = () => started && setView('kingdom');
 $('tabF').onclick = () => started && setView('feed');
 $('tabM').onclick = () => started && (mineOn() ? setView('mine') : lockInfo('mine'));
@@ -4380,7 +4588,7 @@ $('tabX').onclick = () => started && setView('exp');
 function gearMenu() {
   const d = document.createElement('div'); d.className = 'ask menu';
   const row = (m, on, l) => `<button data-m="${m}" class="tg${on ? ' on' : ''}">${l}<i>${on ? 'OUI' : 'NON'}</i></button>`;
-  d.innerHTML = `<div class="askb"><p><b>⚙️ Réglages</b></p><div class="mb">${row('snd', OPT.snd, '🔊 Bruitages')}${row('mus', OPT.mus, '🎵 Musique')}${row('mst', OPT.mst !== 'house', '🪕 Musique médiévale (sinon house)')}${row('notif', OPT.notif, '🔔 Rappels (cadeau du jour, Horde)')}${row('fast', OPT.fast, '⏩ Animations rapides')}
+  d.innerHTML = `<div class="askb"><p><b>⚙️ Réglages</b></p><div class="mb">${row('snd', OPT.snd, '🔊 Bruitages')}${row('mus', OPT.mus, '🎵 Musique')}${row('mst', OPT.mst !== 'house', '🪕 Musique médiévale (sinon house)')}${row('notif', OPT.notif, '🔔 Rappels (cadeau du jour, Horde)')}${row('fast', OPT.fast, '⏩ Animations rapides')}${row('lite', OPT.lite, '🌿 Graphismes légers (téléphone qui rame)')}
     <button data-m="look">🎨 Apparence (aiguille, cadre, bannière)</button></div><a class="plink" href="confidentialite.html" target="_blank" rel="noopener">🔒 Politique de confidentialité</a><button class="no">Fermer</button></div>`;
   d.onclick = e => {
     if (e.target === d || e.target.closest('.no')) { d.remove(); return; }
@@ -4389,8 +4597,8 @@ function gearMenu() {
     if (m === 'look') { d.remove(); if (started) { ktab = 'suc'; setView('kingdom'); later(() => { const x = [...document.querySelectorAll('#kingdom .ksec')].find(s => s.textContent.includes('Apparence')); if (x) $('kingdom').scrollTop = x.offsetTop - 130; }, 30); } return; }
     if (m === 'notif') { setNotif(!OPT.notif).then(() => { b.classList.toggle('on', !!OPT.notif); b.querySelector('i').textContent = OPT.notif ? 'OUI' : 'NON'; }); return; }
     if (m === 'mst') { OPT.mst = OPT.mst === 'house' ? 'med' : 'house'; localStorage.setItem('lalgo_opt', JSON.stringify(OPT)); }
-    if (m === 'snd') toggleSnd(); else if (m === 'mus') toggleMus(); else if (m === 'fast') toggleFast();
-    const on = m === 'snd' ? OPT.snd : m === 'mus' ? OPT.mus : m === 'mst' ? OPT.mst !== 'house' : OPT.fast;
+    if (m === 'snd') toggleSnd(); else if (m === 'mus') toggleMus(); else if (m === 'fast') toggleFast(); else if (m === 'lite') setLite(!OPT.lite);
+    const on = m === 'snd' ? OPT.snd : m === 'mus' ? OPT.mus : m === 'mst' ? OPT.mst !== 'house' : m === 'lite' ? OPT.lite : OPT.fast;
     b.classList.toggle('on', !!on); b.querySelector('i').textContent = on ? 'OUI' : 'NON';
   };
   $('phone').append(d);
@@ -4482,6 +4690,7 @@ function begin(newGame) {
   feed.innerHTML = ''; cur = null;
   $('start').classList.add('hidden');
   started = true; busy = false;
+  if (G.album.nyxthar_empereur && !G.eraUnl) later(eraUnlockFx, 2500);
   setView('feed');
   if (isNew) G.tut = 1;
   // Ce que le royaume et la mine ont produit pendant ton absence
@@ -4519,6 +4728,7 @@ document.addEventListener('visibilitychange', () => {
   else welcomeBack(false);
 });
 G = load();
+applyEra();
 if (G) {
   $('go').textContent = '⚔️ Continuer';
   $('reset').classList.remove('hidden');
@@ -4593,7 +4803,7 @@ if (xmas()) { const sn = document.createElement('div'); sn.className = 'snowfx';
   figs.forEach(f => { const c = f.querySelector('figcaption'); c.dataset.t = c.textContent; });
   bd.insertAdjacentHTML('beforeend', '<div class="bskip">touche la chronique pour tout afficher</div>');
   let chT = [];
-  const typeCap = c => { const t = c.dataset.t; let i = 0; const tick = () => { i = Math.min(t.length, i + 2); c.innerHTML = `<span>${esc(t.slice(0, i))}</span><span class="tg">${esc(t.slice(i))}</span>`; if (i < t.length) chT.push(later(tick, 28)); }; tick(); };
+  const typeCap = c => { const t = c.dataset.t; let i = 0; const tick = () => { if (started) return finish(); /* partie lancée : on arrête d'écrire en coulisse */ i = Math.min(t.length, i + 2); c.innerHTML = `<span>${esc(t.slice(0, i))}</span><span class="tg">${esc(t.slice(i))}</span>`; if (i < t.length) chT.push(later(tick, 28)); }; tick(); };
   const finish = () => { chT.forEach(clearTimeout); chT = []; figs.forEach(f => { f.classList.add('in'); const c = f.querySelector('figcaption'); c.textContent = c.dataset.t; }); bd.querySelector('.bskip')?.remove(); };
   const playChron = d0 => { bd.classList.add('anim'); figs.forEach((f, i) => chT.push(later(() => { f.classList.add('in'); typeCap(f.querySelector('figcaption')); if (OPT.snd && AU.c) tone(220 + i * 55, .12, { type: 'square', vol: .04 }); }, d0 + i * 1500))); chT.push(later(finish, d0 + figs.length * 1500 + 1200)); };
   bd.addEventListener('pointerdown', finish);
@@ -4649,6 +4859,10 @@ function toggleFast() {
 }
 $('fast').onclick = e => { e.stopPropagation(); toggleFast(); };
 $('fast').classList.toggle('off', !OPT.fast);
+// Graphismes légers : activés d'office si le téléphone demande moins d'animations ou a peu de mémoire (modifiable dans les réglages)
+function setLite(on) { OPT.lite = on ? 1 : 0; localStorage.setItem('lalgo_opt', JSON.stringify(OPT)); document.body.classList.toggle('lite', !!OPT.lite); }
+if (OPT.lite == null) { try { OPT.lite = matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.deviceMemory && navigator.deviceMemory <= 2) ? 1 : 0; } catch (e) { OPT.lite = 0; } }
+document.body.classList.toggle('lite', !!OPT.lite);
 musIcon();
 // Auto-clic (règne IV) : joue les cartes à ta place, prudemment
 let autoOn = false, autoLast = null, autoN = 0;
