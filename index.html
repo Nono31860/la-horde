@@ -46,7 +46,9 @@
   #tabs .badge { position: absolute; top: -4px; right: -10px; width: 8px; height: 8px; border-radius: 50%; background: #c0392b; display: none; }
   #tabs .badge.on { display: block; }
   #chap { text-align: center; font-size: 12px; font-weight: 700; margin-top: 9px; letter-spacing: .02em; }
-  #chap .pips { margin-left: 6px; letter-spacing: 2px; }
+  #chap .pips { margin-left: 6px; letter-spacing: 2px; flex: none; }
+  #chap { display: flex; justify-content: center; align-items: center; white-space: nowrap; }
+  #chap .cn, #chap .bossline { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
   #chap .bossline { color: #ffcf4a; }
   #menace { display: flex; align-items: center; gap: 6px; justify-content: center; margin-top: 5px; font-size: 12px; }
   #menace .mb { width: 150px; height: 6px; background: #fff2; border-radius: 3px; overflow: hidden; }
@@ -85,7 +87,7 @@
   .art { position: absolute; top: var(--at, 110px); bottom: var(--ab, 50%); left: 0; right: 0; display: flex; align-items: center; justify-content: center; font-size: min(34vw, 19dvh); }
   .art span.pi { height: min(100%, 340px); aspect-ratio: 1; max-width: 86%; }
   .art img { display: block; width: 100%; height: 100%; object-fit: contain; }
-  .art span { display: inline-block; animation: bob 2.6s ease-in-out infinite; filter: drop-shadow(0 18px 14px #000c) drop-shadow(0 0 30px #0006); }
+  .art span { display: inline-block; animation: bob 2.6s ease-in-out infinite; filter: drop-shadow(0 0 1.5px #fff8e0aa) drop-shadow(0 0 22px #ffe2a040) drop-shadow(0 18px 14px #000c); }
   @keyframes bob { 0%,100% { transform: translateY(-4%) rotate(-3deg) scale(1); } 50% { transform: translateY(4%) rotate(3deg) scale(1.06); } }
   .card.k-boss .art span { animation: bossbob 1.4s ease-in-out infinite; }
   @keyframes bossbob { 0%,100% { transform: scale(1); } 50% { transform: scale(1.15); filter: drop-shadow(0 0 40px #f33); } }
@@ -705,7 +707,7 @@
   #auto .apad { right: 2px; bottom: 2px; }
   .info { bottom: calc(var(--nav) + 8px + env(safe-area-inset-bottom)); }
   #kingdom { padding: calc(112px + env(safe-area-inset-top)) 14px calc(var(--nav) + 24px + env(safe-area-inset-bottom)); }
-  .ktabs { position: sticky; top: calc(-112px - env(safe-area-inset-top)); z-index: 5; flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: none; margin: 10px -14px 12px; padding: 6px 14px; background: linear-gradient(#0a0908f0, #0a0908d0); }
+  .ktabs { position: sticky; top: 0; z-index: 5; flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: none; margin: 10px -14px 12px; padding: 6px 14px; background: linear-gradient(#0a0908f0, #0a0908d0); }
   .ktabs::-webkit-scrollbar { display: none; }
   .ktabs span { flex: 0 0 auto !important; padding: 10px 14px !important; font-size: 13px !important; min-height: 20px; white-space: nowrap; }
   #kingdom .mini { min-height: 40px; padding: 8px 12px; }
@@ -713,6 +715,40 @@
   .ask .mb button { min-height: 48px; }
   .ask .mb button.tg { display: flex; justify-content: space-between; align-items: center; } .ask .mb button.tg i { font-style: normal; font-size: 12px; padding: 3px 8px; border-radius: 8px; background: #ffffff1c; }
   .ask .mb button.tg.on i { background: #22c06a; color: #fff; }
+
+  /* v26 : bannière de succès, quêtes du jour, retour d'absence, neige de Noël, tutoriel */
+  .achban { position: absolute; z-index: 60; left: 50%; top: 8px; transform: translate(-50%, -160%); width: 90%; display: flex; gap: 10px; align-items: center; text-align: left; background: linear-gradient(135deg, #4a3408f4, #1c1204f4); border: 2px solid #ffcf4a; border-radius: 14px; padding: 8px 12px; box-shadow: 0 6px 22px #000b, 0 0 20px #ffcf4a55; transition: transform .5s cubic-bezier(.2, 1.4, .4, 1); pointer-events: none; overflow: hidden; }
+  .achban.on { transform: translate(-50%, 0); }
+  .achban::after { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, #fff5 50%, transparent 70%); transform: translateX(-100%); animation: abshine 1.4s .4s ease-out; }
+  @keyframes abshine { to { transform: translateX(100%); } }
+  .achban .ai { font-size: 28px; width: 46px; height: 46px; display: grid; place-items: center; background: radial-gradient(#ffcf4a55, #ffcf4a11); border-radius: 50%; border: 2px solid #ffcf4a99; flex: none; }
+  .achban .ai img { width: 30px; height: 30px; image-rendering: pixelated; }
+  .achban small { display: block; font-size: 10px; letter-spacing: 2px; color: #ffcf4a; font-weight: 900; }
+  .achban b { display: block; font-size: 17px; color: #fff; line-height: 1.15; }
+  .achban span { display: block; font-size: 12px; opacity: .8; }
+  .quest.dq { border-color: #7dc8ff; }
+  .dqr { margin: 6px 0 2px; font-size: 13px; }
+  .dqr span { float: right; font-weight: 800; }
+  .dqr.ok { opacity: .6; }
+  .dqr .qb { margin-top: 3px; }
+  .ask.wb .askb { text-align: center; }
+  .wbr { background: #ffffff12; border-radius: 10px; padding: 8px 10px; margin: 7px 0; text-align: left; font-size: 14px; }
+  .wbr small { opacity: .7; }
+  .wbt { display: block; font-size: 12px; opacity: .7; margin-top: 4px; }
+  .snowfx { position: absolute; inset: 0; z-index: 30; pointer-events: none; overflow: hidden; }
+  .snowfx i { position: absolute; top: -10px; width: var(--z); height: var(--z); background: #fff; opacity: .75; animation: snowf var(--t) linear infinite; animation-delay: var(--d); }
+  @keyframes snowf { to { transform: translate(var(--x), 105vh); } }
+  #tut { position: absolute; z-index: 44; pointer-events: none; display: none; flex-direction: column; align-items: center; transform: translate(-50%, -100%); }
+  #tut.on { display: flex; }
+  #tut.dn { flex-direction: column-reverse; transform: translate(-50%, 0); }
+  #tut span { background: #fff6d8; color: #2a1a05; font-weight: 800; font-size: 13px; line-height: 1.25; text-align: center; padding: 7px 11px; border-radius: 11px; border: 2px solid #ffcf4a; box-shadow: 0 4px 14px #000a; width: max-content; max-width: 230px; }
+  #tut i { font-style: normal; font-size: 30px; line-height: 1.1; animation: tutb .7s ease-in-out infinite alternate; filter: drop-shadow(0 2px 3px #000); }
+  #tut.dn i { animation-name: tutu; }
+  @keyframes tutb { to { transform: translateY(9px); } }
+  @keyframes tutu { to { transform: translateY(-9px); } }
+  .inpanel #top { background: linear-gradient(#0a0908 0, #0a0908 calc(100% - 22px), #0a090800); }
+  .inpanel .snowfx { opacity: .45; }
+  .tutglow { box-shadow: 0 0 0 3px #ffcf4a, 0 0 18px 4px #ffcf4acc !important; }
 </style>
 </head>
 <body>
@@ -957,6 +993,7 @@ const PETPW = {
   slime: ['🫧', 'Rebond', 'un essai de plus', 'retry'], phenix: ['🔥', 'Renaissance', 'un essai de plus', 'retry'],
   hibou: ['🦉', 'Temps figé', 'aiguille très lente', 'slow'], renard: ['🦊', 'Rapine', 'or ×2 sur ce combat', 'gold'],
   dragon: ['🐉', 'Souffle', "l'aiguille se pose au centre", 'auto'],
+  renne: ['❄️', 'Souffle glacé', 'aiguille très lente', 'slow'],
 };
 const petReady = () => G.pet && G.petEvo[G.pet] && G.n >= (G.petCd || 0);
 /* Pouvoirs de combo : une charge tous les 3 combats gagnés d'affilée (3 max par pouvoir) */
@@ -1101,11 +1138,18 @@ const ACH = [
   ['flee', '🏃', 'Courage, fuyons !', 'Fuir 5 fois devant un boss', () => (G.f.flee || 0) >= 5, 1],
   ['pigeon', '🕊️', 'Pigeon', 'Perdre 3 quitte-ou-double de suite', () => G.f.pigeon, 1],
   ['ruine', '🫗', 'De la gloire à la ruine', 'Tomber à 0 🪙 après en avoir eu 10 000', () => { if (G.gold >= 1e4) G.f.rich = 1; return G.f.rich && G.gold < 1; }, 1],
-  ['zoo', '🦉', 'Ménagerie', 'Posséder tous les familiers', () => Object.keys(PETS).every(k => G.pets[k]), 1],
+  ['zoo', '🦉', 'Ménagerie', 'Posséder tous les familiers', () => Object.keys(PETS).every(k => PETS[k].lim || G.pets[k]), 1],
   ['phenix', '🔥', 'Renaissance', 'Faire éclore le Phénix mythique', () => G.pets.phenix],
   ['ebo3', '🪨', 'Mineur maudit', 'Subir 3 éboulements dans un règne', () => G.mine.ebo >= 3, 1],
   ['nug', '✨', "Ruée vers l'or", 'Toucher 25 pépites dans un seul filon', () => G.f.nug, 1],
   ['tour10', '☁️', 'Vertige', 'Atteindre l\'étage 10 de la Tour', () => G.towerBest >= 10, 1],
+  ['relic1', '🏺', 'Première relique !', 'Trouver une relique dans le donjon', () => G.f.relic],
+  ['pres4', '👑', 'Règne V', 'Atteindre le cinquième règne', () => G.prestige >= 4],
+  ['dq1', '📅', 'Journée bien remplie', 'Finir les 3 quêtes du jour', () => G.dqN >= 1],
+  ['dq7', '🗓️', 'Fidèle au poste', 'Finir les quêtes du jour 7 fois', () => G.dqN >= 7],
+  ['troph1', '🏆', 'Tête couronnée', 'Gagner un trophée de boss', () => trophN() >= 1],
+  ['troph5', '🏅', 'Chasseur de rois', 'Gagner 5 trophées de boss', () => trophN() >= 5],
+  ['renne', '🦌', 'Esprit de Noël', 'Obtenir le Renne du Givre (édition limitée)', () => G.pets.renne, 1],
 ];
 
 /* ---------- Familiers : le loup de Rosa, et les œufs qui éclosent ---------- */
@@ -1119,7 +1163,14 @@ const PETS = {
   griffon: { r: 2, img: 'griffon', n: 'Griffon', b: { ch: 7, l: 12 } },
   dragon: { r: 3, img: 'dragonpet', n: 'Dragon', b: { ch: 6, g: 35 } },
   phenix: { r: 4, img: 'phenix', n: 'Phénix', b: { ch: 10, g: 30, xp: 30, lo: 5 } },
+  renne: { r: 3, img: 'renne', n: 'Renne du Givre', lim: 1, b: { ch: 5, g: 20, cr: 3 } },
 };
+// Familier d'édition limitée : seulement pendant les Fêtes du Givre (boss de saison, cadeaux, bataille de neige)
+function giveRenne(src) {
+  if (G.pets.renne) { G.shards += 60; later(() => toast(`🦌 UN AUTRE RENNE !<small>${src} · tu l'as déjà : +60 💎 éclats</small>`, 'achv'), 900); return; }
+  G.pets.renne = 1; const better = !G.pet || PETS[G.pet].r < 3; if (better) G.pet = 'renne';
+  later(() => petReveal('renne', `<br>${src}<br>❄️ édition limitée des Fêtes du Givre${better ? '<br>🐾 il te suit déjà' : ''}`), 900);
+}
 const PETB = { ch: '% de chance', g: "% d'or", l: '% de pertes', xp: "% d'XP", lo: "% d'objets", cr: '% de critique' };
 // Un familier qui t'accompagne 100 cartes gagne un niveau (max 5) : +25 % sur tous ses bonus par niveau
 const petLvl = k => Math.min(5, 1 + Math.floor(((G.petXp || {})[k] || 0) / 100));
@@ -1137,7 +1188,7 @@ function giveEgg(src, b = 0) {
 }
 function hatch(e) {
   const r = e.r == null ? eggRar() : e.r;
-  const ks = Object.keys(PETS).filter(k => PETS[k].r === r && k !== 'loup' && !G.pets[k]);
+  const ks = Object.keys(PETS).filter(k => PETS[k].r === r && k !== 'loup' && !PETS[k].lim && !G.pets[k]);
   if (!ks.length) { const v = [20, 40, 80, 160, 320][r]; G.shards += v; toast(`🥚 L'ŒUF ${RAR[r].n} ÉCLOT…<small>un familier que tu as déjà ! Il est échangé contre ${v} 💎 éclats</small>`, 'achv'); return; }
   const k = pick(ks); G.pets[k] = 1;
   const better = !G.pet || PETS[k].r > PETS[G.pet].r; if (better) G.pet = k;
@@ -1149,7 +1200,7 @@ const dGold = g => () => { G.gold += g; G.rs.gold += g; coins(10); floatTxt(`+${
 const dItem = r => () => { const it = makeItem(r); later(() => showPack(it, gainItem(it), () => {}), 300); };
 // Un familier rare ou mieux, que tu n'as pas encore (sinon des éclats)
 function dailyPet() {
-  const ks = Object.keys(PETS).filter(k => PETS[k].r >= 1 && !G.pets[k]);
+  const ks = Object.keys(PETS).filter(k => PETS[k].r >= 1 && !PETS[k].lim && !G.pets[k]);
   if (!ks.length) { G.shards += 80; later(() => toast('🐾 TU AS DÉJÀ TOUS CES FAMILIERS<small>échangé contre 80 💎 éclats</small>', 'achv'), 400); return; }
   const k = wpick(ks.map(k => [k, [0, 70, 22, 7, 1][PETS[k].r]])), r = PETS[k].r;
   G.pets[k] = 1; const better = !G.pet || PETS[k].r > PETS[G.pet].r; if (better) G.pet = k;
@@ -1231,7 +1282,7 @@ function fresh() {
     // conservés au prestige :
     crowns: 0, prestige: 0, perm: { sang: 0, fortune: 0, heritage: 0, butin: 0, etoile: 0, xp: 0, poches: 0, elan: 0, filon: 0, garde: 0 }, ach: {}, album: {},
     tal: { guerrier: 0, marchand: 0, pillard: 0 }, best: {}, bestR: {}, reigns: [], daily: '',
-    pets: { loup: 0, slime: 0, hibou: 0, renard: 0, griffon: 0, dragon: 0, phenix: 0 }, pet: '', eggs: [], towerBest: 0,
+    pets: { loup: 0, slime: 0, hibou: 0, renard: 0, griffon: 0, dragon: 0, phenix: 0, renne: 0 }, pet: '', eggs: [], towerBest: 0,
     petXp: {}, evDone: {}, petEvo: {}, petFood: {}, rep: { marchand: 0, sorciere: 0, chevalier: 0 },
     skin: { needle: '', frame: '', banner: '' }, dd: { day: '', best: 0, done: 0 }, expBest: 0, hcBest: 0, login: { day: '', n: 0, best: 0 }, curse: 0,
     // pouvoirs de combo, frénésie, expédition en cours, évènements du royaume, délais des mini-jeux
@@ -1257,7 +1308,8 @@ const gainBase = () => (1 + .12 * G.up.ecuries) * (1 + eq('g') / 100);
 // Lignée : chaque prestige multiplie les gains. Usure : après Grizzlak, chaque nouveau cycle les divise par 2
 const lineK = (p = G.prestige) => 1 + .6 * p;
 const wearK = () => Math.pow(.5, G.cycle - 1);
-const gainK = () => gainBase() * (1 + .25 * G.perm.fortune) * lineK() * wearK() * (TL('marchand', 1) ? 1.15 : 1) * (1 + petB('g') / 100) * (G.path === 'foret' ? 1.25 : 1);
+const trophN = () => CHAPS.filter(c => G.album[c.boss.h]).length;
+const gainK = () => (1 + .03 * trophN()) * gainBase() * (1 + .25 * G.perm.fortune) * lineK() * wearK() * (TL('marchand', 1) ? 1.15 : 1) * (1 + petB('g') / 100) * (G.path === 'foret' ? 1.25 : 1);
 const lossBase = () => gainBase() * lineK() * wearK();
 const lossK = () => Math.max(.45, Math.max(.5, 1 - .1 * G.up.remparts) * (1 - eq('l') / 100)) * (TL('marchand', 3) ? .9 : 1) * (1 - petB('l') / 100);
 const streakK = () => 1 + .1 * Math.min(G.streak, 10);
@@ -1339,9 +1391,10 @@ function tribeCombo(c, win) {
 /* ---------- Événements de saison, selon la vraie date ---------- */
 const EVS = [
   { id: 'halloween', e: '🎃', n: 'Nuit des Ombres', from: 1024, to: 1103 },
-  { id: 'noel', e: '🎄', n: 'Fêtes du Givre', from: 1215, to: 106 },
+  { id: 'noel', e: '🎄', n: 'Fêtes du Givre', from: 1201, to: 106 },
   { id: 'fleurs', e: '🌸', n: 'Fête des Fleurs', from: 401, to: 415 },
 ];
+const xmas = () => { const e = realEv(); return !!e && e.id === 'noel'; };
 function realEv() {
   const d = new Date(), md = (d.getMonth() + 1) * 100 + d.getDate();
   for (const ev of EVS) {
@@ -1627,6 +1680,7 @@ function newQuest() {
   G.quest = { k, p: 0, goal: QUESTS[k].g() };
 }
 function questProg(k, v, max) {
+  dqProg(k, v, max);
   const q = G.quest; if (!q || q.done || q.k !== k) return;
   q.p = max ? Math.max(q.p, v) : q.p + v;
   if (q.p < q.goal) return;
@@ -1634,6 +1688,47 @@ function questProg(k, v, max) {
   const g = Math.round(B() * 5 * gainK()); G.gold += g;
   const it = makeItem(rollRarity(1, 1)), msg = gainItem(it);
   later(() => { toast(`📜 QUÊTE ACCOMPLIE !<small>+${fmt(g)} 🪙 · ${esc(it.n)} (${RAR[it.r].n.toLowerCase()}) · ${msg}</small>`, 'achv'); sfx.ach(); buzz(60); }, 900);
+}
+/* ---------- Quêtes du jour : 3 petits objectifs, renouvelés chaque jour à minuit ---------- */
+const DQK = {
+  win: { e: '⚔️', n: 'Gagne {g} combats', g: () => pick([5, 6, 8]) },
+  crit: { e: '💥', n: 'Réussis {g} coups critiques', g: () => pick([2, 3]) },
+  cards: { e: '🃏', n: 'Joue {g} cartes', g: () => pick([25, 35, 45]) },
+  risk: { e: '🔴', n: 'Gagne {g} combats Risqué ou Fou', g: () => pick([2, 3]) },
+  streak: { e: '🔥', n: 'Enchaîne {g} victoires de suite', g: () => pick([3, 4, 5]) },
+  build: { e: '🏰', n: 'Améliore {g} bâtiment{s}', g: () => pick([1, 2]) },
+  mission: { e: '📜', n: 'Accomplis {g} mission{s}', g: () => 1, ok: () => G.n > 60 },
+  mine: { e: '⛏️', n: 'Récolte la Mine {g} fois', g: () => pick([1, 2]), ok: () => mineOn() },
+};
+const dqTxt = q => DQK[q.k].n.replace('{g}', q.goal).replace('{s}', q.goal > 1 ? 's' : '');
+function dqCheck() {
+  const d = today(); if (G.dq && G.dq.day === d) return;
+  const ks = Object.keys(DQK).filter(k => !DQK[k].ok || DQK[k].ok()), list = [];
+  while (list.length < 3) { const k = pick(ks.filter(x => !list.some(q => q.k === x))); list.push({ k, goal: DQK[k].g(), p: 0 }); }
+  G.dq = { day: d, list, all: 0 };
+  if (G.n > 3) later(() => toast(`📅 QUÊTES DU JOUR<small>${list.map(dqTxt).join(' · ')}<br>Royaume → Bâtir pour suivre ta progression</small>`, 'achv'), 1800);
+}
+function dqProg(k, v, max) {
+  const D = G.dq; if (!D || D.day !== today()) return;
+  for (const q of D.list) {
+    if (q.k !== k || q.done) continue;
+    q.p = max ? Math.max(q.p, v) : q.p + v;
+    if (q.p < q.goal) continue;
+    q.p = q.goal; q.done = 1;
+    const g = Math.round(B() * 3 * gainK()); G.gold += g;
+    later(() => { toast(`📅 QUÊTE DU JOUR ACCOMPLIE<small>${DQK[k].e} ${dqTxt(q)} · +${fmt(g)} 🪙</small>`, 'achv'); sfx.ach(); }, 1100);
+    if (!D.all && D.list.every(x => x.done)) {
+      D.all = 1; G.dqN = (G.dqN || 0) + 1; G.shards += 30;
+      const egg = Math.random() < .3;
+      later(() => { toast(`🌟 LES 3 QUÊTES DU JOUR !<small>+30 💎 éclats${egg ? ' et un œuf' : ''} · 3 nouvelles quêtes demain</small>`, 'achv'); sfx.jackpot(); coins(12); }, 2600);
+      if (egg) later(() => giveEgg('cadeau des quêtes du jour', 1), 3000);
+    }
+  }
+}
+function dqBox() {
+  dqCheck(); const D = G.dq;
+  return `<div class="quest dq">📅 <b>Quêtes du jour</b>${D.all ? ' ✅' : ''}${D.list.map(q => `<div class="dqr${q.done ? ' ok' : ''}">${DQK[q.k].e} ${dqTxt(q)} <span>${q.done ? '✅' : `${fmt(q.p)}/${q.goal}`}</span><div class="qb"><i style="width:${Math.min(100, q.p / q.goal * 100)}%"></i></div></div>`).join('')}
+    <small>Chaque quête : de l'or · les 3 : +30 💎 et 30 % de chance d'un œuf · nouvelles quêtes à minuit</small></div>`;
 }
 // Bestiaire : 5 victoires contre chaque bande d'un chapitre complètent sa page (+2 👑, une seule fois)
 function bestKill(key) {
@@ -1688,12 +1783,13 @@ const MK = {
     };
   },
   intro() {
-    return MK.fight({ pi: 0, bonus: 12, who: CH.roi, art: '🍎', src: 'la Horde a franchi la frontière',
+    const c = MK.fight({ pi: 0, bonus: 12, who: CH.roi, art: '🍎', src: 'la Horde a franchi la frontière',
       text: 'Trois gobelins volent les pommes du verger royal ! Appuie sur ⚔️ pour les chasser.' });
+    c.tut = 1; return c;
   },
   intro2() {
     const c = MK.fight({ pi: 1, src: 'tu as goûté à la victoire' });
-    c.text = 'Plus risqué, mais ça rapporte presque deux fois plus. ' + c.text;
+    c.text = 'Plus risqué, mais ça rapporte presque deux fois plus. ' + c.text; c.tut = 2;
     return c;
   },
   pillage(d) {
@@ -1813,11 +1909,18 @@ const MK = {
         opts: [{ l: '🧺 Le panier de gauche', sub: `+${fmt(g)} 🪙 · 25 % : un œuf`, fx() { G.gold += g; coins(8); floatTxt(`+${fmt(g)} 🪙`); if (Math.random() < .25) giveEgg('caché dans un panier de fleurs', 1); } },
           { l: '🌿 Le panier de droite', sub: 'menace −12 · 25 % : un œuf', fx() { G.menace -= 12; floatTxt('🌸 menace −12'); if (Math.random() < .25) giveEgg('caché dans un panier de fleurs', 1); } }] };
     }
+    if (Math.random() < .45) {
+      const g = Math.round(B() * 3 * gainK()), toll = Math.round(g / 3);
+      return { kind: 'choice', ev: ev.e, scene: 'nuit', who: { e: '👺', h: '', n: 'Des gobelins déguisés' }, art: '👺', tag: 'casino', src: `${ev.e} ${ev.n}`, risk: '❄️ Bataille de neige',
+        text: "Trois gobelins en bonnet rouge ont volé des cadeaux. « Bataille de boules de neige ! Si tu gagnes, tu récupères tout. »",
+        opts: [{ l: '☃️ Accepter la bataille', sub: `60 % : +${fmt(g)} 🪙 · 10 % : le Renne du Givre`, stake: { chance: 60, win: g, lose: toll, xp: 6, onWin() { if (Math.random() < .1) giveRenne('il se cachait derrière les gobelins'); } } },
+          { l: '🎁 Leur laisser un cadeau', sub: `−${fmt(toll)} 🪙 · menace −10`, cost: toll, fx() { G.menace -= 10; floatTxt('❄️ menace −10'); } }] };
+    }
     const g = Math.round(B() * 4 * gainK());
     return { kind: 'boost', safe: 1, ev: ev.e, scene: 'nuit', who: { e: '🎄', h: '', n: 'Le Père Givre' }, art: '🧰', tag: 'gold', src: `${ev.e} ${ev.n}`, risk: '🎁 Cadeau',
       text: "Un vieil homme à la barbe de glace dépose un coffre au pied de ton trône. « Pour le roi qui tient bon tout l'hiver. »",
       likeL: '🎁 Ouvrir le cadeau', passL: 'Le laisser sous le sapin',
-      likeFx() { G.gold += g; coins(10); floatTxt(`+${fmt(g)} 🪙`); if (Math.random() < .12) giveEgg('un œuf était caché sous le sapin', 1); } };
+      likeFx() { G.gold += g; coins(10); floatTxt(`+${fmt(g)} 🪙`); if (!G.pets.renne && Math.random() < .15) giveRenne('il attendait sous le sapin'); else if (Math.random() < .12) giveEgg('un œuf était caché sous le sapin', 1); } };
   },
   evboss(ev) {
     const H = ev.id === 'halloween', F = ev.id === 'fleurs', name = H ? 'le Roi Citrouille' : F ? 'la Ronce Reine' : 'le Géant du Givre';
@@ -1827,7 +1930,7 @@ const MK = {
         : F ? "Une ronce géante a poussé en une nuit et étouffe les champs en fleurs. La Ronce Reine ne revient qu'une fois par an, et ses racines enserrent un trésor."
         : "Le Géant du Givre descend des montagnes dans une tempête de neige. Il ne vient qu'une fois par an, et son trésor est taillé dans la glace éternelle.",
       stake: { chance: fightChance(12 + 4 * G.up.arsenal), win: Math.round(B() * 25 * gainK()), lose: Math.round(B() * 3 * lossBase() * lossK()), fight: true, xp: 80, loot: 2,
-        onWin() { G.evDone[ev.key] = 1; G.menace -= 20; later(() => toast(`${ev.e} ${name.toUpperCase()} EST VAINCU !<small>il reviendra l'an prochain</small>`, 'achv'), 300); giveEgg(`${name} gardait un œuf`, 2); } },
+        onWin() { G.evDone[ev.key] = 1; G.menace -= 20; later(() => toast(`${ev.e} ${name.toUpperCase()} EST VAINCU !<small>il reviendra l'an prochain</small>`, 'achv'), 300); giveEgg(`${name} gardait un œuf`, 2); if (!H && !F) giveRenne('le Géant du Givre le gardait prisonnier'); } },
       likeL: '⚔️ Affronter', passL: 'Le laisser repartir' };
   },
   assaut() {
@@ -2115,9 +2218,12 @@ function bossBeaten(amt) {
   G.bossDue = false; G.wins = 0; G.bossPh = 0;
   G.queue = G.queue.filter(q => q.k !== 'boss');
   if (Math.random() < .15) giveEgg(`${b.name} gardait un œuf dans son repaire`, 1 + G.chap * .4);
+  const firstKill = !G.album[b.h];
   if (!G.album[b.h] || Math.random() < .35) giveBanner(BOSSU[G.chap], `l'étendard ${deN(b.name)}`);
   G.album[b.h] = (G.album[b.h] || 0) + 1; G.f.boss = 1; G.rs.boss++; if (bossPhases() >= 3) G.f.boss3 = 1;
   G.postBoss = G.n; G.tribe = {};
+  if (firstKill) later(() => bigReveal({ img: 'img/a_trophee.png', rc: '#ffcf4a', r: 3, big: 1, kicker: 'TROPHÉE UNIQUE', title: `Le trophée ${deN(b.name)}`,
+    sub: `Accroché dans ta salle du trône pour toujours : +3 % d'or<br>🏆 ${trophN()}/${CHAPS.length} trophées · +${3 * trophN()} % d'or au total` }), 1500);
   if (G.chap >= lastChap()) {
     G.cycle++; G.chap = 0; G.route = {};
     const nx = lastChap() + 1, more = nx < CHAPS.length ? `🔒 Le chapitre ${roman(nx + 1)} « ${CHAPS[nx].n} » s'ouvre au règne ${roman(CHAP_UNLOCK[nx] + 1)} : 👑 abdique dans le Royaume pour y aller` : '👑 Abdique dans le Royaume pour repartir plus fort';
@@ -2209,7 +2315,7 @@ const POR = new Set(['ysalis_sorciere', 'roi_aldric', 'la_horde', 'gazette_du_ro
   'grizzlak_roi_gobelin', 'vorthax_l_ancien', 'skrag_hurleur', 'reine_vexa', 'grand_chaman_murg', 'bouldour',
   'morgrel_sorciere', 'kragor_minotaure', 'malvorn_roi_liche', 'azgal_flammes', 'nyxthar_empereur', 'elwen_elfe', 'orlan_mage']);
 const pic = src => `<img src="${src}" alt="" draggable="false">`;
-const artImg = e => ART[e] ? pic(`img/a_${ART[e]}.png`) : e;
+const artImg = e => e === '👺' && xmas() ? pic('img/a_gobelin_noel.png') : ART[e] ? pic(`img/a_${ART[e]}.png`) : e;
 const porImg = w => POR.has(w.h) ? pic(`img/p_${w.h}.png`) : artImg(w.e);
 const bldImg = n => pic(`img/v_${n}.png`);
 /* Icônes pixel art : chaque emoji affiché est remplacé par son image img/i_<nom>.png */
@@ -2339,6 +2445,7 @@ function tickWorld() {
   if (G.colpoK !== ck && G.wins >= 3 && !G.merch && !queued('colpo')) { G.colpoK = ck; schedule('colpo', ri(1, 4)); }
 }
 function advance() {
+  const old0 = cur;
   if (cur && cur.pick != null && !cur.logged) logCard(cur);
   G.n++;
   if (G.pet) {
@@ -2348,6 +2455,9 @@ function advance() {
   const ev = realEv();
   if (ev && G.evNote !== ev.key) { G.evNote = ev.key; later(() => toast(`${ev.e} ${ev.n.toUpperCase()} !<small>événement de saison : cartes spéciales et un boss qui ne vient qu'une fois par an</small>`, 'achv'), 900); }
   if (!G.quest) newQuest();
+  dqCheck(); dqProg('cards', 1); G.seen = Date.now();
+  if (G.tut && G.n > 60) G.tut = 0;
+  else if (G.tut && G.tut < 3 && old0 && old0.tut === 2) G.tut = 3;
   if (G.up.marche) G.gold += 2 * G.up.marche;
   if (G.up.banque) G.gold += Math.min(G.gold * .004 * G.up.banque, B() * G.up.banque);
   // La menace monte à chaque carte, de plus en plus vite à mesure que la jauge se remplit
@@ -2384,7 +2494,7 @@ function updateHud() {
   const cyc = (G.prestige ? `👑${roman(G.prestige + 1)} · ` : '') + (G.cycle > 1 ? `Cycle ${roman(G.cycle)} · ` : '');
   $('chap').innerHTML = G.bossDue
     ? `<span class="bossline">${cyc}💀 BOSS : ${esc(ch.boss.name)}</span>`
-    : `${cyc}⚔️ Ch. ${roman(G.chap + 1)} · ${esc(ch.n)}<span class="pips">${'●'.repeat(Math.min(G.wins, ch.need))}${'○'.repeat(Math.max(0, ch.need - G.wins))}</span>`;
+    : `<span class="cn">${cyc}⚔️ Ch. ${roman(G.chap + 1)} · ${esc(ch.n)}</span><span class="pips">${ch.need > 8 ? `● ${Math.min(G.wins, ch.need)}/${ch.need}` : '●'.repeat(Math.min(G.wins, ch.need)) + '○'.repeat(Math.max(0, ch.need - G.wins))}</span>`;
   $('menace').querySelector('i').style.width = G.menace + '%';
   $('menace').classList.toggle('hot', G.menace > 75);
   $('menace').querySelector('b').textContent = Math.floor(G.menace) + '%';
@@ -2426,6 +2536,7 @@ function goldPop(d) {
 }
 function tweenGold() {
   clearInterval(goldTimer);
+  if (!Number.isFinite(shownGold)) shownGold = G.gold;
   const from = shownGold, to = G.gold; let i = 0;
   if (goldPopTo !== null && to !== goldPopTo && started) goldPop(to - goldPopTo);
   goldPopTo = to;
@@ -2764,7 +2875,7 @@ function runClick(e) {
 function runRelic(k) {
   const R = G.run; k = k || pick(Object.keys(RELIC).filter(x => !R.rel.includes(x)));
   if (!k || R.rel.includes(k)) return null;
-  R.rel.push(k); if (k === 'coeur' && !R.hard) { R.max++; R.hp++; }
+  R.rel.push(k); G.f.relic = 1; if (k === 'coeur' && !R.hard) { R.max++; R.hp++; }
   return k;
 }
 function runHurt() {
@@ -2955,7 +3066,7 @@ function gamble(c) {
   if (s.fight) {
     G.next = 0; if (G.merc > 0) G.merc--; if (G.frenzy > 0) G.frenzy--;
     if (G.curse > 0 && --G.curse === 0) later(() => toast('🌩️ LA MALÉDICTION SE DISSIPE<small>tes combats retrouvent leur chance normale</small>'), 1200);
-    if (win) { G.W++; G.streak++; if (G.streak % 3 === 0) gainPw(); G.bestStreak = Math.max(G.bestStreak, G.streak); G.lossStreak = 0; G.menace -= 2; questProg('streak', G.streak, 1); }
+    if (win) { G.W++; G.streak++; if (G.streak % 3 === 0) gainPw(); G.bestStreak = Math.max(G.bestStreak, G.streak); G.lossStreak = 0; G.menace -= 2; questProg('streak', G.streak, 1); dqProg('win', 1); }
     else { G.L++; G.streak = 0; G.lossStreak++; G.menace += 4; }
     // succès caché : perdre 5 fois de suite à 90 % ou plus
     G.f.l90 = !win && s.chance >= 90 ? (G.f.l90 || 0) + 1 : 0; if (G.f.l90 >= 5) G.f.l90ok = 1;
@@ -3198,8 +3309,18 @@ function checkAch() {
     G.ach[id] = 1;
     const g = Math.round(40 * mult());
     G.gold += g;
-    later(() => { toast(`🏆 SUCCÈS : ${e} ${esc(n)}<small>${esc(d)} · +${fmt(g)} 🪙</small>`, 'achv'); sfx.ach(); buzz(60); }, 500);
+    later(() => achBanner(e, n, d, g), 500);
   }
+}
+// Bannière qui descend du haut de l'écran, une à la fois
+const achQ = []; let achOn = false;
+function achBanner(e, n, d, g) {
+  if (achOn) { achQ.push([e, n, d, g]); return; }
+  achOn = true;
+  const b = document.createElement('div'); b.className = 'achban';
+  b.innerHTML = `<div class="ai">${(v => v ? pic(v.includes('/') ? v : `img/i_${v}.png`) : e)(typeof ICO !== 'undefined' && ICO[e.replace(/️/g, '')])}</div><div><small>🏆 SUCCÈS DÉBLOQUÉ</small><b>${esc(n)}</b><span>${esc(d)} · +${fmt(g)} 🪙</span></div>`;
+  phone.appendChild(b); void b.offsetWidth; b.classList.add('on'); sfx.ach(); buzz([40, 30, 80]);
+  setTimeout(() => { b.classList.remove('on'); setTimeout(() => { b.remove(); achOn = false; if (achQ.length) achBanner(...achQ.shift()); }, 500); }, 3000);
 }
 
 /* ---------- Son (synthé WebAudio, aucun fichier) et vibrations ---------- */
@@ -3266,6 +3387,14 @@ const MUS = [
   { bpm: 126, r: 175, s: [0, 2, 3, 5, 7, 8, 11], p: [0, 3, 4, 0] },  // mineur harmonique : menaçant
   { bpm: 123, r: 208, s: [0, 2, 4, 5, 7, 9, 11], p: [1, 4, 0, 5] },  // majeur : II V I VI, solaire
 ];
+// Ambiance médiévale (par défaut) : bourdon, tambour sur cadre, luth en arpèges et flûte, plus calme que la house
+const MED = [
+  { bpm: 84, r: 147, s: [0, 2, 3, 5, 7, 9, 10], p: [0, 6, 3, 0] },  // ré dorien
+  { bpm: 80, r: 165, s: [0, 2, 3, 5, 7, 8, 10], p: [0, 5, 6, 0] },  // mi éolien
+  { bpm: 88, r: 196, s: [0, 2, 4, 5, 7, 9, 10], p: [0, 3, 6, 4] },  // sol mixolydien
+  { bpm: 82, r: 175, s: [0, 2, 3, 5, 7, 8, 11], p: [0, 3, 4, 0] },  // fa mineur harmonique
+];
+const MED_BOSS = { bpm: 100, r: 147, s: [0, 1, 3, 5, 7, 8, 10], p: [0, 0, 1, 0], boss: 1 };
 const MUS_BOSS = { bpm: 128, r: 147, s: [0, 1, 3, 5, 7, 8, 10], p: [0, 0, 1, 0], boss: 1 };
 if (OPT.mus == null) OPT.mus = 1;
 let musT = 0, musS = 0, musTh = null, musMot = null;
@@ -3310,14 +3439,33 @@ function musStep(M, i, t, sd) {
   if (mo) tone(musFreq(M, cd + mo.d, 0), sd * mo.l + .1, { type: 'square', vol: .03, lp: 3200, lpTo: 500, at, bus });
   if (i % 256 === 255) musMot = [musMotif(), musMotif()]; // nouveau motif à chaque boucle de 16 mesures
 }
+function medStep(M, i, t, sd) {
+  const at = Math.max(0, t - AU.c.currentTime), st = i % 16, bar = Math.floor(i / 16), bus = AU.mg, beat = sd * 4;
+  const ph = bar % 16, cd = M.p[bar % M.p.length];
+  // bourdon : fondamentale et quinte graves, tenues deux mesures
+  if (st === 0 && bar % 2 === 0) [0, 4].forEach(k => tone(musFreq(M, k, -2), beat * 8.3, { type: 'sawtooth', vol: .014, att: beat * 1.5, lp: 380, at, bus }));
+  // tambour sur cadre (plus présent contre un boss)
+  if (ph >= 1 || M.boss) {
+    if (st === 0 || (M.boss && st === 8)) tone(120, .4, { type: 'sine', to: 50, vol: M.boss ? .2 : .12, at, bus });
+    if (!M.boss && st === 10) tone(160, .22, { type: 'sine', to: 70, vol: .07, at, bus });
+    if (st === 12 || st === 14 || (M.boss && st % 4 === 2)) noise(.07, { f: 1500, vol: M.boss ? .04 : .025, at, bus });
+  }
+  // luth : arpège de l'accord en croches, pincé
+  if (ph >= 2 && st % 2 === 0) { const k = [0, 2, 4, 7, 4, 2, 4, 2][st / 2]; tone(musFreq(M, cd + k, 0), sd * 3.2, { type: 'triangle', vol: .04, lp: 2400, lpTo: 500, at, bus }); }
+  // flûte : mélodie lente et douce
+  const mo = ph >= 6 && ph < 14 && musMot[ph >= 10 ? 1 : 0][(bar % 2) * 16 + st];
+  if (mo) tone(musFreq(M, cd + mo.d, 1), sd * mo.l * 1.7 + .15, { type: 'sine', vol: .045, att: .07, at, bus });
+  if (i % 256 === 255) musMot = [musMotif(), musMotif()];
+}
 setInterval(() => {
   if (!OPT.snd || !OPT.mus || !started || document.hidden || !AU.c || AU.c.state !== 'running') { musT = 0; return; }
   if (!AU.mg) { AU.mg = AU.c.createGain(); AU.mg.gain.value = .55; AU.mg.connect(AU.m); }
-  const M = cur && (cur.kind === 'boss' || cur.kind === 'legend') ? MUS_BOSS : MUS[(G.chap || 0) % MUS.length];
+  const med = OPT.mst !== 'house', bo = cur && (cur.kind === 'boss' || cur.kind === 'legend'), L = med ? MED : MUS;
+  const M = bo ? (med ? MED_BOSS : MUS_BOSS) : L[(G.chap || 0) % L.length];
   if (M !== musTh) { musTh = M; musMot = [musMotif(), musMotif()]; musS = 0; musT = 0; }
   const c = AU.c, sd = 60 / M.bpm / 4;
   if (musT < c.currentTime) musT = c.currentTime + .05;
-  while (musT < c.currentTime + .25) { musStep(M, musS, musT, sd); musS++; musT += sd; }
+  while (musT < c.currentTime + .25) { (med ? medStep : musStep)(M, musS, musT, sd); musS++; musT += sd; }
 }, 60);
 function toggleMus() {
   OPT.mus = OPT.mus ? 0 : 1;
@@ -3455,7 +3603,7 @@ function questBox() {
     <br><small>Récompense : un objet rare ou mieux et de l'or · les bâtiments changent d'allure au niveau 4</small><div class="qb"><i style="width:${Math.min(100, q.p / q.goal * 100)}%"></i></div></div>`;
 }
 function batTab() {
-  return questBox() + `<div class="kstats">
+  return questBox() + dqBox() + `<div class="kstats">
       <div><b>🪙 ${fmt(G.gold)}</b>or</div>
       <div><b>⭐ ${G.lvl}</b>niveau (${G.xp}/${xpNeed()} XP)</div>
       <div><b>⚔️ ${G.W} / 💀 ${G.L}</b>victoires / défaites</div>
@@ -3513,7 +3661,7 @@ function sucTab() {
     return k ? `<div class="${k >= 5 ? 'full' : ''}"><span class="bi">${artImg(CHAPS[ch].foes[i].e)}</span><b>${esc(n)}</b><br>${t.e} ${t.n}<br>${k >= 5 ? fmt(k) + ' vaincus' : k + '/5'}</div>`
       : `<div class="no"><span class="bi">🔒</span>???</div>`;
   }).join('')}</div>`).join('');
-  return `<div class="ksec">📖 Album des boss</div><div class="album">${album}</div>
+  return `<div class="ksec">📖 Album des boss</div><div class="khint">🏆 Chaque boss de chapitre vaincu une première fois laisse un trophée unique : +3 % d'or pour toujours. Trophées : ${trophN()}/${CHAPS.length} (+${3 * trophN()} %).</div><div class="album">${album}</div>
     <div class="ksec">📚 Bestiaire</div><div class="khint">Vaincs 5 fois chaque bande d'un chapitre pour compléter sa page : +2 👑 et +5 % de chance dans ce chapitre, pour toujours.</div>${best}
     <div class="ksec">🎨 Apparence</div><div class="khint">Chaque succès débloqué et chaque règne te donnent de nouveaux styles.</div>${skinHtml()}
     <div class="ksec">🏆 Succès (${nb}/${ACH.length})</div>
@@ -3523,7 +3671,7 @@ function sucTab() {
 function petTab() {
   const cards = Object.entries(PETS).map(([k, p]) => G.pets[k]
     ? `<div class="${G.pet === k ? 'on' : ''}${G.petEvo[k] ? ' evo' : ''}" style="--rc:${RAR[p.r].c}" data-a="pet:${k}">${pic(`img/a_${p.img}.png`)}<b>${G.petEvo[k] ? '★ ' : ''}${p.n}</b><i class="pr">${RAR[p.r].n} · niv ${petLvl(k)}</i>${petDesc(k)}<span class="pxp"><i style="width:${petLvl(k) >= 5 ? 100 : ((G.petXp[k] || 0) % 100)}%"></i></span>${G.pet === k ? '✅ t\'accompagne' : 'Toucher pour l\'emmener'}</div>`
-    : `<div class="no" style="--rc:${RAR[p.r].c}"><span style="font-size:40px;display:block">❔</span><b>???</b><i class="pr">${RAR[p.r].n}</i>${k === 'loup' ? 'Adopte le louveteau de Rosa' : `Sort d'un œuf ${RAR[p.r].n.toLowerCase()}`}</div>`).join('');
+    : `<div class="no" style="--rc:${RAR[p.r].c}"><span style="font-size:40px;display:block">❔</span><b>???</b><i class="pr">${RAR[p.r].n}</i>${k === 'loup' ? 'Adopte le louveteau de Rosa' : p.lim ? '❄️ Édition limitée : seulement pendant les Fêtes du Givre (décembre)' : `Sort d'un œuf ${RAR[p.r].n.toLowerCase()}`}</div>`).join('');
   const eggs = G.eggs.length ? G.eggs.map(e => `<span class="egg" style="--rc:${RAR[e.r || 0].c}">🥚 ${e.r == null ? 'œuf' : 'œuf ' + rarSpan(e.r)} · ${Math.ceil(e.left)} carte${Math.ceil(e.left) > 1 ? 's' : ''}</span>`).join('') : '<span>Aucun œuf pour l\'instant</span>';
   const P = G.pet && PETS[G.pet], pp = P && PETPW[G.pet], fd = P ? (G.petFood[G.pet] || 0) : 0, fc = feedCost();
   const feed = P ? `<div class="pfeed${G.petEvo[G.pet] ? ' evo' : ''}">${pic(`img/a_${P.img}.png`)}<div><b>${G.petEvo[G.pet] ? '★ ' + P.n + ' évolué' : P.n}</b>
@@ -3893,6 +4041,7 @@ function collect() {
   const raw = Math.floor(G.mine.stock);
   const ores = ['fer', 'gem', 'cri'].map(k => [k, Math.floor(G.mine['p' + k[0]])]);
   if (raw < 1 && !ores.some(([, v]) => v)) return;
+  dqProg('mine', 1);
   // Série de récoltes quotidiennes
   const d = dayNum();
   if (G.mine.day !== d) { G.mine.streak = G.mine.day === d - 1 ? G.mine.streak + 1 : 1; G.mine.day = d; }
@@ -4044,6 +4193,8 @@ const refresh = () => { shownGold = G.gold; save(); updateHud(); renderPanel(); 
 function buy(k) {
   if (!canBuy(k)) return;
   G.gold -= costOf(k); G.up[k]++;
+  dqProg('build', 1);
+  if (G.tut) { G.tut = 0; later(() => toast('🎓 TU CONNAIS L\'ESSENTIEL !<small>combats pour gagner de l\'or, améliore ton royaume, et vaincs le boss du chapitre. Bonne chance, Majesté !</small>', 'achv'), 600); }
   sfx.buy(); refresh();
 }
 function equip(id) {
@@ -4195,7 +4346,7 @@ function doPrestige() {
     <br><br><span style="color:#ffd76a;font-weight:800">Bilan du règne ${roman(G.prestige + 1)}</span><br>💰 ${fmt(rs.gold)} 🪙 gagnés · 💀 ${rs.boss} boss vaincus · 🎁 ${rs.items} objets trouvés · ⭐ niveau ${G.lvl}${rs.best ? `<br>Plus bel objet : <span style="color:${RAR[rs.best.r].c}">${esc(rs.best.n)}</span>` : ''}`, '🔁 Abdiquer', () => {
   const keep = { crowns: G.crowns + gain, prestige: G.prestige + 1, perm: G.perm, ach: G.ach, album: G.album,
     tal: G.tal, best: G.best, bestR: G.bestR, daily: G.daily, pets: G.pets, pet: G.pet, eggs: G.eggs, towerBest: G.towerBest,
-    petXp: G.petXp, evDone: G.evDone, evNote: G.evNote, gens: G.gens, gen: G.gen, ban: G.ban,
+    petXp: G.petXp, evDone: G.evDone, evNote: G.evNote, dq: G.dq, dqN: G.dqN, seen: G.seen, gens: G.gens, gen: G.gen, ban: G.ban,
     petEvo: G.petEvo, petFood: G.petFood, rep: G.rep, skin: G.skin, dd: G.dd, expBest: G.expBest,
     reigns: [...G.reigns, { n: G.prestige + 1, lvl: G.lvl, gold: Math.round(rs.gold), boss: rs.boss, items: rs.items, best: rs.best }].slice(-5) };
   G = Object.assign(fresh(), keep);
@@ -4229,20 +4380,37 @@ $('tabX').onclick = () => started && setView('exp');
 function gearMenu() {
   const d = document.createElement('div'); d.className = 'ask menu';
   const row = (m, on, l) => `<button data-m="${m}" class="tg${on ? ' on' : ''}">${l}<i>${on ? 'OUI' : 'NON'}</i></button>`;
-  d.innerHTML = `<div class="askb"><p><b>⚙️ Réglages</b></p><div class="mb">${row('snd', OPT.snd, '🔊 Bruitages')}${row('mus', OPT.mus, '🎵 Musique')}${row('fast', OPT.fast, '⏩ Animations rapides')}
+  d.innerHTML = `<div class="askb"><p><b>⚙️ Réglages</b></p><div class="mb">${row('snd', OPT.snd, '🔊 Bruitages')}${row('mus', OPT.mus, '🎵 Musique')}${row('mst', OPT.mst !== 'house', '🪕 Musique médiévale (sinon house)')}${row('notif', OPT.notif, '🔔 Rappels (cadeau du jour, Horde)')}${row('fast', OPT.fast, '⏩ Animations rapides')}
     <button data-m="look">🎨 Apparence (aiguille, cadre, bannière)</button></div><a class="plink" href="confidentialite.html" target="_blank" rel="noopener">🔒 Politique de confidentialité</a><button class="no">Fermer</button></div>`;
   d.onclick = e => {
     if (e.target === d || e.target.closest('.no')) { d.remove(); return; }
     const b = e.target.closest('[data-m]'); if (!b) return;
     const m = b.dataset.m;
     if (m === 'look') { d.remove(); if (started) { ktab = 'suc'; setView('kingdom'); later(() => { const x = [...document.querySelectorAll('#kingdom .ksec')].find(s => s.textContent.includes('Apparence')); if (x) $('kingdom').scrollTop = x.offsetTop - 130; }, 30); } return; }
+    if (m === 'notif') { setNotif(!OPT.notif).then(() => { b.classList.toggle('on', !!OPT.notif); b.querySelector('i').textContent = OPT.notif ? 'OUI' : 'NON'; }); return; }
+    if (m === 'mst') { OPT.mst = OPT.mst === 'house' ? 'med' : 'house'; localStorage.setItem('lalgo_opt', JSON.stringify(OPT)); }
     if (m === 'snd') toggleSnd(); else if (m === 'mus') toggleMus(); else if (m === 'fast') toggleFast();
-    const on = m === 'snd' ? OPT.snd : m === 'mus' ? OPT.mus : OPT.fast;
+    const on = m === 'snd' ? OPT.snd : m === 'mus' ? OPT.mus : m === 'mst' ? OPT.mst !== 'house' : OPT.fast;
     b.classList.toggle('on', !!on); b.querySelector('i').textContent = on ? 'OUI' : 'NON';
   };
   $('phone').append(d);
 }
 $('gear').onclick = e => { e.stopPropagation(); gearMenu(); };
+// Rappels : le service worker vérifie de temps en temps (synchro périodique) et prévient si tu n'as pas joué
+async function setNotif(on) {
+  if (on) {
+    if (!('Notification' in window) || !navigator.serviceWorker) { toast('🔔 RAPPELS<small>ce navigateur ne gère pas les notifications</small>'); return; }
+    const p = await Notification.requestPermission();
+    if (p !== 'granted') { toast('🔔 RAPPELS REFUSÉS<small>autorise les notifications du jeu dans les réglages du téléphone</small>'); return; }
+    try { const r = await navigator.serviceWorker.ready; if (r.periodicSync) await r.periodicSync.register('rappel', { minInterval: 6 * 36e5 }); } catch (e) {}
+  } else { try { const r = await navigator.serviceWorker.ready; if (r.periodicSync) await r.periodicSync.unregister('rappel'); } catch (e) {} }
+  OPT.notif = on ? 1 : 0; localStorage.setItem('lalgo_opt', JSON.stringify(OPT)); notifState();
+  if (on) toast('🔔 RAPPELS ACTIVÉS<small>on te prévient quand ton cadeau du jour t\'attend ou que la Horde menace</small>', 'achv');
+}
+function notifState() {
+  if (!G || !('caches' in window)) return;
+  caches.open('rempart-state').then(c => c.put('state', new Response(JSON.stringify({ on: OPT.notif ? 1 : 0, seen: G.seen || Date.now(), gift: G.login.day, menace: Math.round(G.menace) })))).catch(() => {});
+}
 
 /* =====================================================================
    CONTRÔLES
@@ -4307,21 +4475,49 @@ document.addEventListener('keydown', e => {
    DÉMARRAGE
    ===================================================================== */
 function begin(newGame) {
-  if (newGame || !G) { G = fresh(); schedule('intro', 0); schedule('intro2', 1); }
+  const isNew = newGame || !G;
+  if (isNew) { G = fresh(); schedule('intro', 0); schedule('intro2', 1); }
   if (newGame) G.gold = startGold();
   shownGold = G.gold;
   feed.innerHTML = ''; cur = null;
   $('start').classList.add('hidden');
   started = true; busy = false;
   setView('feed');
-  // Ce que la mine a produit pendant ton absence
-  if (mineOn()) { const before = G.mine.stock; mineTick(); const got = G.mine.stock - before;
-    if (got >= 1) later(() => toast(`⛏️ PENDANT TON ABSENCE<small>tes gobelins ont miné ${fmt(got)} 🪙 · onglet Mine pour récolter</small>`), 800);
-    const evm = { filon: '✨ un filon d\'or brille au fond de la mine !', eboul: '🪨 un éboulement bloque la mine !', bete: '🕷️ une créature rôde dans la mine !' }[G.mine.ev];
-    if (evm) later(() => toast(`⛏️ LA MINE<small>${evm}</small>`), 1400);
-    if (G.mine.exp && Date.now() >= G.mine.exp.end) later(() => toast('🧭 L\'EXPÉDITION EST REVENUE<small>ouvre son coffre dans la Mine</small>'), 2000); }
+  if (isNew) G.tut = 1;
+  // Ce que le royaume et la mine ont produit pendant ton absence
+  else welcomeBack(true);
   advance();
 }
+function welcomeBack(atStart) {
+  const now = Date.now(), away = G.seen ? now - G.seen : 0, rows = [];
+  if (!atStart && away < 20 * 60e3) return;
+  G.seen = now;
+  let tax = 0;
+  if (away >= 20 * 60e3 && G.n > 10) {
+    const h = Math.min(8, away / 36e5), bld = G.up.marche + G.up.banque + G.up.tresor;
+    tax = Math.round(B() * gainK() * 3 * (1 + .15 * bld) * h);
+    if (tax > 0) { G.gold += tax; G.rs.gold += tax; rows.push(`🏰 Ton royaume a levé <b>${fmt(tax)} 🪙</b> d'impôts<br><small>${h >= 8 ? '8 h au maximum' : 'jusqu\'à 8 h'} · marché, banque et trésor en donnent plus${bld ? ` (+${15 * bld} %)` : ''}</small>`); }
+  }
+  if (mineOn()) { const before = G.mine.stock; mineTick(); const got = G.mine.stock - before;
+    if (got >= 1) rows.push(`⛏️ Tes gobelins ont miné <b>${fmt(got)} 🪙</b><br><small>à récolter dans l'onglet Mine</small>`);
+    const evm = { filon: '✨ Un filon d\'or brille au fond de la mine !', eboul: '🪨 Un éboulement bloque la mine !', bete: '🕷️ Une créature rôde dans la mine !' }[G.mine.ev];
+    if (evm) rows.push(evm);
+    if (G.mine.exp && now >= G.mine.exp.end) rows.push('🧭 L\'expédition est revenue : ouvre son coffre dans la Mine'); }
+  if (G.dq && G.dq.day !== today()) rows.push('📅 3 nouvelles quêtes du jour t\'attendent');
+  if (!rows.length) return;
+  const hr = away / 36e5, when = !away ? '' : hr >= 48 ? `${Math.floor(hr / 24)} jours` : hr >= 24 ? '1 jour' : hr >= 1 ? `${Math.floor(hr)} h` : `${Math.max(1, Math.round(away / 6e4))} min`;
+  const d = document.createElement('div'); d.className = 'ask wb';
+  d.innerHTML = `<div class="askb"><p><b>🌙 Pendant ton absence…</b>${when ? `<small class="wbt">tu es parti ${when}</small>` : ''}</p>${rows.map(r => `<div class="wbr">${r}</div>`).join('')}<div class="acts"><button class="yes">${tax ? 'Récolter ✨' : 'Continuer'}</button></div></div>`;
+  const close = () => { d.remove(); if (tax) { coins(14); floatTxt(`+${fmt(tax)} 🪙`); } updateHud(); save(); };
+  d.querySelector('.yes').onclick = close;
+  d.onclick = e => { if (e.target === d) close(); };
+  later(() => { $('phone').append(d); if (tax) sfx.jackpot(); }, atStart ? 500 : 0);
+}
+document.addEventListener('visibilitychange', () => {
+  if (!G || !started) return;
+  if (document.hidden) { G.seen = Date.now(); save(); notifState(); }
+  else welcomeBack(false);
+});
 G = load();
 if (G) {
   $('go').textContent = '⚔️ Continuer';
@@ -4330,6 +4526,44 @@ if (G) {
 }
 $('go').onclick = () => begin(false);
 showVisit();
+/* ---------- Tutoriel : une flèche montre quoi toucher pendant les premières minutes ---------- */
+const tutEl = document.createElement('div'); tutEl.id = 'tut'; tutEl.innerHTML = '<i>👇</i><span></span>'; phone.appendChild(tutEl);
+let tutGlow = null;
+function tutTarget() {
+  if (!G || !G.tut || !started || document.querySelector('.ask, .bigrev, .pack')) return null;
+  const tr = document.querySelector('.roll.timing .track');
+  if (tr && tr.offsetParent) return [tr, 'Touche l\'écran quand l\'aiguille passe dans la zone verte !'];
+  if (view === 'feed' && cur && !busy) {
+    const like = cur.el.querySelector('.acts .like');
+    if (cur.tut === 1 && like) return [like, 'Touche ⚔️ pour combattre les gobelins !'];
+    if (cur.tut === 2) { const bt = cur.el.querySelector('.bet'); return bt && !G.tutBet ? [bt, 'Ici tu choisis ton risque : plus c\'est risqué, plus ça rapporte. Puis ⚔️ !'] : like ? [like, 'À l\'attaque ! ⚔️'] : null; }
+  }
+  if (G.tut >= 3 && Object.keys(UP).some(canBuy)) {
+    if (view === 'feed') return [$('tabK'), 'Tu as assez d\'or : améliore ton royaume !'];
+    if (view === 'kingdom') {
+      if (ktab !== 'bat') return [document.querySelector('#kingdom [data-a="tab:bat"]'), 'Ouvre l\'onglet Bâtir'];
+      const b = document.querySelector('#kingdom [data-a^="buy:"]:not([disabled])');
+      if (b) return [b, 'Améliore ce bâtiment : il te rapportera plus à chaque combat'];
+    }
+  }
+  return null;
+}
+setInterval(() => {
+  const t = tutTarget(), el = t && t[0];
+  if (tutGlow && tutGlow !== el) { tutGlow.classList.remove('tutglow'); tutGlow = null; }
+  if (!el || !el.getBoundingClientRect().width) { tutEl.classList.remove('on'); return; }
+  const r = el.getBoundingClientRect(), p = phone.getBoundingClientRect(), dn = r.top - p.top < 150;
+  tutEl.querySelector('span').textContent = t[1]; tutEl.querySelector('i').textContent = dn ? '👆' : '👇';
+  tutEl.classList.toggle('dn', dn); tutEl.classList.add('on');
+  tutEl.style.left = clamp(r.left - p.left + r.width / 2, 125, p.width - 125) + 'px';
+  tutEl.style.top = (dn ? r.bottom - p.top + 4 : r.top - p.top - 4) + 'px';
+  if (!el.closest('.roll')) { el.classList.add('tutglow'); tutGlow = el; }
+}, 250);
+document.addEventListener('pointerdown', e => { if (G && G.tut && e.target.closest && e.target.closest('.bet')) G.tutBet = 1; }, true);
+// Neige de Noël sur tout le jeu pendant les Fêtes du Givre
+if (xmas()) { const sn = document.createElement('div'); sn.className = 'snowfx'; let h = '';
+  for (let i = 0; i < 34; i++) h += `<i style="left:${rnd(0, 100)}%;--z:${pick([2, 3, 3, 4])}px;--x:${rnd(-40, 40).toFixed(0)}px;--t:${rnd(7, 14).toFixed(1)}s;--d:-${rnd(0, 14).toFixed(1)}s"></i>`;
+  sn.innerHTML = h; phone.appendChild(sn); }
 /* ---------- Écran titre vivant ---------- */
 (function titleScreen() {
   const st = $('start'), dk = st.querySelector('.tdeco');
@@ -4341,7 +4575,7 @@ showVisit();
   dk.querySelector('.tembers').innerHTML = h; h = '';
   // La Horde marche à l'horizon : gobelins, loups et un troll, quelques torches
   ['gobelin', 'gobelin', 'loup', 'gobelin', 'gobelin', 'troll', 'gobelin', 'loup', 'gobelin', 'gobelin', 'gobelin', 'troll', 'gobelin', 'gobelin'].forEach((k, i) =>
-    h += `<span style="--d:-${(i * .17).toFixed(2)}s;--h:${k === 'troll' ? 44 : k === 'loup' ? 24 : 30}px"><img src="img/a_${k}.png" alt="" draggable="false">${k === 'gobelin' && i % 3 !== 1 ? '<i></i>' : ''}</span>`);
+    h += `<span style="--d:-${(i * .17).toFixed(2)}s;--h:${k === 'troll' ? 44 : k === 'loup' ? 24 : 30}px"><img src="img/a_${k === 'gobelin' && xmas() ? 'gobelin_noel' : k}.png" alt="" draggable="false">${k === 'gobelin' && i % 3 !== 1 ? '<i></i>' : ''}</span>`);
   dk.querySelector('.throw').innerHTML = h; h = '';
   for (let i = 0; i < 8; i++) h += `<i style="left:${rnd(20, 80)}%;--x:${rnd(-14, 14).toFixed(0)}px;--t:${rnd(1.4, 2.4).toFixed(2)}s;--d:-${rnd(0, 2).toFixed(2)}s"></i>`;
   st.querySelector('.embf').innerHTML = h;
